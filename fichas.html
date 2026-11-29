@@ -445,7 +445,7 @@ input.ro:hover{background:#fff6cc!important;cursor:text}
 .jv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
 .jv b{font:700 1rem var(--f-display);text-transform:uppercase}
 .jv video{width:100%;max-height:360px;border-radius:8px;background:#000}
-.jv .row{display:flex;gap:6px;flex-wrap:wrap}.jv a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.jv .row{display:flex;gap:6px;flex-wrap:wrap}.jv .row .btn{flex:1 1 200px}.jv a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .jbar{height:6px;border-radius:6px;background:#e3ece5;overflow:hidden;margin-top:8px}.jbar i{display:block;height:100%;width:30%;background:var(--accent);animation:janda 1.4s ease-in-out infinite}
 @keyframes janda{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
 .resgate{border:2px solid var(--accent);border-radius:16px;padding:14px 16px;margin:0 0 14px;background:#f2faf4;animation:rgin .25s ease-out}
@@ -1813,6 +1813,33 @@ async function publicarDados(){
 var JT={timer:null,pedido:null};
 async function lerJuntos(){try{var r=await fetch(RAWPUB+"juntos/status.json?t="+Date.now(),{cache:"no-store"});return r.ok?await r.json():null;}catch(e){return null;}}
 function urlPub(p){return "https://leiloingaleiloes.github.io/"+PUB+"/"+p;}
+/* Envia só o arquivo do vídeo (sem link nem texto) pela tela de compartilhar do celular.
+   O iPhone só abre essa tela logo depois de um toque: se baixar demorar, o botão pede um segundo toque. */
+var CELULAR=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+var VID={};
+async function baixaVideo(url,nome,andamento){
+  var r=await fetch(url);if(!r.ok)throw new Error("erro "+r.status);
+  var total=+r.headers.get("content-length")||0,blob;
+  if(r.body&&r.body.getReader&&total){var rd=r.body.getReader(),partes=[],n=0;
+    for(;;){var p=await rd.read();if(p.done)break;partes.push(p.value);n+=p.value.length;andamento(Math.min(99,Math.round(n*100/total)));}
+    blob=new Blob(partes,{type:"video/mp4"});}
+  else blob=await r.blob();
+  return new File([blob],nome,{type:"video/mp4"});
+}
+async function mandaVideo(b,url,nome,rotulo){
+  if(b.disabled)return;
+  try{
+    var f=VID[url];
+    if(!f){b.disabled=true;b.textContent="Preparando…";
+      f=VID[url]=await baixaVideo(url,nome,function(pc){b.textContent="Preparando "+pc+"%";});
+      b.disabled=false;}
+    b.textContent=rotulo;
+    if(CELULAR&&navigator.canShare&&navigator.canShare({files:[f]})){
+      try{await navigator.share({files:[f]});}
+      catch(e){if(e&&e.name==="NotAllowedError"){b.textContent="Pronto! Toque de novo";}else if(!e||e.name!=="AbortError")throw e;}
+    }else{baixarBlob(f,nome);toast("Vídeo baixado. Anexe o arquivo na conversa do WhatsApp.",7000);}
+  }catch(e){b.disabled=false;b.textContent=rotulo;toast("Não consegui preparar o vídeo. Confira a internet e toque de novo.",6000);}
+}
 function mostraJuntos(st,carregando){
   var box=$("jRes");if(!box)return;box.textContent="";
   if(carregando){var d=el("div","jv");d.append(el("b",null,"Juntando os vídeos…"),el("span","note","Leva de 2 a 5 minutos. Pode continuar usando o Lotes ADM; o resultado aparece aqui."));var bar=el("div","jbar");bar.append(el("i"));d.append(bar);box.append(d);return;}
@@ -1824,9 +1851,14 @@ function mostraJuntos(st,carregando){
     if(!it.arquivo){d.append(el("span","note","Nenhum vídeo de "+x[1].toLowerCase()+"."));box.append(d);return;}
     var url=urlPub(it.arquivo)+"?v="+encodeURIComponent(st.pronto_em||"");
     var v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=url;d.append(v);
-    var row=el("div","row"),a=document.createElement("a");a.className="btn";a.href=url;a.download=x[0]+".mp4";a.textContent="Baixar ("+(it.mb||"?")+" MB)";
-    var z=document.createElement("a");z.className="btn";z.target="_blank";z.rel="noopener";z.href="https://wa.me/?text="+encodeURIComponent(x[1]+" do leilão"+(st.leilao&&st.leilao.nome?" "+st.leilao.nome:"")+": "+urlPub(it.arquivo));z.textContent="Mandar no WhatsApp";
-    row.append(a,z);d.append(row);box.append(d);
+    var row=el("div","row"),nome=x[0]+".mp4",mb=it.mb||"?";
+    var z=el("button","btn zap","Mandar no WhatsApp");z.type="button";
+    z.addEventListener("click",(function(u,n){return function(){mandaVideo(this,u,n,"Mandar no WhatsApp");};})(url,nome));
+    var a;
+    if(CELULAR){var rb="Salvar no aparelho ("+mb+" MB)";a=el("button","btn",rb);a.type="button";
+      a.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,rb));}
+    else{a=el("a","btn","Baixar ("+mb+" MB)");a.href=url;a.download=nome;}
+    row.append(z,a);d.append(row);box.append(d);
   });
 }
 async function esperaJuntos(desde){
