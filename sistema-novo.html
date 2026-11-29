@@ -292,6 +292,7 @@ const AREAS = [
         {h:'pista',nome:'Pista',desc:'Lote a lote: lance, vendido ou retorno'},
         {h:'V',nome:'Vendidos',desc:'Lotes vendidos'},
         {h:'R',nome:'Retorno',desc:'Lotes que voltaram'}]},
+  {id:'lotes', nome:'Site dos produtores', desc:'O que o produtor vê no link do QR code', ic:'lotes', url:'../LOTES/'},
   {grp:'Pós-leilão'},
   {id:'pos', nome:'Pós-leilão', desc:'Leilões encerrados e o de hoje (a cada 5 lotes) · comprador, doação e valores', ic:'pos', frame:'boleta', url:'boleta-nova.html?embed=1', aberta:'boleta-nova.html', h:'rel'},
   {id:'relatorio', nome:'Relatório por categoria', desc:'Peso, raça, idade e sexo · médias de R$/kg', ic:'relatorio', url:'relatorio-novo.html'},
@@ -299,7 +300,6 @@ const AREAS = [
   {id:'arquivo', nome:'Arquivo de leilões', desc:'Leilões antigos: lotes, vendedores, fotos e resultados', ic:'vend', url:'arquivo-leiloes.html?embed=1', aberta:'arquivo-leiloes.html'},
   {id:'comparar', nome:'Comparar leilões', desc:'Um leilão ao lado do outro: faturamento, médias e vendas', ic:'comparar', frame:'boleta', url:'boleta-nova.html?embed=1', aberta:'boleta-nova.html', h:'cmp'},
   {grp:'Divulgação'},
-  {id:'lotes', nome:'Catálogo dos lotes', desc:'O que o produtor vê no link do QR code', ic:'lotes', url:'../LOTES/'},
   {id:'propagandas', nome:'Propagandas', desc:'Artes de divulgação dos leilões', ic:'propagandas', url:'propagandas.html'},
 ];
 const BY = Object.fromEntries(AREAS.filter(a => a.id).map(a => [a.id, a]));
