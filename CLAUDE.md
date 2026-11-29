@@ -52,6 +52,7 @@ Os aparelhos falam com o GitHub por uma chave guardada no navegador (localStorag
 ### Ordem de entrada no site dos produtores
 - A **sugestão** de ordem (aba "Ordem de entrada" do Lotes ADM) é só do Rafael: nunca vai para o site.
 - O site só mostra o **PDF oficial** que ele envia no quadro "Ordem oficial no site dos produtores" (grava `ordem/*.pdf` e `ordem-oficial.json` no LOTES; aparece só se a data for a do leilão em `leilao.json`).
+- No mesmo quadro ele escolhe "Sem nome do vendedor" (padrão; se o PDF tiver nomes, o ADM monta um PDF novo sem eles) ou "Com nome do vendedor".
 - `ordem.txt` não aparece mais no site; a Boleta ainda usa esse arquivo para a ordem de pista.
 
 ### Relatórios
