@@ -656,9 +656,9 @@ body{touch-action:manipulation}
   <div id="v-cam" hidden>
     <div class="camtopo">
       <div>
-        <p class="lead2" style="margin:0">Toque em <b>Filmar / foto</b> no lote. O que você gravar vai direto para o site dos produtores.</p>
+        <p class="lead2" id="camAjuda" style="margin:0">Toque em <b>Filmar / foto</b> no lote. O que você gravar vai direto para o site dos produtores.</p>
         <p class="note" style="margin:4px 0 0" id="camLeilao"></p>
-        <p class="note" style="margin:2px 0 0">Versão da câmera: 3</p>
+        <p class="note" style="margin:2px 0 0">Versão da câmera: 4</p>
       </div>
       <div class="row">
         <input class="busca" id="camBusca" type="search" inputmode="numeric" placeholder="Nº do lote" aria-label="Procurar lote pelo número">
@@ -2099,6 +2099,7 @@ async function removerMidia(n,tipo,idx){
    câmera é só para foto; o vídeo é gravado no app Câmera e enviado por "Vídeo da galeria". */
 var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var ARQ_CAM=null,ARQ_GAL=null,LOTE_ESCOLHIDO=null;
+if(IOS)$("camAjuda").innerHTML="Foto: toque em <b>Foto</b>. Vídeo: grave no app <b>Câmera</b> do aparelho, depois toque em <b>Vídeo</b> e escolha. Vai direto para o site dos produtores.";
 function criarArq(cam){
   var i=document.createElement("input");i.type="file";i.className="arqcam";i.accept=cam&&IOS?"image/*":"image/*,video/*";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
   if(cam)i.setAttribute("capture","environment");else i.multiple=true;
@@ -2156,7 +2157,7 @@ function renderCam(){
     var a=el("div","lc-a");
     var l1=el("button","btn cam",IOS?"📷 Foto":"📷 Filmar / foto");l1.type="button";l1.setAttribute("aria-label",(IOS?"Fotografar o lote ":"Filmar ou fotografar o lote ")+dois(r.lote));
     l1.addEventListener("click",function(){escolher(r.lote,"cam");});
-    var l2=el("button","btn",IOS?"🎥 Vídeo / galeria":"Da galeria");l2.type="button";l2.setAttribute("aria-label","Escolher da galeria para o lote "+dois(r.lote));
+    var l2=el("button","btn",IOS?"🎥 Vídeo":"Da galeria");l2.type="button";l2.setAttribute("aria-label","Escolher da galeria para o lote "+dois(r.lote));
     l2.addEventListener("click",function(){escolher(r.lote,"gal");});
     a.append(l1,l2);c.append(a);
     var st=el("div","lc-st");c.append(st);
