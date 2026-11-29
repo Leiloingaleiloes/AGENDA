@@ -1743,7 +1743,7 @@ function blobB64(b){return new Promise(function(ok,no){var fr=new FileReader();f
 function abrirImg(file){return new Promise(function(ok,no){var u=URL.createObjectURL(file),i=new Image();i.onload=function(){ok({i:i,u:u});};i.onerror=function(){URL.revokeObjectURL(u);no(new Error("Esta foto não abriu. Tente tirar de novo."));};i.src=u;});}
 function reduzir(img,max,q){
   var w=img.naturalWidth,h=img.naturalHeight,s=Math.min(1,max/Math.max(w,h)),c=document.createElement("canvas");
-  c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  c.width=Math.round(w*s);c.height=Math.round(h*s);var g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(img,0,0,c.width,c.height);
   return new Promise(function(ok){c.toBlob(ok,"image/jpeg",q);});
 }
 function capaVideo(file){
@@ -1754,9 +1754,9 @@ function capaVideo(file){
     var tirar=function(){
       try{
         var w=v.videoWidth,h=v.videoHeight;if(!w)return fim(null);
-        var s=Math.min(1,960/Math.max(w,h)),c=document.createElement("canvas");
+        var s=Math.min(1,1280/Math.max(w,h)),c=document.createElement("canvas");
         c.width=Math.round(w*s);c.height=Math.round(h*s);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
-        c.toBlob(function(b){fim(b);},"image/jpeg",.8);
+        c.toBlob(function(b){fim(b);},"image/jpeg",.85);
       }catch(e){fim(null);}
     };
     v.addEventListener("loadeddata",function(){try{v.currentTime=Math.min(.6,(v.duration||2)/3);}catch(e){tirar();}});
@@ -2060,7 +2060,7 @@ async function enviarArquivos(n,lista){
           await mexerMidia(function(d){var m=d[String(n)]=d[String(n)]||{};m.fotos=m.fotos||[];m.videos=m.videos||[];m.videos.push({src:src,capa:capaP});},"Lote "+dois(n)+": novo vídeo");
         }else{
           statusLote(n,"Preparando foto"+qual+"…","run");
-          var im=await abrirImg(f),grande=await reduzir(im.i,1600,.82),mini=await reduzir(im.i,520,.74);URL.revokeObjectURL(im.u);
+          var im=await abrirImg(f),grande=await reduzir(im.i,2400,.9),mini=await reduzir(im.i,800,.82);URL.revokeObjectURL(im.u);
           var fs=dir+"foto-"+id+".jpg",fm=dir+"foto-"+id+"-mini.jpg";
           statusLote(n,"Enviando foto"+qual+"…","run");
           await gravarArq(PUB,fs,await blobB64(grande),null,"Lote "+dois(n)+": foto");
@@ -2095,9 +2095,12 @@ async function removerMidia(n,tipo,idx){
 }
 
 /* campos de arquivo fixos (fora dos cartões), para o iPhone abrir a câmera com segurança */
+/* No iPhone/iPad, vídeo gravado por dentro da página sai em baixa resolução (480x360). Por isso lá o botão da
+   câmera é só para foto; o vídeo é gravado no app Câmera e enviado por "Vídeo da galeria". */
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 var ARQ_CAM=null,ARQ_GAL=null,LOTE_ESCOLHIDO=null;
 function criarArq(cam){
-  var i=document.createElement("input");i.type="file";i.className="arqcam";i.accept="image/*,video/*";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
+  var i=document.createElement("input");i.type="file";i.className="arqcam";i.accept=cam&&IOS?"image/*":"image/*,video/*";i.tabIndex=-1;i.setAttribute("aria-hidden","true");
   if(cam)i.setAttribute("capture","environment");else i.multiple=true;
   i.addEventListener("change",function(){var n=LOTE_ESCOLHIDO,fs=Array.prototype.slice.call(this.files||[]);this.value="";if(n!=null&&fs.length)enviarArquivos(n,fs);});
   document.body.appendChild(i);return i;
@@ -2151,9 +2154,9 @@ function renderCam(){
       c.append(th);
     }
     var a=el("div","lc-a");
-    var l1=el("button","btn cam","📷 Filmar / foto");l1.type="button";l1.setAttribute("aria-label","Filmar ou fotografar o lote "+dois(r.lote));
+    var l1=el("button","btn cam",IOS?"📷 Foto":"📷 Filmar / foto");l1.type="button";l1.setAttribute("aria-label",(IOS?"Fotografar o lote ":"Filmar ou fotografar o lote ")+dois(r.lote));
     l1.addEventListener("click",function(){escolher(r.lote,"cam");});
-    var l2=el("button","btn","Da galeria");l2.type="button";l2.setAttribute("aria-label","Escolher da galeria para o lote "+dois(r.lote));
+    var l2=el("button","btn",IOS?"🎥 Vídeo / galeria":"Da galeria");l2.type="button";l2.setAttribute("aria-label","Escolher da galeria para o lote "+dois(r.lote));
     l2.addEventListener("click",function(){escolher(r.lote,"gal");});
     a.append(l1,l2);c.append(a);
     var st=el("div","lc-st");c.append(st);
