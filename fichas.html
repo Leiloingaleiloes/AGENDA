@@ -325,6 +325,9 @@ td input:focus{border-color:var(--destaque)}
 .ofbox{display:grid;gap:8px;margin:0 0 20px;padding:14px;border:2px solid var(--accent);border-radius:12px;background:var(--surface)}
 .ofbox h2{margin:0;color:var(--accent)}
 .ofbox a.btn{text-decoration:none}
+.ofnome{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:460px}
+.ofnome button{min-height:46px;padding:6px 10px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--accent);font:700 .95rem/1.2 var(--f-body);cursor:pointer}
+.ofnome button[aria-pressed="true"]{background:var(--accent);color:#fff}
 .ofbox [hidden]{display:none!important}
 .ofsit{margin:0;font-weight:700}
 .ofsit.ok{color:var(--good)} .ofsit.dif{color:var(--warn)}
@@ -625,7 +628,11 @@ body{touch-action:manipulation}
   <div id="v-ord" hidden>
     <div class="ofbox ordacoes">
       <h2>Ordem oficial no site dos produtores</h2>
-      <p class="note" style="margin:0">Escolha aqui o PDF da ordem de entrada <b>definitiva</b>. É só ele que aparece para os produtores. Use um PDF <b>sem o nome dos vendedores</b>.</p>
+      <p class="note" style="margin:0">Escolha aqui o PDF da ordem de entrada <b>definitiva</b>. É só ele que aparece para os produtores.</p>
+      <div class="ofnome" id="ofNome" role="group" aria-label="Nome do vendedor no PDF do site">
+        <button type="button" data-n="0" aria-pressed="true">Sem nome do vendedor</button>
+        <button type="button" data-n="1" aria-pressed="false">Com nome do vendedor</button>
+      </div>
       <p class="ofsit" id="ofSit" role="status" aria-live="polite">Conferindo o site…</p>
       <div class="row">
         <button class="btn pri" type="button" id="ofEnviar">📄 Escolher o PDF e publicar</button>
@@ -2834,9 +2841,35 @@ function pintaOficial(){
   if(i.data===S.data){st.className="ofsit ok";st.textContent="✓ PDF publicado para o leilão de "+i.data+quando+".";}
   else{st.className="ofsit dif";st.textContent="O PDF guardado é do leilão de "+i.data+" e não é o do leilão escolhido no topo.";}
 }
-async function temVendedor(f){
-  try{var r=await lerPdf(f);return r.info.lotes.some(function(l){return l.vendedor;})||r.linhas.some(function(t){return /\bVendedor(es)?\b/i.test(t);});}
-  catch(e){return false;}
+/* com ou sem o nome do vendedor. Começa sempre em "sem nome" */
+var OF_NOME=false;
+$("ofNome").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b||OF.ocupado)return;OF_NOME=b.dataset.n==="1";
+  this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});
+});
+/* lê o PDF e diz se tem nome: coluna de vendedor ou algum nome que está nos lotes do ADM */
+async function lerOrdem(f){
+  var r=null;try{r=await lerPdf(f);}catch(e){return {lido:false,comNome:false,r:null,nomes:[]};}
+  var texto=semAcento(r.linhas.join(" ")),v={};
+  r.info.lotes.concat(S.rows).forEach(function(l){var n=semAcento(l.vendedor||"");if(n.length>=4)v[n]=1;});
+  var nomes=Object.keys(v);
+  var com=r.info.lotes.some(function(l){return l.vendedor;})||/\bVENDEDOR(ES)?\b/.test(texto)||nomes.some(function(n){return texto.indexOf(n)>-1;});
+  return {lido:!!texto.trim(),comNome:com,r:r,nomes:nomes};
+}
+/* lotes para montar um PDF novo sem nomes. Devolve null se houver qualquer dúvida na leitura */
+function linhasSemNome(o){
+  if(!o.r)return null;
+  var info=o.r.info,l=info.lotes.slice().sort(function(a,b){return a.ord-b.ord;}),cab=0,vistos={};
+  if(!l.length||info.naoEntendi.length)return null;
+  var ok=l.every(function(x){
+    var n=loteN(x.lote),campos=semAcento(x.raca+" "+x.idade);cab+=x.qtde||0;
+    if(vistos[n])return false;vistos[n]=1;
+    return !x.duvida&&x.ord>0&&n>0&&!!x.raca&&!!x.idade&&/^[MF]$/.test(x.sexo)&&x.qtde>0&&!o.nomes.some(function(v){return campos.indexOf(v)>-1;});
+  });
+  /* confere se não faltou lote: pelo total de animais do PDF ou pela numeração da ordem sem buracos */
+  var completo=info.totais&&info.totais.animais?info.totais.animais===cab:l.every(function(x,k){return x.ord===k+1;});
+  if(!ok||!completo)return null;
+  return l.map(function(x){return {os:x.ord,lote:loteN(x.lote),raca:x.raca,idade:x.idade,sexo:x.sexo,qtde:x.qtde,peso:x.peso};});
 }
 $("ofEnviar").addEventListener("click",function(){
   if(TESTE){toast("Leilão de teste: nada vai para o site dos produtores.",5000);return;}
@@ -2850,9 +2883,26 @@ $("ofArq").addEventListener("change",async function(){
   var ini="";try{ini=await new Response(f.slice(0,1024)).text();}catch(e){}
   if(ini.indexOf("%PDF")<0){toast("Esse arquivo não é um PDF.",6000);return;}
   if(f.size>15*1048576){toast("PDF grande demais (mais de 15 MB).",6000);return;}
-  if(await temVendedor(f)){
-    if(!confirm("ATENÇÃO: este PDF parece ter o NOME DOS VENDEDORES.\n\nSe publicar, qualquer pessoa vai ver. O certo é Cancelar e escolher um PDF sem os nomes.\n\nPublicar mesmo assim?"))return;
-  }else if(!confirm("Publicar “"+f.name+"” como a ordem de entrada do leilão de "+dataL+"?\n\nOs produtores vão ver esse PDF no site."))return;
+  var comNome=OF_NOME,arquivo=f,pergunta="";
+  OF.ocupado=true;$("ofEnviar").disabled=true;$("ofSit").className="ofsit";$("ofSit").textContent="Lendo o PDF…";
+  try{
+    var o=await lerOrdem(f);
+    if(comNome){
+      pergunta=o.comNome?"Publicar COM o nome dos vendedores?\n\nQualquer pessoa que abrir o site vai ver os nomes."
+        :"Não achei nome de vendedor neste PDF. Ele vai para o site como está. Publicar?";
+    }else if(o.comNome){
+      var linhas=linhasSemNome(o);
+      if(!linhas){alert("Nada foi publicado.\n\nEste PDF tem nome de vendedor e não consegui montar uma versão sem os nomes com segurança. Escolha um PDF sem nomes ou mande este para o Claude.");return;}
+      AG_EV=null;arquivo=await ordPdfCompleto(linhas,false);
+      pergunta="Publicar SEM o nome dos vendedores?\n\nMontei um PDF novo com "+linhas.length+" lotes (primeiro: lote "+linhas[0].lote+" · último: lote "+linhas[linhas.length-1].lote+"). Depois confira em “Ver o PDF”.";
+    }else{
+      pergunta=o.lido?"Publicar “"+f.name+"” sem nome de vendedor?\n\nNão achei nomes neste PDF.":"Não consegui ler este PDF para conferir os nomes. Olhe antes se ele não tem nome de vendedor.\n\nPublicar mesmo assim?";
+    }
+    var dataPdf=o.r&&o.r.info.data;
+    if(dataPdf&&dataPdf!==dataL)pergunta="ATENÇÃO: o PDF mostra a data "+dataPdf+" e o leilão escolhido é "+dataL+".\n\n"+pergunta;
+    if(!confirm(pergunta+"\n\nLeilão: "+dataL))return;
+  }catch(e){alert("Nada foi publicado. Não consegui preparar o PDF. Tente de novo.");return;}
+  finally{OF.ocupado=false;$("ofEnviar").disabled=false;pintaOficial();}
   var b=$("ofEnviar"),st=$("ofSit");OF.ocupado=true;b.disabled=true;$("ofTira").disabled=true;st.className="ofsit";st.textContent="Enviando o PDF…";
   var msgFim="",demora=9000;
   try{
@@ -2862,7 +2912,7 @@ $("ofArq").addEventListener("change",async function(){
       if(!pub.data){var l={nome:nomeL,data:dataL};await gravarTexto(PUB,"leilao.json",JSON.stringify(l)+"\n","Lotes: leilão atual");LEILAO_PUB=l;}
       var velho=null;try{var rv=await lerArq(PUB,OF_ARQ);if(!rv.naoExiste)velho=JSON.parse(rv.texto||"{}").arquivo||null;}catch(e){}
       var arq="ordem/ordem-"+isoDeBr(dataL)+"-"+Date.now().toString(36)+".pdf";
-      await gravarArq(PUB,arq,await blobB64(f),null,"Lotes: ordem de entrada oficial (PDF)");
+      await gravarArq(PUB,arq,await blobB64(arquivo),null,"Lotes: ordem de entrada oficial (PDF)");
       var info={arquivo:arq,data:dataL,em:new Date().toISOString()};
       await gravarTexto(PUB,OF_ARQ,JSON.stringify(info)+"\n","Lotes: publica a ordem de entrada oficial");
       OF.info=info;OF.lido=true;
