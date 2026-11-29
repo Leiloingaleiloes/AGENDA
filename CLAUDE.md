@@ -49,6 +49,11 @@ Os aparelhos falam com o GitHub por uma chave guardada no navegador (localStorag
 - **Doação:** entra no faturamento e nas médias, mas não gera comissão.
 - **Comissão:** cada cidade tem o seu % do comprador e o seu % do vendedor, salvos para o próximo leilão na mesma cidade. A divisão com a Rural, a parte do leiloeiro e as demais partes estão em `calc()`, no `boleta-nova.html`. Este repositório é público: não escreva aqui valores nem percentuais pessoais. A comissão do Rafael aparece só na aba Comissão, protegida por senha (nunca na Boleta nem no PDF).
 
+### Ordem de entrada no site dos produtores
+- A **sugestão** de ordem (aba "Ordem de entrada" do Lotes ADM) é só do Rafael: nunca vai para o site.
+- O site só mostra o **PDF oficial** que ele envia no quadro "Ordem oficial no site dos produtores" (grava `ordem/*.pdf` e `ordem-oficial.json` no LOTES; aparece só se a data for a do leilão em `leilao.json`).
+- `ordem.txt` não aparece mais no site; a Boleta ainda usa esse arquivo para a ordem de pista.
+
 ### Relatórios
 - Faixas de peso: até 200, 200/250, 250/300 e +300 kg. No PDF compilado vêm primeiro os MACHOS (do mais leve ao mais pesado), depois uma linha fina e as FÊMEAS. O PDF é sucinto e não informa quantos lotes ficaram de fora.
 
