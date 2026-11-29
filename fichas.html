@@ -321,6 +321,15 @@ td input:focus{border-color:var(--destaque)}
 .pedlista p{margin:6px 0 0;white-space:pre-wrap}
 .relaviso{padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:.92rem;margin-bottom:14px}
 
+/* ===== ordem oficial (PDF) no site ===== */
+.ofbox{display:grid;gap:8px;margin:0 0 20px;padding:14px;border:2px solid var(--accent);border-radius:12px;background:var(--surface)}
+.ofbox h2{margin:0;color:var(--accent)}
+.ofbox a.btn{text-decoration:none}
+.ofbox [hidden]{display:none!important}
+.ofsit{margin:0;font-weight:700}
+.ofsit.ok{color:var(--good)} .ofsit.dif{color:var(--warn)}
+.soVoce{display:inline-block;font:600 .85rem var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:6px}
+
 /* ===== sugestão de ordem de entrada ===== */
 .ordtopo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px 20px;margin-bottom:12px}
 .ordregra{font-size:.88rem;color:var(--muted);margin:6px 0 0;max-width:78ch}
@@ -614,9 +623,20 @@ body{touch-action:manipulation}
   </div>
 
   <div id="v-ord" hidden>
+    <div class="ofbox ordacoes">
+      <h2>Ordem oficial no site dos produtores</h2>
+      <p class="note" style="margin:0">Escolha aqui o PDF da ordem de entrada <b>definitiva</b>. É só ele que aparece para os produtores. Use um PDF <b>sem o nome dos vendedores</b>.</p>
+      <p class="ofsit" id="ofSit" role="status" aria-live="polite">Conferindo o site…</p>
+      <div class="row">
+        <button class="btn pri" type="button" id="ofEnviar">📄 Escolher o PDF e publicar</button>
+        <input type="file" id="ofArq" accept="application/pdf,.pdf" hidden>
+        <a class="btn" id="ofVer" target="_blank" rel="noopener" hidden>Ver o PDF</a>
+        <button class="btn danger" type="button" id="ofTira" hidden>Tirar do site</button>
+      </div>
+    </div>
     <div class="ordtopo">
       <div>
-        <h2 style="margin:0;color:var(--accent)">Sugestão de ordem de entrada</h2>
+        <h2 style="margin:0;color:var(--accent)">Sugestão de ordem de entrada <small class="soVoce">só para você · não vai pro site</small></h2>
         <p class="note" style="margin:4px 0 0" id="ordLeilao"></p>
         <p class="ordregra">Sugestão montada pela regra dos últimos leilões: <b>machos antes das fêmeas</b>; depois o grupo de raça (<b>Nelore e ½ Tabapuã</b> → Anelorados → cruzas europeias → Cruz. Industrial → Canchim → <b>Cruzados</b>); dentro do grupo, <b>do mais leve pro mais pesado</b>. Lotes de 1 ou 2 cabeças e vacas (+36 M) vão pro fim de cada sexo.<br>Para mudar: digite o número da ordem, ou segure o botão <b>▲▼</b> e arraste o lote. Um toque na setinha de cima sobe uma posição; na de baixo, desce.</p>
       </div>
@@ -638,12 +658,6 @@ body{touch-action:manipulation}
         <div class="row">
           <button class="btn zap" type="button" id="ordZapPdf">WhatsApp · PDF</button>
           <button class="btn zap" type="button" id="ordZapDoc">WhatsApp · Word</button>
-        </div>
-      </div>
-      <div class="grupo">
-        <span class="rot">Site dos produtores <em id="ordSiteSit"></em></span>
-        <div class="row">
-          <button class="btn" type="button" id="ordSite">Mandar esta ordem pro site</button>
         </div>
       </div>
     </div>
@@ -1718,6 +1732,7 @@ $("c-ok").addEventListener("click",async function(){
 var VIEW="fichas";
 try{VIEW=localStorage.getItem("leiloinga-adm-view")||(window.innerWidth<700?"cam":"fichas");}catch(e){}
 if(location.hash==="#pedidos")VIEW="ped";
+if(location.hash==="#ordem")VIEW="ord";
 var VIEW_ADM=VIEW==="vend"?"fichas":VIEW;if(location.hash==="#adm"&&VIEW_ADM==="vend")VIEW_ADM="fichas";
 if(location.hash==="#vendedores")VIEW="vend";
 if(location.hash==="#adm"&&VIEW==="vend")VIEW="fichas";
@@ -1731,7 +1746,7 @@ function mostrar(v){
   try{localStorage.setItem("leiloinga-adm-view",v);}catch(e){}
   if(v==="cam")renderCam();
   if(v==="rel")renderRel();
-  if(v==="ord")renderOrd();
+  if(v==="ord"){renderOrd();lerOficial();}
 }
 document.querySelectorAll(".abas button").forEach(function(b){b.addEventListener("click",function(){mostrar(b.dataset.v);});});
 
@@ -2065,6 +2080,7 @@ if(GH.token)setTimeout(lerEstadoPub,1500);
 async function limparSite(){
   await gravarTexto(PUB,"lotes.csv","LOTE;RAÇA;IDADE;SEXO;QTDE;PESO MÉDIO;MANGUEIRA;OBSERVAÇÃO\n","Lotes: site limpo para o leilão novo");
   await gravarTexto(PUB,"ordem.txt","","Lotes: ordem de entrada limpa");
+  await gravarTexto(PUB,"ordem-oficial.json","{}\n","Lotes: ordem de entrada oficial limpa");
   await gravarTexto(PUB,"leilao.json",JSON.stringify({nome:"",data:""})+"\n","Lotes: sem leilão no site");
   LEILAO_PUB={nome:"",data:""};
 }
@@ -2674,7 +2690,7 @@ function renderOrd(){
   if(g.mudou)salvar();
   if(g.novos)toast(g.novos+(g.novos>1?" lotes novos foram encaixados":" lote novo foi encaixado")+" na ordem pela regra.",5000);
   var l=ordLista(),cab=0;l.forEach(function(r){cab+=r.qtde||0;});
-  situacaoSite(l);
+  pintaOficial();
   $("ordLeilao").textContent=[S.leilao,S.data,l.length?l.length+" lotes · "+cab+" cabeças":""].filter(Boolean).join(" · ");
   box.textContent="";
   if(!l.length){var v=el("div","vazio2");v.append(el("b",null,"Nenhum lote ainda"),document.createTextNode("A sugestão aparece quando os lotes entram nas fichas (PDF da ordem de entrada ou digitados)."));box.append(v);return;}
@@ -2793,34 +2809,85 @@ $("ordRefazer").addEventListener("click",function(){
 });
 $("ordImprimir").addEventListener("click",function(){ordImprimirPb();});
 
-/* ---------- ordem: mandar pro site dos produtores (só quando tocar no botão) ---------- */
-function situacaoSite(l){
-  var e=$("ordSiteSit");if(!e)return;
-  var pub=S.rows.filter(function(r){return r.osPub!=null&&r.lote!=null;});
-  if(!pub.length){e.className="";e.textContent="· esta ordem ainda não foi pro site";return;}
-  var igual=pub.length===l.length&&l.every(function(r){return r.osPub===r.os;});
-  e.className=igual?"ok":"dif";e.textContent=igual?"· ✓ o site está com esta ordem":"· o site está com a ordem antiga (mudou depois de mandar)";
+/* ---------- ordem oficial: o PDF que o Rafael escolhe vai pro site dos produtores ----------
+   Grava o PDF em ordem/ no LOTES e aponta ordem-oficial.json para ele. O site só mostra se a data for a do leilão no ar.
+   A sugestão abaixo nunca é publicada. */
+var OF_ARQ="ordem-oficial.json",OF={info:null,lido:false,ocupado:false};
+async function lerOficial(){
+  if(OF.ocupado)return;
+  try{var x={};
+    if(GH.token){var rr=await lerArq(PUB,OF_ARQ);if(!rr.naoExiste)x=JSON.parse(rr.texto||"{}");}
+    else{var r=await fetch(RAWPUB+OF_ARQ+"?t="+Date.now(),{cache:"no-store"});if(r.ok)x=await r.json();else if(r.status!==404)throw new Error("erro "+r.status);}
+    if(OF.ocupado)return;
+    OF.info=x&&x.arquivo?x:null;OF.lido=true;
+  }catch(e){OF.lido=false;OF.erro=true;}
+  pintaOficial();
 }
-var siteArm=false,siteArmT=null;
-$("ordSite").addEventListener("click",async function(){
+function pintaOficial(){
+  var st=$("ofSit");if(!st||OF.ocupado)return;
+  var i=OF.info;$("ofVer").hidden=!i;$("ofTira").hidden=!i;
+  if(i)$("ofVer").href=urlPub(i.arquivo);
+  st.className="ofsit";
+  if(!OF.lido){st.textContent=OF.erro?"Não consegui conferir o site agora.":"Conferindo o site…";return;}
+  if(!i){st.textContent="O site está sem ordem de entrada.";return;}
+  var q=new Date(i.em),quando=isNaN(q)?"":" (enviado "+q.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+")";
+  if(i.data===S.data){st.className="ofsit ok";st.textContent="✓ PDF publicado para o leilão de "+i.data+quando+".";}
+  else{st.className="ofsit dif";st.textContent="O PDF guardado é do leilão de "+i.data+" e não é o do leilão escolhido no topo.";}
+}
+async function temVendedor(f){
+  try{var r=await lerPdf(f);return r.info.lotes.some(function(l){return l.vendedor;})||r.linhas.some(function(t){return /\bVendedor(es)?\b/i.test(t);});}
+  catch(e){return false;}
+}
+$("ofEnviar").addEventListener("click",function(){
+  if(TESTE){toast("Leilão de teste: nada vai para o site dos produtores.",5000);return;}
   if(!GH.token){abrirConexao();return;}
-  var l=ordLista();if(!l.length){toast("Ainda não tem lotes na ordem.");return;}
-  var b=this;
-  if(!siteArm){siteArm=true;b.textContent="Toque de novo para mandar pro site";clearTimeout(siteArmT);siteArmT=setTimeout(function(){siteArm=false;b.textContent="Mandar esta ordem pro site";},5000);return;}
-  siteArm=false;clearTimeout(siteArmT);b.disabled=true;b.textContent="Mandando…";
-  var antes={};S.rows.forEach(function(r){antes[r.id]=r.osPub;});
+  if(!S.data){toast("Escolha antes o leilão, na barra “Leilão” no topo.",6000);return;}
+  $("ofArq").click();
+});
+$("ofArq").addEventListener("change",async function(){
+  var f=this.files&&this.files[0];this.value="";if(!f||OF.ocupado||TESTE||!GH.token||!S.data)return;
+  var dataL=S.data,nomeL=S.leilao||"";
+  var ini="";try{ini=await new Response(f.slice(0,1024)).text();}catch(e){}
+  if(ini.indexOf("%PDF")<0){toast("Esse arquivo não é um PDF.",6000);return;}
+  if(f.size>15*1048576){toast("PDF grande demais (mais de 15 MB).",6000);return;}
+  if(await temVendedor(f)){
+    if(!confirm("ATENÇÃO: este PDF parece ter o NOME DOS VENDEDORES.\n\nSe publicar, qualquer pessoa vai ver. O certo é Cancelar e escolher um PDF sem os nomes.\n\nPublicar mesmo assim?"))return;
+  }else if(!confirm("Publicar “"+f.name+"” como a ordem de entrada do leilão de "+dataL+"?\n\nOs produtores vão ver esse PDF no site."))return;
+  var b=$("ofEnviar"),st=$("ofSit");OF.ocupado=true;b.disabled=true;$("ofTira").disabled=true;st.className="ofsit";st.textContent="Enviando o PDF…";
+  var msgFim="",demora=9000;
   try{
     await naFila(async function(){
-      if(!(await conferirLeilaoNovo()))throw new Error("cancelado");
-      S.rows.forEach(function(r){if(r.lote!=null&&r.os!=null)r.osPub=r.os;else delete r.osPub;});
-      await publicarDados();
+      if(S.data!==dataL||!(await conferirLeilaoNovo()))throw new Error("cancelado");
+      var pub=await lerLeilaoPub();
+      if(!pub.data){var l={nome:nomeL,data:dataL};await gravarTexto(PUB,"leilao.json",JSON.stringify(l)+"\n","Lotes: leilão atual");LEILAO_PUB=l;}
+      var velho=null;try{var rv=await lerArq(PUB,OF_ARQ);if(!rv.naoExiste)velho=JSON.parse(rv.texto||"{}").arquivo||null;}catch(e){}
+      var arq="ordem/ordem-"+isoDeBr(dataL)+"-"+Date.now().toString(36)+".pdf";
+      await gravarArq(PUB,arq,await blobB64(f),null,"Lotes: ordem de entrada oficial (PDF)");
+      var info={arquivo:arq,data:dataL,em:new Date().toISOString()};
+      await gravarTexto(PUB,OF_ARQ,JSON.stringify(info)+"\n","Lotes: publica a ordem de entrada oficial");
+      OF.info=info;OF.lido=true;
+      if(velho&&velho!==arq){try{await apagarArq(PUB,velho,"Lotes: apaga a ordem de entrada anterior");}catch(e){}}
     });
-    salvar();renderOrd();
-    toast("Ordem de entrada mandada pro site dos produtores. Aparece lá em 1 a 2 minutos.",6000);
+    await lerEstadoPub();
+    msgFim=ENC.on?"PDF enviado, mas o site está encerrado. Toque em “Reabrir no site” para ele aparecer.":"Pronto! A ordem de entrada aparece no site em 1 a 2 minutos.";
   }catch(e){
-    S.rows.forEach(function(r){if(antes[r.id]==null)delete r.osPub;else r.osPub=antes[r.id];});
-    if(!(e&&e.message==="cancelado"))toast(e&&(e.status===401||e.status===403)?"A chave do GitHub não deixou mandar. Toque no botão da nuvem.":"Não deu para mandar pro site agora. Confira a internet e tente de novo.",7000);
-  }finally{b.disabled=false;b.textContent="Mandar esta ordem pro site";}
+    if(!(e&&e.message==="cancelado"))msgFim=e&&(e.status===401||e.status===403)?"A chave do GitHub não deixou mandar. Toque no botão da nuvem.":"Não deu para enviar o PDF agora. Confira a internet e tente de novo.";
+  }finally{OF.ocupado=false;b.disabled=false;$("ofTira").disabled=false;pintaOficial();if(msgFim)toast(msgFim,demora);}
+});
+$("ofTira").addEventListener("click",async function(){
+  if(TESTE){toast("Leilão de teste: nada muda no site dos produtores.",5000);return;}
+  if(!GH.token){abrirConexao();return;}
+  var i=OF.info;if(!i||OF.ocupado)return;
+  if(!confirm("Tirar a ordem de entrada do site dos produtores?"))return;
+  OF.ocupado=true;this.disabled=true;var ok=false;
+  try{
+    await naFila(async function(){
+      await gravarTexto(PUB,OF_ARQ,"{}\n","Lotes: tira a ordem de entrada do site");
+      try{await apagarArq(PUB,i.arquivo,"Lotes: apaga a ordem de entrada");}catch(e){}
+    });
+    OF.info=null;ok=true;
+  }catch(e){}
+  finally{OF.ocupado=false;this.disabled=false;pintaOficial();toast(ok?"Ordem de entrada retirada. Some do site em 1 a 2 minutos.":"Não deu para tirar agora. Tente de novo.",6000);}
 });
 
 /* ---------- ordem: só os números dos lotes, em PDF ou Word, para mandar pelo WhatsApp ---------- */
