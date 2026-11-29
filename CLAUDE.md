@@ -22,9 +22,9 @@ Os aparelhos falam com o GitHub por uma chave guardada no navegador (localStorag
 ## Páginas do AGENDA (todas em HTML, CSS e JS puro, sem build)
 - `sistema-novo.html` — **painel principal**. Tem menu lateral e cada área abre num iframe (`AREAS`). Grupos do menu:
   - **Geral:** Início (banners animados dos próximos leilões da Leiloingá), Agenda, Previsão do tempo.
-  - **Leilão atual:** Lotes · ADM e Boleta (Início do leilão, Pista, Vendidos, Retorno).
+  - **Leilão atual:** Lotes · ADM, Boleta (Início do leilão, Pista, Vendidos, Retorno) e Site dos produtores.
   - **Pós-leilão:** Pós-leilão, Relatório por categoria, Comissão, Arquivo de leilões, Comparar leilões.
-  - **Divulgação:** Catálogo e Propagandas.
+  - **Divulgação:** Propagandas.
   - Em `?publico=1` mostra só o Início, sem senha e sem menu. É o botão "Agenda" do catálogo.
 - `fichas.html` — **Lotes ADM**. Barra "Leilão" no topo, com os leilões de hoje em diante mais o "🧪 Leilão de teste". Abas: Fichas (PDF da ordem de entrada → Word), Vendedores (cartões; dois cliques para editar; adicionar e excluir; anexar PDF; botão 📷), Câmera (fotos e vídeos para o site, ocultar foto, "Vídeos juntos"), Relatório, Ordem de entrada, Pedidos. Botões "Mandar lotes pro site" e "Encerrar no site".
 - `boleta-nova.html` — **Boleta e Pós-leilão** (o mesmo arquivo; abas `ini, pista, V, R` = leilão atual; `rel, com, cmp` = pós-leilão).
