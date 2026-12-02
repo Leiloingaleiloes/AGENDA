@@ -229,6 +229,25 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
 #v-hoje,#v-documentos{background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .hj-p.solo{grid-column:1/-1}.hj-p .hj-btn{margin-top:10px}
 .hj-nota{color:var(--muted);font-size:13.5px;margin:0}
+.hj-aviso{background:#fff1de;border:1px solid #f0b060;color:#8a4600;border-radius:12px;padding:10px 14px;font-weight:600}
+.hj-prox{background:var(--green);color:#fff;border-radius:16px;padding:16px 18px;display:grid;gap:4px}
+.hj-prox small{color:#bff0c9;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.hj-prox b{font:600 clamp(20px,4.6vw,26px)/1.15 var(--f-display);text-transform:uppercase}
+.hj-prox span{opacity:.92;font-size:14px}.hj-prox div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hj-prox.ok{background:var(--ink)}
+.hj-btn.peq{padding:7px 12px;min-height:36px;font-size:13.5px}
+.rt-t{border:1.5px solid rgba(0,0,0,.18);background:#fff;color:var(--fg);border-radius:10px;padding:7px 12px;min-height:36px;font-weight:600;font-size:13.5px;cursor:pointer}
+.hj-prox .rt-t{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}
+.rt-lista{padding:6px 16px 12px}
+.rt-f{margin:14px 0 4px;font:600 15px var(--f-display);text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
+.rt{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.rt i{font-style:normal;font-weight:700;text-align:center;font-size:17px;color:var(--muted)}
+.rt.ok i{color:var(--green)}.rt.prox i{color:var(--green-2)}
+.rt-c b{display:block;font-size:14.5px}.rt-c small{display:block;color:var(--muted);font-size:12.8px}
+.rt.ok .rt-c b,.rt.na .rt-c b{color:var(--muted);font-weight:500}
+.rt.prox{background:var(--green-soft);margin:0 -10px;padding:9px 10px;border-radius:10px;border-top-color:transparent}
+.rt-b{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+@media (max-width:640px){.rt{grid-template-columns:24px minmax(0,1fr)}.rt-b{grid-column:2;justify-content:flex-start}}
 .hoje{max-width:980px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:16px}
 .hj-cab{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
 .hj-cab small{display:block;color:var(--on-ink-2);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
@@ -350,6 +369,8 @@ const AREAS = [
   {id:'propagandas', nome:'Propagandas', desc:'Artes de divulgação dos leilões', ic:'propagandas', url:'propagandas.html', oculto:true},
   /* atalhos usados pela página Documentos: abrem o Lotes direto na aba certa */
   {id:'docfichas', nome:'Lotes · Fichas', desc:'Escolher o PDF do sistema e gerar as fichas', ic:'fichas', frame:'fichas', url:'fichas.html', h:'fichas', menu:'documentos', oculto:true},
+  {id:'lotesfichas', nome:'Lotes · Fichas', desc:'Conferir os lotes e gerar as fichas em Word', ic:'fichas', frame:'fichas', url:'fichas.html', h:'fichas', menu:'fichas', oculto:true},
+  {id:'doccam', nome:'Lotes · Câmera', desc:'Fotos e vídeos dos lotes', ic:'fichas', frame:'fichas', url:'fichas.html', h:'cam', menu:'fichas', oculto:true},
   {id:'docordem', nome:'Lotes · Ordem de entrada', desc:'Ordem oficial no site dos produtores', ic:'fichas', frame:'fichas', url:'fichas.html', h:'ordem', menu:'documentos', oculto:true},
 ];
 const BY = Object.fromEntries(AREAS.filter(a => a.id).map(a => [a.id, a]));
@@ -586,9 +607,14 @@ const jsonLS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null')
 function leilaoEscolhido(){
   const teste = localStorage.getItem('fichas-modo') === 'teste';
   const x = jsonLS(teste ? 'fichas-teste-v1' : 'fichas-lotes-v1') || {};
-  return {teste, nome: x.leilao || '', data: x.data || '', lotes: (x.rows || []).length};
+  const rows = x.rows || [];
+  return {teste, nome: x.leilao || '', data: x.data || '', lotes: rows.length, duvidas: rows.filter(r => r.duvida).length, feitas: rows.filter(r => r.feita).length};
 }
 const isoDe = d => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
+function posEncerrado(L){
+  const b = jsonLS('leiloinga-boleta-v1'); if (!b || !b.pos || L.teste) return false;
+  return Object.keys(b.pos).some(k => { const x = b.pos[k]; return x && x.data === isoDe(L.data) && x.encerrado && !x.aoVivo; });
+}
 function boletaDoLeilao(L){
   const b = jsonLS('leiloinga-boleta-v1'); if (!b || !b.sess) return null;
   const k = L.teste ? 'teste' : Object.keys(b.sess).find(k => k !== 'teste' && b.sess[k] && b.sess[k].data === isoDe(L.data));
@@ -612,50 +638,74 @@ function avisoSite(L, S){
   return S.leilao.data === L.data ? '' : `O site dos produtores está com o leilão de ${esc(S.leilao.data)}, mas o escolhido no Lotes ADM é o de ${esc(L.data)}. Mande os lotes para o site.`;
 }
 let hojeBusy = false;
+const KROT = 'hoje-roteiro-v1';
+const chaveRot = L => L.teste ? 'teste' : (L.data || 'sem-data');
+function tiques(L){ const t = jsonLS(KROT) || {}; return t[chaveRot(L)] || {}; }
+function trocaTique(L, id){ const t = jsonLS(KROT) || {}, k = chaveRot(L); t[k] = t[k] || {}; if (t[k][id]) delete t[k][id]; else t[k][id] = 1; try { localStorage.setItem(KROT, JSON.stringify(t)); } catch(e){} }
+/* o roteiro do leilão, na ordem em que as coisas acontecem. estado: ok (feito), pend (falta) ou na (não vale no teste) */
+function roteiro(L, B, S, conectado){
+  const T = tiques(L), site = S && S.ok, enc = !!(S && S.estado && S.estado.encerrado), teste = L.teste;
+  const noSite = site && !enc && S.leilao && S.leilao.data === L.data;
+  const man = (id, fase, titulo, det, ir, rot) => ({id, fase, titulo, det, ir, rot, manual: true, estado: T[id] ? 'ok' : 'pend'});
+  const aut = (id, fase, titulo, ok, detOk, detPend, ir, rot, na) => ({id, fase, titulo, ir, rot, estado: na ? 'na' : ok ? 'ok' : 'pend', det: na ? 'No teste o site não é mexido.' : ok ? detOk : detPend});
+  const aguarda = teste ? '' : (S ? '' : 'Conferindo o site…');
+  const mid = site && S.comMidia != null ? S.comMidia : null;
+  return [
+    aut('escolher', 'Antes do leilão', 'Escolher o leilão', !!(L.data || teste), teste ? 'Leilão de teste' : L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()), 'Escolha na barra “Leilão”, no topo do Lotes.', 'fichas', 'Escolher'),
+    aut('nuvem', 'Antes do leilão', 'Conectar este aparelho à nuvem', conectado, 'Conectado.', 'Sem isso os lotes ficam só neste aparelho. O botão fica no topo do Lotes.', 'fichas', 'Conectar'),
+    man('leiloeiro', 'Antes do leilão', 'Escolher o leiloeiro', 'Combine quem vai ser o leiloeiro do dia.', 'comissao', 'Abrir comissão'),
+    man('pisteiros', 'Antes do leilão', 'Conferir os pisteiros', 'Boleta → Início do leilão: confira os nomes dos pisteiros.', 'boleta-ini', 'Abrir boleta'),
+    man('pct', 'Antes do leilão', 'Conferir a comissão da cidade', 'Os percentuais do comprador e do vendedor desta cidade.', 'comissao', 'Abrir comissão'),
+    aut('pdf', 'Antes do leilão', 'Enviar o PDF do sistema (lotes)', L.lotes > 0, L.lotes + ' lotes lançados.', 'Nenhum lote ainda: envie o PDF ou digite os lotes.', 'docfichas', 'Enviar PDF'),
+    aut('duvida', 'Antes do leilão', 'Conferir os lotes com dúvida', L.lotes > 0 && L.duvidas === 0, 'Nenhum lote com dúvida.', L.lotes ? L.duvidas + ' lote(s) com dúvida: corrija na lista.' : 'Primeiro lance os lotes.', 'lotesfichas', 'Ver lotes'),
+    aut('fichas', 'Antes do leilão', 'Gerar as fichas em Word', L.lotes > 0 && L.feitas >= L.lotes, 'Todas as fichas foram feitas.', L.lotes ? L.feitas + ' de ' + L.lotes + ' fichas feitas.' : 'Primeiro lance os lotes.', 'lotesfichas', 'Gerar fichas'),
+    aut('midia', 'Antes do leilão', 'Fotos e vídeos dos lotes', L.lotes > 0 && mid != null && mid >= L.lotes, 'Todos os lotes têm foto ou vídeo.', mid != null ? mid + ' de ' + L.lotes + ' lotes com foto ou vídeo (só estes aparecem no site).' : (aguarda || 'Não consegui ver o site agora.'), 'doccam', 'Abrir câmera', teste),
+    aut('site', 'Antes do leilão', 'Mandar os lotes pro site dos produtores', !!noSite && S.lotesNoSite > 0, S && S.lotesNoSite + ' lotes no site.', enc ? 'O site está encerrado. Reabra no topo do Lotes.' : (S && S.leilao && S.leilao.data !== L.data ? 'O site está com o leilão de ' + S.leilao.data + '. Toque em “Mandar lotes pro site”.' : (aguarda || 'Toque em “Mandar lotes pro site”, no topo do Lotes.')), 'fichas', 'Mandar pro site', teste),
+    aut('ordem', 'Antes do leilão', 'Enviar a ordem oficial (PDF)', !!(S && S.ordem && S.ordem.data === L.data), 'Ordem oficial no site. A Boleta segue essa ordem.', S && S.ordem && S.ordem.data && S.ordem.data !== L.data ? 'O PDF do site é do leilão de ' + S.ordem.data + '. Envie o de hoje.' : (aguarda || 'Ainda não enviada.'), 'docordem', 'Enviar ordem', teste),
+    aut('iniciar', 'No dia do leilão', 'Iniciar o leilão na Boleta', !!B, 'Leilão aberto na Boleta.', 'Boleta → Início do leilão → Iniciar leilão.', 'boleta-ini', 'Abrir boleta'),
+    aut('pista', 'No dia do leilão', 'Marcar vendidos e retornos na pista', !!B && L.lotes > 0 && B.marcados >= L.lotes, 'Todos os lotes marcados.', B ? B.marcados + ' de ' + L.lotes + ' lotes marcados (' + B.vendidos + ' vendidos).' : 'Primeiro inicie o leilão.', 'boleta-pista', 'Abrir pista'),
+    aut('encerrar', 'No dia do leilão', 'Encerrar o leilão', posEncerrado(L), 'Leilão encerrado e no pós-leilão.', 'Boleta → Início do leilão → Encerrar leilão. Passa tudo para o pós-leilão e encerra o site.', 'boleta-ini', 'Abrir boleta', teste),
+    aut('siteEnc', 'No dia do leilão', 'Site dos produtores encerrado', enc, 'Site encerrado: mostra o próximo leilão.', aguarda || 'O “Encerrar leilão” já encerra o site. Confira na aba Site dos produtores.', 'lotes', 'Ver site', teste),
+    man('compradores', 'Depois do leilão', 'Conferir compradores e doações', 'Pós-leilão: confira o comprador de cada lote e as doações.', 'pos', 'Abrir pós-leilão'),
+    man('relatorio', 'Depois do leilão', 'Conferir o relatório por categoria', 'Faixas de peso, raça e médias.', 'relatorio', 'Abrir relatório'),
+    man('comfim', 'Depois do leilão', 'Conferir a comissão', 'Confira a divisão da comissão do leilão.', 'comissao', 'Abrir comissão'),
+  ];
+}
 async function pintaHoje(forca){
   const box = document.getElementById('hoje'); if (!box || hojeBusy) return; hojeBusy = true;
   const L = leilaoEscolhido(), B = boletaDoLeilao(L);
   const conectado = !!localStorage.getItem('leiloinga-adm-gh');
   const desenha = () => {
-    const S = SITE, aviso = avisoSite(L, S), encerrado = !!(S && S.estado && S.estado.encerrado), of = !!(S && S.ordem && L.data && S.ordem.data === L.data);
-    const sitePasso = !S ? 'Conferindo…' : !S.ok ? 'Não consegui ver o site agora' : encerrado ? 'Site encerrado (mostra o próximo leilão)' : S.leilao ? 'No ar: leilão de ' + brData(S.leilao.data) : 'Sem leilão no site';
-    const siteCls = aviso ? 'av' : (S && S.ok && !encerrado && S.leilao && (L.teste || S.leilao.data === L.data)) ? 'ok' : '';
+    const S = SITE, aviso = avisoSite(L, S), R = roteiro(L, B, S, conectado);
+    const feitos = R.filter(x => x.estado !== 'pend').length, prox = R.find(x => x.estado === 'pend');
     const cab = L.data || L.teste
       ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>${L.teste ? '<span class="teste">🧪 NADA VAI PRO SITE</span>' : ''}`
-      : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes ADM</b></div><button type="button" data-ir="fichas">Escolher agora</button>`;
-    const conf = [
-      linhaConf(conectado ? 'ok' : 'av', conectado ? '✓' : '!', conectado ? 'Este aparelho está conectado à nuvem' : 'Este aparelho NÃO está conectado à nuvem', conectado ? '' : 'Sem isso os lotes ficam só aqui. Conecte no Lotes ADM (botão no topo).'),
-      linhaConf(L.lotes ? 'ok' : 'ne', L.lotes ? '✓' : '•', L.lotes ? L.lotes + ' lotes lançados no Lotes ADM' : 'Nenhum lote lançado ainda'),
-      linhaConf(B ? 'ok' : 'ne', B ? '✓' : '•', B ? `Boleta: ${B.marcados} lotes marcados na pista (${B.vendidos} vendidos)` : 'Boleta: o leilão ainda não começou'),
-    ];
-    if (L.teste) conf.push(linhaConf('ne', '•', 'Modo teste: o site não é mexido'));
-    else if (!S) conf.push(linhaConf('ne', '…', 'Conferindo o site dos produtores…'));
-    else if (!S.ok) conf.push(linhaConf('av', '!', 'Não consegui ver o site dos produtores agora', 'Confira a internet e toque em Atualizar.'));
-    else {
-      conf.push(aviso ? linhaConf('av', '!', aviso) : linhaConf(siteCls === 'ok' ? 'ok' : 'ne', siteCls === 'ok' ? '✓' : '•', encerrado ? 'O site dos produtores está encerrado (mostra o próximo leilão)' : S.leilao ? 'O site dos produtores está com o leilão de ' + esc(brData(S.leilao.data)) : 'O site dos produtores ainda não tem leilão'));
-      if (S.lotesNoSite != null && !encerrado) conf.push(linhaConf(S.lotesNoSite ? 'ok' : 'ne', S.lotesNoSite ? '✓' : '•', S.lotesNoSite + ' lotes no site' + (S.comMidia != null ? ' · ' + S.comMidia + ' com foto ou vídeo' : '')));
-      conf.push(of ? linhaConf('ok', '✓', 'Ordem oficial no site', 'PDF enviado em ' + new Date(S.ordem.em).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + ' · a Boleta usa essa ordem')
-        : linhaConf('ne', '•', 'Ordem oficial ainda não enviada', S.ordem && S.ordem.data ? 'O PDF que está no site é do leilão de ' + esc(S.ordem.data) + ' e não aparece para os produtores.' : 'Envie o PDF no Lotes ADM, aba Ordem de entrada.'));
-    }
-    box.innerHTML = `<div class="hj-cab">${cab}</div>
-<div class="hj-passos">
-  <button class="hj-p" type="button" data-ir="documentos"><span class="hj-n">1</span><span><b>Documentos</b><span class="d">Enviar os PDFs: sistema, ordem oficial e boleta</span><span class="e ${of ? 'ok' : ''}">${of ? 'Ordem oficial enviada' : 'Ordem oficial ainda não enviada'}</span></span></button>
-  <button class="hj-p" type="button" data-ir="fichas"><span class="hj-n">2</span><span><b>Lotes</b><span class="d">Conferir lotes, fichas, fotos e vídeos</span><span class="e ${L.lotes ? 'ok' : ''}">${L.lotes ? L.lotes + ' lotes lançados' : 'Nenhum lote ainda'}</span></span></button>
-  <button class="hj-p" type="button" data-ir="lotes"><span class="hj-n">3</span><span><b>Site dos produtores</b><span class="d">O que o produtor vê no QR code</span><span class="e ${siteCls}">${esc(sitePasso)}</span></span></button>
-  <button class="hj-p" type="button" data-ir="boleta"><span class="hj-n">4</span><span><b>Boleta</b><span class="d">Na pista: lance, vendido ou retorno</span><span class="e ${B ? 'ok' : ''}">${B ? B.marcados + ' lotes marcados' : 'Ainda não começou'}</span></span></button>
-  <button class="hj-p solo" type="button" data-ir="depois"><span class="hj-n">5</span><span><b>Depois do leilão</b><span class="d">Pós-leilão, relatórios, comissão, comparar e arquivo</span></span></button>
-</div>
-<div class="hj-conf"><h3>Conferência do leilão <button type="button" id="hjAtu">Atualizar</button></h3>${conf.join('')}</div>
+      : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes</b></div>`;
+    const btn = x => `<button class="hj-btn peq" type="button" data-ir="${x.ir}">${esc(x.rot)}</button>`;
+    let fase = '', linhas = '';
+    R.forEach(x => {
+      if (x.fase !== fase){ fase = x.fase; linhas += `<h4 class="rt-f">${esc(fase)}</h4>`; }
+      const e = x === prox ? 'prox' : x.estado;
+      const ic = x.estado === 'ok' ? '✓' : x.estado === 'na' ? '–' : x === prox ? '▶' : '○';
+      const tique = x.manual ? `<button class="rt-t" type="button" data-tick="${x.id}">${x.estado === 'ok' ? 'Desmarcar' : 'Já fiz'}</button>` : '';
+      linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small></div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
+    });
+    const proxo = prox
+      ? `<div class="hj-prox"><small>Próximo passo · ${feitos} de ${R.length} feitos</small><b>${esc(prox.titulo)}</b><span>${esc(prox.det)}</span><div>${btn(prox)}${prox.manual ? `<button class="rt-t" type="button" data-tick="${prox.id}">Já fiz</button>` : ''}</div></div>`
+      : `<div class="hj-prox ok"><small>${feitos} de ${R.length} feitos</small><b>Tudo feito neste leilão ✓</b></div>`;
+    box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${proxo}<div class="hj-conf rt-lista">${linhas}</div>
 <div class="hj-mais"><button type="button" data-ir="agenda">Agenda de leilões</button><button type="button" data-ir="tempo">Previsão do tempo</button><button type="button" data-ir="propagandas">Propagandas</button></div>`;
+    window.__hojeL = L;
   };
   try { desenha(); if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); } }
   finally { hojeBusy = false; }
 }
 document.getElementById('hoje').addEventListener('click', e => {
   const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
+  const tq = e.target.closest('[data-tick]'); if (tq){ trocaTique(window.__hojeL || leilaoEscolhido(), tq.dataset.tick); pintaHoje(); return; }
   if (e.target.closest('#hjAtu')){ e.target.closest('#hjAtu').textContent = 'Atualizando…'; pintaHoje(true); }
 });
-window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh)/.test(e.key))) pintaHoje(); });
+window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh|hoje-roteiro)/.test(e.key))) pintaHoje(); });
 setInterval(() => { if (atual === 'hoje' && !document.hidden) pintaHoje(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && atual === 'hoje') pintaHoje(); });
 
