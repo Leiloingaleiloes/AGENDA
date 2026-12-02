@@ -153,8 +153,19 @@ body{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14.5px}
 body:is([data-aba=pista],[data-aba=V],[data-aba=R]) .sel,body:not([data-aba=ini]) :is(#hero,#nuvemSt){display:none!important}
 body:not([data-aba=ini]) #bNovo{display:none}
 /* dentro do painel: um caminho só. Anexar PDF do leilão atual = Documentos/Início; atualizar lotes = botão do Início (a sincronização já é automática) */
-html.emb #rSinc,html.emb body[data-aba=ini] .sel{display:none!important}
+html.emb #rSinc,html.emb body[data-aba=ini] .sel,html.emb .hero img,html.emb #nuvemSt{display:none!important}
+html.emb body:not([data-aba=ini]) #msg{display:none!important}
 body[data-aba=cmp] .sel{display:none!important}
+html.emb .kp4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html.emb .kp4 b{font-size:1.55rem;line-height:1.1}
+details.acx{display:block;margin:0 0 6px}details.acx>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid #B4C6B9;border-radius:12px;font-weight:700;background:#fff}details.acx>summary::-webkit-details-marker{display:none}
+details.acx[open]{display:flex;flex-wrap:wrap;gap:8px}details.acx[open]>summary{flex:1 1 100%}
+.cpw .avs{background:#fff1de;border:1px solid #f0b060;color:#8a4600;border-radius:12px;padding:10px 14px;font-weight:600}.cpw .nt{color:#5D675F}
+.conf .cflist{display:grid;gap:2px;margin:6px 0 4px}.cfl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line,#E2E5E1)}.cfl:first-child{border-top:0}
+.cfl i{font-style:normal;font-weight:700;text-align:center;font-size:1.1rem;color:#8a948c}.cfl.pr i{color:#1E8A43}.cfl b{display:block}.cfl small{display:block;color:#5D675F;font-size:.85rem}
+.cfl em{font-style:normal;font-weight:700;font-size:.8rem;color:#1E8A43;background:#E3F4E8;border-radius:999px;padding:4px 10px}.cfl .peq{min-height:38px;padding:0 12px;font-size:.88rem}
+.conf .lnk{display:block;margin:10px auto 0;border:0;background:none;color:#5D675F;text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
+.conf .iniciar:disabled{opacity:.45}
+details.mo{margin-top:10px}details.mo>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #B4C6B9;border-radius:12px;font-weight:700;color:#5D675F}details.mo[open]>summary{margin-bottom:10px}details.mo>summary::-webkit-details-marker{display:none}
 .sel select{font-weight:600}
 /* barra fina da pista */
 .pbar{position:relative;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin:10px 12px 0;padding:10px 14px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:.88rem;color:var(--mut);overflow:hidden}
@@ -542,7 +553,9 @@ DB.posAtual=null;  /* ao abrir, o pós-leilão começa sem leilão escolhido (ex
 var POS_TABS=["rel","com","cmp"];
 function ehPos(t){return POS_TABS.indexOf(t||tab)>=0}
 var ATV={trocou:false},POSESC={feito:false};
-function posPadrao(){var ks=Object.keys(DB.pos);var v=ks.filter(function(k){var P=DB.pos[k];return P.aoVivo&&!P.encerrado&&(P.posN||0)>=5});return v.length?v[0]:null}
+function posPadrao(){var ks=Object.keys(DB.pos);
+  if(EMB){var ok=ks.filter(function(k){var P=DB.pos[k];return P.encerrado||(P.aoVivo&&(P.posN||0)>=5)}).sort(function(a,b){var A=DB.pos[a],B=DB.pos[b];return (B.data||"").localeCompare(A.data||"")||((B.aoVivo?1:0)-(A.aoVivo?1:0))});return ok[0]||null}   /* no painel o Pós-leilão abre direto no leilão mais recente */
+  var v=ks.filter(function(k){var P=DB.pos[k];return P.aoVivo&&!P.encerrado&&(P.posN||0)>=5});return v.length?v[0]:null}
 function atualPadrao(){var modo="";try{modo=localStorage.getItem("fichas-modo")||""}catch(e){}if(modo==="teste"&&DB.sess.teste)return "teste";
   var ad=null;try{ad=JSON.parse(localStorage.getItem("fichas-lotes-v1")||"null")}catch(e){}
   var ks=Object.keys(DB.sess).filter(function(k){return k!=="teste"});if(ad&&ad.data){var di=isoData(ad.data);for(var i=0;i<ks.length;i++)if(DB.sess[ks[i]].data===di)return ks[i]}
@@ -596,7 +609,7 @@ async function posNuvem(P){if(!GH.token||!P)return;clearTimeout(PNV[P.id]);PNV[P
       P.cp=Object.assign({},P.cp||{},c.cp||{});P.doa=Object.assign({},P.doa||{},c.doa||{});if(c.com)P.com=c.com;DB.pos[P.id]=P;salvaLocal()}catch(e){}}
     var body={message:"Pós-leilão: "+titulo(P)+(P.encerrado?" (encerrado)":" ("+P.posN+" lotes)"),content:b64enc(JSON.stringify(P,null,1)+"\n")};if(at)body.sha=at.sha;
     var r=await api(caminho(p),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.ok)NV.sha[p]=(await r.json()).content.sha}catch(e){}},800)}
-function msg(t,c){var m=$("msg");m.textContent=t||"";m.className="msg"+(c?" "+c:"")}
+var msgT=0;function msg(t,c){var m=$("msg");m.textContent=t||"";m.className="msg"+(c?" "+c:"");clearTimeout(msgT);if(t&&c!=="err"&&c!=="erro")msgT=setTimeout(function(){if(m.textContent===t)m.textContent=""},9000)}
 function z(n){return n<10?"0"+n:""+n}
 function brl(n){return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
 function fmt(n){return n.toLocaleString("pt-BR",{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
@@ -895,7 +908,17 @@ function racasSalvas(){var o={};try{o=JSON.parse(localStorage.getItem("leiloinga
 async function puxaRacas(){if(GRF.pediu||!GH.token)return;GRF.pediu=true;
   try{var j=await ler("racas.json");if(!j)return;GRF.racas=JSON.parse(b64dec(j.content)).racas||{};if(tab==="rel")graficosRel()}catch(e){GRF.pediu=false}}
 function graficosRel(){var cx=$("rGfx");if(!cx||!S)return;if(!GRF.rel)GRF.rel=Graficos.criar("rel");if(GRF.rel.no.parentNode!==cx)cx.appendChild(GRF.rel.no);GRF.rel.atualizar(GraficosDados.registros(S,racasSalvas()));puxaRacas()}
-function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&temGraficos(),c=com(),K=calc(),pT=K.pc+K.pv,ct=contas();
+/* compradores: quanto cada um levou (lotes, cabeças, valor e R$/kg). Os nomes vêm da tabela ou do PDF dos compradores */
+function compradoresHtml(){
+  var A={},sem=0,doa=0,nd=0;
+  L.forEach(function(x){var st=situ(x),la=S.la[x.l]||0,v=la*3*x.q;if(st==="D"){nd++;doa+=v;return}if(st!=="V")return;var c=((S.cp||{})[x.l]||"").trim();if(!c){sem++;return}
+    var a=A[c]||(A[c]={n:0,cab:0,v:0,sl:0,nl:0,kg:0});a.n++;a.cab+=x.q;a.v+=v;if(x.p&&la){a.sl+=la*3/x.p;a.nl++;a.kg+=x.q*x.p}});
+  var ks=Object.keys(A).sort(function(a,b){return A[b].v-A[a].v}),pk=function(a){return MEDIA==="kg"?(a.kg?a.v/a.kg:0):(a.nl?a.sl/a.nl:0)};
+  var tot=ks.reduce(function(t,k){t.n+=A[k].n;t.cab+=A[k].cab;t.v+=A[k].v;return t},{n:0,cab:0,v:0});
+  return '<div class="cpw">'+(sem?'<p class="avs">'+sem+(sem===1?' lote vendido está':' lotes vendidos estão')+' sem comprador. Preencha na aba Lotes (ou anexe o PDF dos compradores).</p>':'')+
+   (ks.length?'<div class="tw"><table class="rt"><thead><tr><th>Comprador</th><th class="n">Lotes</th><th class="n">Cabeças</th><th class="n">Valor</th><th class="n">R$/kg</th></tr></thead><tbody>'+ks.map(function(k){var a=A[k];return '<tr><td>'+esc(k)+'</td><td class="n">'+a.n+'</td><td class="n">'+a.cab+'</td><td class="n">'+brl(a.v)+'</td><td class="n">'+f2(pk(a))+'</td></tr>'}).join("")+'</tbody><tfoot><tr><td>'+ks.length+' compradores</td><td class="n">'+tot.n+'</td><td class="n">'+tot.cab+'</td><td class="n">'+brl(tot.v)+'</td><td></td></tr></tfoot></table></div>':'<div class="vazio"><b>Nenhum comprador preenchido</b>Preencha o comprador de cada lote na aba Lotes.</div>')+
+   (nd?'<p class="nt">Doações: '+nd+(nd===1?' lote':' lotes')+' · '+brl(doa)+' (sem comissão)</p>':'')+'</div>'}
+function relatorio(m){$("pos").textContent="";var comp=GRF.ver==="compradores",graf=GRF.ver==="graficos"&&temGraficos(),c=com(),K=calc(),pT=K.pc+K.pv,ct=contas();
   var st0=RF.sc;
   var cont={todos:L.length,V:0,D:0,R:0,F:0};L.forEach(function(x){cont[situ(x)]++});
   var q=RF.q.trim().toLowerCase();
@@ -917,24 +940,24 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
      '<td><select data-qm="'+x.l+'" aria-label="Pisteiro do lote '+z(x.l)+'"><option value="">—</option>'+quem().map(function(n){return '<option'+(S.qm[x.l]===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></td>'+(ED?'<td><button type="button" class="bt exc" data-del="'+x.l+'" aria-label="Excluir lote '+z(x.l)+'">🗑</button></td>':'')+'</tr>'});
   var F=[["todos","Todos"],["V","Vendidos"],["D","Doação"],["R","Retorno"],["F","Sem marcação"]];
   m.innerHTML='<div class="rel"><div class="relh"><div><h2>Relatório pós-leilão</h2><p>'+esc(titulo(S))+(c.cidade?' · '+esc(c.cidade):'')+' · '+L.length+' lotes</p></div>'+
-   '<div class="relb">'+(ED?'<button class="bt" id="rAdd" type="button">+ Incluir lote</button>':'')+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button></div></div>'+
-   '<div class="kp">'+
+   (EMB?'<details class="relb acx"><summary>Ações ▾</summary>':'<div class="relb">')+(ED?'<button class="bt" id="rAdd" type="button">+ Incluir lote</button>':'')+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button>'+(EMB?'</details>':'</div>')+'</div>'+
+   (EMB?'<div class="kp kp4"><div>Vendidos<b>'+ct.V.length+'</b><small>de '+L.length+' lotes · '+K.cab+' cabeças</small></div><div>Retorno<b>'+ct.R.length+'</b><small>'+ct.ret.cab+' cabeças</small></div><div>Média R$/kg<b>'+f2(ct.g.mk)+'</b><small>'+brl(ct.g.mc)+' por cabeça</small></div><div>Faturamento<b>'+brl(K.bruto)+'</b><small>bruto</small></div></div>':'<div class="kp">'+
     '<div>Faturamento bruto<b>'+brl(K.bruto)+'</b><small>'+K.cab+' cabeças vendidas</small></div>'+
     '<div>Vendidos<b>'+ct.V.length+' de '+L.length+'</b><small>lotes</small></div>'+
     '<div>Média<b>R$ '+f2(ct.g.mk)+'/kg</b><small>'+brl(ct.g.mc)+' por cabeça</small></div>'+
     '<div>Retorno<b>'+ct.R.length+(ct.R.length===1?' lote':' lotes')+'</b><small>'+ct.ret.cab+' cabeças</small></div>'+
     '<div>Doações<b>'+brl(K.doa)+'</b><small>'+K.nDoa+' lote(s) · sem comissão</small></div>'+
     '<div>Compradores<b>'+Object.keys(L.reduce(function(o,x){var c=(S.cp||{})[x.l];if(c&&S.st[x.l]==="V")o[c]=1;return o},{})).length+'</b><small>'+L.filter(function(x){return S.st[x.l]==="V"&&!(S.cp||{})[x.l]}).length+' vendidos sem comprador</small></div>'+
-   '</div>'+
-   (temGraficos()?'<div class="modo" role="group" aria-label="Ver como"><button type="button" data-ver="tabela" aria-pressed="'+!graf+'">📋 Tabela</button><button type="button" data-ver="graficos" aria-pressed="'+graf+'">📊 Gráficos</button></div>':'')+
-   (graf?'<div id="rGfx"></div></div>':
+   '</div>')+
+   (temGraficos()||EMB?'<div class="modo" role="group" aria-label="Ver como"><button type="button" data-ver="tabela" aria-pressed="'+(!graf&&!comp)+'">📋 Lotes</button>'+(EMB?'<button type="button" data-ver="compradores" aria-pressed="'+comp+'">🤝 Compradores</button>':'')+(temGraficos()?'<button type="button" data-ver="graficos" aria-pressed="'+graf+'">📊 Gráficos</button>':'')+'</div>':'')+
+   (graf?'<div id="rGfx"></div></div>':comp?compradoresHtml()+'</div>':
    '<div class="flt">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(RF.f===f[0])+'">'+f[1]+' · '+(f[0]==="V"?cont.V+cont.D:cont[f[0]])+'</button>'}).join("")+'<span class="ordb" role="group" aria-label="Ordenar"><button type="button" data-ord="lote" aria-pressed="'+(RF.ord==="lote")+'">Nº do lote</button><button type="button" data-ord="entrada" aria-pressed="'+(RF.ord!=="lote")+'">Ordem de entrada</button></span><span class="rolar"><button type="button" data-rol="-1" aria-label="Rolar a tabela para a esquerda" title="Ver colunas da esquerda">◀</button><button type="button" data-rol="1" aria-label="Rolar a tabela para a direita" title="Ver colunas da direita">▶</button></span><input id="rQ" type="search" placeholder="Buscar lote, vendedor, comprador…" value="'+esc(RF.q)+'"></div>'+
    '<div class="tw"><table class="rt"><thead><tr><th>Lote</th><th class="n">Qtde</th><th>Raça · idade</th><th class="n">Peso</th><th>Vendedor</th><th>Situação</th><th class="n">Lance</th><th class="n">Valor do lote</th><th class="n">R$/kg</th><th class="c">Doação</th><th>Comprador</th><th>Pisteiro</th>'+(ED?'<th></th>':'')+'</tr></thead>'+
    '<tbody>'+(linhas.join("")||'<tr><td colspan="12" style="text-align:center;color:var(--mut);padding:20px">Nenhum lote neste filtro.</td></tr>')+'</tbody>'+
    '<tfoot><tr><td>'+ls.length+' lotes</td><td class="n">'+tq+'</td><td colspan="5">'+tcab+' cab. vendidas</td><td class="n">'+brl(tv)+'</td><td colspan="4"></td></tr></tfoot></table></div><datalist id="cpL">'+compradores().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist></div>');
   m.querySelectorAll("[data-ver]").forEach(function(b){b.onclick=function(){GRF.ver=b.dataset.ver;RF.sc=null;RF.gy=null;var y=window.scrollY;render();window.scrollTo(0,y)}});
   if(!FOTOS.dia||FOTOS.dia!==S.data)carregaFotos(S.data);
-  if(graf){graficosRel();if(RF.gy!=null)window.scrollTo(0,RF.gy)}else ligaTabela(m,st0);
+  if(graf){graficosRel();if(RF.gy!=null)window.scrollTo(0,RF.gy)}else if(!comp)ligaTabela(m,st0);
   if($("rCom"))$("rCom").onclick=function(){tab="com";marcaTab();render()};
   if($("rAdd"))$("rAdd").onclick=function(){var n=L.reduce(function(a,y){return Math.max(a,y.l)},0)+1,o=L.reduce(function(a,y){return Math.max(a,+y.o||0)},0)+1;L.push({l:n,o:o,q:1,s:"M",i:"",r:"",p:0,v:""});S.L=L;salva();RF.f="todos";RF.q="";RF.ord="lote";render();setTimeout(function(){var e=document.querySelector('.tw input[data-ed="q"][data-l="'+n+'"]');if(e){e.scrollIntoView({block:"center"});e.focus();e.select()}},60)};
   if($("rSinc"))$("rSinc").onclick=function(){sincLotes(true)};if($("rAnexa"))$("rAnexa").onclick=function(){$("arqPdf").click()};
@@ -944,7 +967,7 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
 }
 function ligaTabela(m,st0){
   var tw=m.querySelector(".tw");
-  if(st0){tw.scrollTop=st0[0];tw.scrollLeft=st0[1];window.scrollTo(0,st0[2])}
+  if(st0&&tw){tw.scrollTop=st0[0];tw.scrollLeft=st0[1];window.scrollTo(0,st0[2])}
   tw.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-foto]");if(b){e.preventDefault();verFoto(+b.dataset.foto,0)}});
   tw.addEventListener("change",function(e){var t=e.target,l;
     if(t.dataset.st){l=+t.dataset.st;if(t.value)S.st[l]=t.value;else delete S.st[l];if(t.value!=="V")delete S.doa[l]}
@@ -989,28 +1012,53 @@ function compradores(){var o={};try{(JSON.parse(localStorage.getItem("leiloinga-
   Object.keys(DB.pos).forEach(function(k){var c=DB.pos[k].cp||{};Object.keys(c).forEach(function(l){if(c[l])o[c[l]]=1})});return Object.keys(o).sort(function(a,b){return a.localeCompare(b)})}
 function guardaComprador(n){try{var a=JSON.parse(localStorage.getItem("leiloinga-compradores")||"[]")||[];if(a.indexOf(n)<0){a.push(n);localStorage.setItem("leiloinga-compradores",JSON.stringify(a.slice(-800)))}}catch(e){}}
 function iniVazio(m){var ids=Object.keys(DB.sess).sort(function(a,b){return (DB.sess[b].data||"").localeCompare(DB.sess[a].data||"")});
-  m.innerHTML='<div class="ini">'+(PROX?'':'<div class="card2 inic"><h3>Iniciar leilão</h3><p>Abre a boleta do leilão escolhido no Lotes ADM, com os lotes de lá. A cada 5 lotes marcados, o Pós-leilão é atualizado.</p><div class="ab"><button class="bt pri iniciar" type="button" id="vIni">▶ Iniciar leilão</button></div><div class="msg" id="vIniMsg"></div></div>')+(ids.length&&!EMB?'<div class="card2"><h3>Leilões já registrados</h3><div class="recentes">'+ids.slice(0,8).map(function(i){var s=DB.sess[i],n=Object.keys(s.st||{}).length;return '<button type="button" data-ab="'+esc(i)+'"><b>'+esc(s.nome)+'</b><span>'+esc(dataBR(s.data))+' · '+(s.L||[]).length+' lotes · '+n+' marcados</span></button>'}).join("")+'</div></div>':'<div class="vazio"><b>Nenhum leilão registrado</b>Toque em “▶ Iniciar leilão”. Os lotes vêm do Lotes ADM.</div>')+'</div>';
+  if(EMB&&!PROX){var cf=confDia();m.innerHTML='<div class="ini"><div class="card2 conf"><h3>Antes de iniciar</h3>'+confHtml(cf)+'<div class="ab"><button class="bt pri iniciar" type="button" id="vIni"'+(cf.ok?'':' disabled')+'>▶ Iniciar leilão</button></div>'+(cf.ok?'':'<button type="button" class="lnk" id="vForca">Iniciar mesmo assim</button>')+'<div class="msg" id="vIniMsg"></div></div></div>'}
+  else m.innerHTML='<div class="ini">'+(PROX?'':'<div class="card2 inic"><h3>Iniciar leilão</h3><p>Abre a boleta do leilão escolhido no Lotes ADM, com os lotes de lá. A cada 5 lotes marcados, o Pós-leilão é atualizado.</p><div class="ab"><button class="bt pri iniciar" type="button" id="vIni">▶ Iniciar leilão</button></div><div class="msg" id="vIniMsg"></div></div>')+(ids.length&&!EMB?'<div class="card2"><h3>Leilões já registrados</h3><div class="recentes">'+ids.slice(0,8).map(function(i){var s=DB.sess[i],n=Object.keys(s.st||{}).length;return '<button type="button" data-ab="'+esc(i)+'"><b>'+esc(s.nome)+'</b><span>'+esc(dataBR(s.data))+' · '+(s.L||[]).length+' lotes · '+n+' marcados</span></button>'}).join("")+'</div></div>':'<div class="vazio"><b>Nenhum leilão registrado</b>Toque em “▶ Iniciar leilão”. Os lotes vêm do Lotes ADM.</div>')+'</div>';
   m.querySelectorAll("[data-ab]").forEach(function(b){b.onclick=function(){abrir(b.dataset.ab)}});
-  if($("vIni"))$("vIni").onclick=async function(){var b=this;b.disabled=true;var sA=await garanteSessaoAdm(false);
+  var iniciaDia=async function(b){b.disabled=true;var sA=await garanteSessaoAdm(false);
     if(sA){abrir(sA.id);tab="ini";marcaTab();render();return}
     var ad=null;try{ad=JSON.parse(localStorage.getItem("fichas-lotes-v1")||"null")}catch(e){}
     if(ad&&ad.data){var d=isoData(ad.data),s0=sessDoDia(d);if(!s0){s0=novaSessao(cap(ad.leilao)||"Leilão",d,[],QUEM_PADRAO.slice());DB.sess[s0.id]=s0}abrir(s0.id);msg("Boleta aberta. Os lotes entram sozinhos quando forem lançados no Lotes ADM.","bom");return}
-    b.disabled=false;$("vIniMsg").textContent="Escolha primeiro o leilão no Lotes ADM (barra “Leilão”, no topo).";try{window.parent.postMessage({irPara:"fichas"},location.origin)}catch(e){}};}
+    b.disabled=false;$("vIniMsg").textContent="Escolha primeiro o leilão no Lotes ADM (barra “Leilão”, no topo).";try{window.parent.postMessage({irPara:"fichas"},location.origin)}catch(e){}};
+  if($("vIni"))$("vIni").onclick=function(){iniciaDia(this)};if($("vForca"))$("vForca").onclick=function(){$("vIni").disabled=false;iniciaDia($("vIni"))};
+  m.querySelectorAll("[data-irp]").forEach(function(b){b.onclick=function(){try{window.parent.postMessage({irPara:b.dataset.irp},location.origin)}catch(e){}}})}
+/* lista de conferência (só no painel): lotes, leiloeiro, pisteiros, cidade e data. Só libera o botão de iniciar quando tudo está pronto */
+function confDia(){
+  var teste=false,ad=null;try{teste=localStorage.getItem("fichas-modo")==="teste";ad=JSON.parse(localStorage.getItem(teste?"fichas-teste-v1":"fichas-lotes-v1")||"null")}catch(e){}
+  var key=teste?"teste":(ad&&ad.data?isoData(ad.data):""),E=(key&&escLer()[key])||{};
+  var n=ad&&ad.rows?ad.rows.filter(function(r){return r.lote!=null}).length:0;if(!n&&S&&S.L)n=S.L.length;
+  var cid="";if(S&&S.fase!=="teste"&&S.data===key)cid=S.cidade||cidadeDe(S);
+  if(!cid&&ad&&ad.leilao){var nm=ad.leilao.replace(/-[A-Z]{2}\s*$/,""),mm=/\s[–-]\s*([^–-]+)$/.exec(nm);cid=mm?cap(mm[1].trim()):""}
+  var dt=ad&&ad.data?ad.data.slice(0,5):"";
+  var it=[{t:"Lotes do dia",ok:n>0,tx:n>0?n+" lotes vindos do Lotes":"nenhum lote ainda",go:"fichas"},
+          {t:"Leiloeiro",ok:!!E.leiloeiro,tx:E.leiloeiro||"escolha no Hoje",go:"hoje"},
+          {t:"Pisteiros",ok:!!(E.pisteiros&&E.pisteiros.length),tx:(E.pisteiros&&E.pisteiros.length)?E.pisteiros.join(", "):"confirme no Hoje",go:"hoje"},
+          {t:"Cidade e data",ok:!!(cid&&dt),tx:(cid||"sem cidade")+" · "+(dt||"sem data"),go:"fichas"}];
+  return {it:it,ok:it.every(function(x){return x.ok}),cid:cid,dt:dt};
+}
+function confHtml(cf){return '<div class="cflist">'+cf.it.map(function(x){return '<div class="cfl'+(x.ok?' pr':'')+'"><i>'+(x.ok?"✓":"○")+'</i><div><b>'+x.t+'</b><small>'+esc(x.tx)+'</small></div>'+(x.ok?'<em>pronto</em>':'<button type="button" class="bt peq" data-irp="'+x.go+'">Resolver</button>')+'</div>'}).join("")+'</div>'}
 function inicio(m){var a=agDo(S)||S,src=bannerDe(a),ct=contas(),cV=ct.V.length,cR=ct.R.length,fal=ct.falta,pr=Math.round((cV+cR)/Math.max(1,L.length)*100);
-  m.innerHTML='<div class="ini">'+
-   '<div class="capa">'+(src.length?'<div class="ca">'+imgTag(src)+'</div>':'')+'<div class="ci"><span class="kk">'+(S.finalizado?'Leilão finalizado':(a.data&&a.data>=hojeIso()?falta(a):'Leilão'))+'</span>'+
+  var capa='<div class="capa">'+(src.length?'<div class="ca">'+imgTag(src)+'</div>':'')+'<div class="ci"><span class="kk">'+(S.finalizado?'Leilão finalizado':(a.data&&a.data>=hojeIso()?falta(a):'Leilão'))+'</span>'+
     '<label class="lb" for="iNome">Nome do leilão</label><input id="iNome" class="big" value="'+esc(S.nome)+'">'+
     '<div class="dois"><div><label class="lb" for="iData">Data</label><input id="iData" type="date" value="'+esc(S.data||"")+'"></div><div><label class="lb" for="iCid">Cidade</label><input id="iCid" value="'+esc(S.cidade||cidadeDe(S))+'"></div></div>'+
     '<div class="prog"><div><b>'+cV+'</b> vendidos</div><div><b>'+cR+'</b> retorno</div><div><b>'+fal+'</b> faltam</div><div><b>'+L.length+'</b> lotes</div><i style="width:'+pr+'%"></i></div>'+
-    '<div class="ab"><button class="bt pri iniciar" type="button" id="iPista">'+(!L.length?'Ainda sem lotes · lance no Lotes ADM':fal===L.length?'▶ Iniciar leilão':fal?'▶ Continuar leilão':'Ver pós-leilão ▶')+'</button><button class="bt" type="button" id="iLotes">↻ Atualizar lotes</button></div></div></div>'+
-   (S.fase==="teste"?'':'<div class="card2"><h3>Boleta em PDF</h3><p>Quando outra pessoa fez a boleta: anexe o PDF e os lances, vendidos e retornos entram neste leilão. Se o modelo do PDF ainda não for conhecido, ele fica guardado para ensinarmos o sistema a ler.</p><div class="ab"><button class="bt pri" type="button" id="iPdfB">📄 Anexar PDF da boleta</button></div><div class="msg" id="iPdfMsg"></div></div>')+
-   '<div class="card2"><h3>Pisteiros deste leilão</h3><p>Aparecem como botões na pista. Toque no × para tirar.</p><div class="chips" id="iQ">'+quem().map(function(n,i){return '<span class="chip">'+esc(n)+'<button type="button" data-rq="'+i+'" aria-label="Tirar '+esc(n)+'">×</button></span>'}).join("")+'</div>'+
+    '<div class="ab"><button class="bt pri iniciar" type="button" id="iPista">'+(!L.length?'Ainda sem lotes · lance no Lotes ADM':fal===L.length?'▶ Iniciar leilão':fal?'▶ Continuar leilão':'Ver pós-leilão ▶')+'</button><button class="bt" type="button" id="iLotes">↻ Atualizar lotes</button></div></div></div>';
+  var pdfB=S.fase==="teste"?'':'<div class="card2"><h3>Boleta em PDF</h3><p>Quando outra pessoa fez a boleta: anexe o PDF e os lances, vendidos e retornos entram neste leilão. Se o modelo do PDF ainda não for conhecido, ele fica guardado para ensinarmos o sistema a ler.</p><div class="ab"><button class="bt pri" type="button" id="iPdfB">📄 Anexar PDF da boleta</button></div><div class="msg" id="iPdfMsg"></div></div>';
+  var pis='<div class="card2"><h3>Pisteiros deste leilão</h3><p>Aparecem como botões na pista. Toque no × para tirar.</p><div class="chips" id="iQ">'+quem().map(function(n,i){return '<span class="chip">'+esc(n)+'<button type="button" data-rq="'+i+'" aria-label="Tirar '+esc(n)+'">×</button></span>'}).join("")+'</div>'+
     '<div class="addq"><input id="iQn" placeholder="Nome do pisteiro" autocomplete="off"><button class="bt" type="button" id="iQa">Adicionar</button></div>'+
-    '<label class="chk"><input type="checkbox" id="iQp"> Usar estes pisteiros nos próximos leilões</label></div>'+
-   (S.fase==="teste"?'<div class="card2"><h3>Leilão de teste</h3><p>Treino: nada daqui vai para a nuvem, o site dos produtores ou o pós-leilão.</p><div class="ab"><button class="bt can" type="button" id="iTesteX">Apagar teste</button></div></div>':
-   '<div class="card2"><h3>Encerrar o leilão</h3><p>Uma coisa só: fecha a boleta, tira os lotes e a ordem de entrada do site dos produtores (troca o banner pelo próximo leilão) e passa tudo para o Pós-leilão. Durante o leilão, o Pós-leilão já vai sendo atualizado a cada 5 lotes.</p><div class="ab"><button class="bt pri" type="button" id="iEnc">⏹ Encerrar leilão</button><button class="bt" type="button" id="iPdf">Exportar PDF</button></div></div>')+
-   '<div class="card2 perigo"><h3>Apagar</h3><div class="ab"><button class="bt" type="button" id="iLimpa">Limpar marcações e lances</button><button class="bt can" type="button" id="iCanc">Excluir este leilão</button></div></div>'+
-  '</div>';
+    '<label class="chk"><input type="checkbox" id="iQp"> Usar estes pisteiros nos próximos leilões</label></div>';
+  var enc=S.fase==="teste"?'<div class="card2"><h3>Leilão de teste</h3><p>Treino: nada daqui vai para a nuvem, o site dos produtores ou o pós-leilão.</p><div class="ab"><button class="bt can" type="button" id="iTesteX">Apagar teste</button></div></div>':
+   '<div class="card2"><h3>Encerrar o leilão</h3><p>Uma coisa só: fecha a boleta, tira os lotes e a ordem de entrada do site dos produtores (troca o banner pelo próximo leilão) e passa tudo para o Pós-leilão. Durante o leilão, o Pós-leilão já vai sendo atualizado a cada 5 lotes.</p><div class="ab"><button class="bt pri" type="button" id="iEnc">⏹ Encerrar leilão</button><button class="bt" type="button" id="iPdf">Exportar PDF</button></div></div>';
+  var apagar='<div class="card2 perigo"><h3>Apagar</h3><div class="ab"><button class="bt" type="button" id="iLimpa">Limpar marcações e lances</button><button class="bt can" type="button" id="iCanc">Excluir este leilão</button></div></div>';
+  if(EMB){
+    var cf=confDia(),ini0=L.length&&fal===L.length&&!S.iniciado,lab=!L.length?'Ainda sem lotes · lance no Lotes':fal===L.length?'▶ Iniciar leilão':fal?'▶ Continuar leilão':'Ver pós-leilão ▶',trava=ini0&&!cf.ok;
+    var topo=ini0?'<div class="card2 conf"><h3>Antes de iniciar</h3>'+confHtml(cf)+'<div class="ab"><button class="bt pri iniciar" type="button" id="iPista"'+(trava?' disabled':'')+'>'+lab+'</button></div>'+(trava?'<button type="button" class="lnk" id="vForca">Iniciar mesmo assim</button>':'')+'</div>'
+      :'<div class="card2 conf"><span class="kk">'+(S.finalizado?'Leilão finalizado':'Leilão em andamento')+'</span><h3>'+esc(S.nome)+'</h3><p>'+esc(dataBR(S.data))+(cf.cid?' · '+esc(cf.cid):'')+'</p><div class="prog"><div><b>'+cV+'</b> vendidos</div><div><b>'+cR+'</b> retorno</div><div><b>'+fal+'</b> faltam</div><div><b>'+L.length+'</b> lotes</div><i style="width:'+pr+'%"></i></div>'+(cf.ok?'':confHtml(cf))+'<div class="ab"><button class="bt pri iniciar" type="button" id="iPista">'+lab+'</button></div></div>';
+    var dados='<div class="card2"><h3>Dados do leilão</h3><label class="lb" for="iNome">Nome do leilão</label><input id="iNome" class="big" value="'+esc(S.nome)+'"><div class="dois"><div><label class="lb" for="iData">Data</label><input id="iData" type="date" value="'+esc(S.data||"")+'"></div><div><label class="lb" for="iCid">Cidade</label><input id="iCid" value="'+esc(S.cidade||cidadeDe(S))+'"></div></div><div class="ab"><button class="bt" type="button" id="iLotes">↻ Atualizar lotes</button></div></div>';
+    m.innerHTML='<div class="ini">'+topo+(ini0?'':enc)+'<details class="mo"><summary>Mais opções</summary>'+dados+pdfB+pis+(ini0?enc:'')+apagar+'</details></div>';
+    var vf=$("vForca");if(vf)vf.onclick=function(){$("iPista").disabled=false;$("iPista").onclick()};
+    m.querySelectorAll("[data-irp]").forEach(function(b){b.onclick=function(){try{window.parent.postMessage({irPara:b.dataset.irp},location.origin)}catch(e){}}});
+  } else m.innerHTML='<div class="ini">'+capa+pdfB+pis+enc+apagar+'</div>';
   function muda(){S.nome=$("iNome").value.trim()||"Leilão";S.data=$("iData").value;var c=$("iCid").value.trim();S.cidade=c;if(S.com&&!S.com.comp&&!S.com.vend){S.com=null}salva();montaSel()}
   ["iNome","iData","iCid"].forEach(function(id){$(id).onchange=muda});
   $("iPista").onclick=function(){if(L.length&&fal===L.length&&!S.iniciado){S.iniciado=new Date().toISOString();S.cur=proximo(0);salva()}if(!L.length){try{window.parent.postMessage({irPara:"fichas"},location.origin)}catch(e){}return}tab=fal?"pista":"rel";marcaTab();render();window.scrollTo(0,0)};

@@ -184,6 +184,25 @@ td input:focus{border-color:var(--destaque)}
 @keyframes pisca{50%{opacity:.3}}
 /* dentro do painel cada tarefa tem um caminho só: o relatório fica em "Depois do leilão", PDF e envio ao site em Documentos e no botão do topo */
 html.emb-rel header.top,html.emb-rel .abas{display:none!important}
+/* dentro do painel: sem título repetido, sem links que já existem no menu, abas compactas */
+html.emb .marca,html.emb header.top .home:not(.pubtop):not(.enctop),html.emb #camAjuda{display:none!important}
+html.emb header.top{margin-bottom:6px}
+html.emb header.top .row{display:flex;flex-wrap:wrap;gap:6px}
+html.emb header.top .pubtop,html.emb header.top .enctop{flex:1 1 150px;min-height:44px;text-align:center}
+html.emb .abas,html.emb header.top .pubtop,html.emb header.top .enctop{display:none!important}
+.voltaHub,.hub{display:none}
+html.emb .voltaHub{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
+html.emb.emb-hub .voltaHub,html.emb-rel .voltaHub{display:none!important}
+.voltaHub .btn{min-height:44px;padding:0 16px;font-weight:700}.voltaHub b{font:700 1.15rem var(--f-display);text-transform:uppercase}
+.hub .bl{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:2px 12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.hub .bl .n{grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 1.2rem var(--f-display)}
+.hub .bl.ok .n{background:#1E8A43}
+.hub .bl h3{margin:0;font:700 1.15rem/1.15 var(--f-display);text-transform:uppercase}
+.hub .bl p{margin:0;color:var(--muted);font-size:.9rem;grid-column:2}
+.hub .bl p b.ok{color:#1E8A43}.hub .bl p b.av{color:#b35c00}
+.hub .bl .btn{grid-column:3;grid-row:1/3;margin:0;min-height:46px;padding:0 12px;font-weight:700;font-size:.9rem;max-width:132px;line-height:1.15}
+.hub .mais{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.hub .mais .btn{flex:1 1 140px;min-height:44px}
+html.emb .hub{display:block}
 html.emb .abas button[data-v="rel"],html.emb #enviarSemFicha,html.emb #pubDados,html.emb #vendNovo,html.emb #vendPdf{display:none!important}
 .abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;max-width:860px;margin:4px 0 14px;padding:5px;border-radius:14px;background:var(--surface-2);border:1.5px solid #B4C6B9}
 .abas button{min-height:46px;border:0;border-radius:10px;background:none;font:700 1.1rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer}
@@ -515,6 +534,11 @@ body{touch-action:manipulation}
     <div class="rgl" id="resgLista"></div>
   </section>
 
+  <div class="voltaHub" id="voltaHub"><button class="btn" type="button" id="hubVolta">‹ Lotes</button><b id="hubTit"></b></div>
+  <div class="hub" id="v-hub" hidden>
+    <div id="hubBlocos"></div>
+    <div class="mais"><button class="btn" type="button" data-hubgo="vend">Vendedores</button><button class="btn" type="button" data-hubgo="ped">✍ Pedidos</button></div>
+  </div>
   <div id="v-fichas">
   <p class="lead2">Escolha o PDF da ordem de entrada, confira os lotes e baixe as fichas em Word, uma por página.</p>
 
@@ -1758,11 +1782,15 @@ var VIEW_ADM=VIEW==="vend"||(EMB&&VIEW==="rel")?"fichas":VIEW;if(location.hash==
 if(location.hash==="#vendedores")VIEW="vend";
 if(location.hash==="#adm"&&VIEW==="vend")VIEW="fichas";
 if(HASHV[location.hash])VIEW=HASHV[location.hash];
-window.addEventListener("hashchange",function(){var h=location.hash;if(HASHV[h])mostrar(HASHV[h]);else if(h==="#adm"&&(VIEW==="vend"||(EMB&&VIEW==="rel")))mostrar(VIEW_ADM||"fichas");});
+if(EMB&&(location.hash==="#adm"||(!HASHV[location.hash]&&VIEW!=="hub")))VIEW="hub";   /* no painel o Lotes abre nos 4 blocos */
+if(VIEW==="hub"&&!EMB)VIEW="fichas";
+window.addEventListener("hashchange",function(){var h=location.hash;if(EMB&&h==="#adm"){mostrar("hub");return;}if(HASHV[h])mostrar(HASHV[h]);else if(h==="#adm"&&(VIEW==="vend"||(EMB&&VIEW==="rel")))mostrar(VIEW_ADM||"fichas");});
 function mostrar(v){
-  VIEW=v;$("v-fichas").hidden=v!=="fichas";$("v-vend").hidden=v!=="vend";$("v-cam").hidden=v!=="cam";$("v-rel").hidden=v!=="rel";$("v-ord").hidden=v!=="ord";$("v-ped").hidden=v!=="ped";
+  if(v==="hub"&&!EMB)v="fichas";
+  VIEW=v;$("v-hub").hidden=v!=="hub";document.documentElement.classList.toggle("emb-hub",v==="hub");$("hubTit").textContent={fichas:"Lotes e fichas",cam:"Fotos e vídeos",ord:"Ordem de entrada",vend:"Vendedores",ped:"Pedidos"}[v]||"";if(v==="hub")renderHub();
+  $("v-fichas").hidden=v!=="fichas";$("v-vend").hidden=v!=="vend";$("v-cam").hidden=v!=="cam";$("v-rel").hidden=v!=="rel";$("v-ord").hidden=v!=="ord";$("v-ped").hidden=v!=="ped";
   document.documentElement.classList.toggle("emb-rel",!!(EMB&&v==="rel"));
-  if(v==="vend")renderVend();else if(!(EMB&&v==="rel"))VIEW_ADM=v;
+  if(v==="vend")renderVend();else if(!(EMB&&v==="rel")&&v!=="hub")VIEW_ADM=v;
   try{if(window.parent!==window)window.parent.postMessage({fichasView:v},location.origin);}catch(e){}
   if(v==="ped")carregarPedidos();
   document.querySelectorAll(".abas button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v));});
@@ -2384,6 +2412,8 @@ $("pubDados").addEventListener("click",async function(){
 });
 /* botão do topo: manda os dados dos lotes pro site dos produtores sem precisar abrir a aba Câmera */
 $("enviarSemFicha").addEventListener("click",function(){$("pubTopo").click();});
+/* o painel (Site dos produtores) pede para apertar os botões do topo; as confirmações continuam aqui */
+window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||!e.data.acaoSite)return;var b=$(e.data.acaoSite==="encerrar"?"encTopo":"pubTopo");if(b)b.click();});
 $("pubTopo").addEventListener("click",async function(){
   if(!GH.token){abrirConexao();return;}
   if(!S.rows.some(function(r){return r.lote!=null;})){toast("Ainda não tem lotes nas fichas para mandar.");return;}
@@ -3253,6 +3283,24 @@ $("pedEnviar").addEventListener("click",async function(){
 });
 
 /* ---------- início ---------- */
+
+/* ---------- painel: os 4 blocos do Lotes (lotes → fotos → ordem → site) ---------- */
+function renderHub(){
+  var el=$("hubBlocos");if(!el)return;
+  var lotes=S.rows.filter(function(r){return r.lote!=null;}),n=lotes.length,duv=lotes.filter(function(r){return r.duvida;}).length;
+  var comFoto=null;if(MID.carregado){comFoto=lotes.filter(function(r){var m=MID.dados[String(r.lote)]||{};return(m.fotos||[]).length||(m.videos||[]).length;}).length;}
+  var ord=OF&&OF.info,ordTxt=ord?'<b class="ok">PDF oficial enviado</b>':(OF&&OF.lido?'<b class="av">falta o PDF oficial</b>':'conferindo…');
+  var b1=n?'<b class="ok">'+n+' lotes</b>'+(duv?' · <b class="av">'+duv+' com dúvida</b>':' · sem dúvida'):'<b class="av">nenhum lote ainda</b>';
+  var b2=comFoto==null?(GH.token?'conferindo…':'conecte à nuvem para ver'):'<b class="'+(n&&comFoto>=n?'ok':'av')+'">'+comFoto+' de '+n+'</b> com foto ou vídeo';
+  var b4=ENC.on?'<b class="av">encerrado no site</b>':'toque para mandar os lotes de agora';
+  function bl(num,titulo,txt,ok,go,rot,cls){return '<section class="bl'+(ok?' ok':'')+'"><span class="n">'+(ok?'✓':num)+'</span><h3>'+titulo+'</h3><p>'+txt+'</p><button class="btn'+(cls||' pri')+'" type="button" data-hubgo="'+go+'">'+rot+'</button></section>';}
+  el.innerHTML=bl(1,'Lotes e fichas',b1,n>0&&!duv,'fichas','Abrir lotes')+bl(2,'Fotos e vídeos',b2,!!n&&comFoto!=null&&comFoto>=n,'cam','Câmera')+bl(3,'Ordem de entrada',ordTxt,!!ord,'ord','Ordem')+bl(4,'Site dos produtores',b4,false,'site','⬆ Mandar pro site');
+}
+document.addEventListener("click",function(e){
+  var g=e.target.closest&&e.target.closest("[data-hubgo]");if(g){var v=g.dataset.hubgo;if(v==="site")$("pubTopo").click();else mostrar(v);return;}
+  if(e.target.closest&&e.target.closest("#hubVolta"))mostrar("hub");
+});
+setInterval(function(){if(VIEW==="hub"&&!document.hidden)renderHub();},2500);
 carregarLocal();mostrar(VIEW);render();renderFiles();limparMan();iniciarNuvem();
 window.__fichas_estado=function(){return S;};
 </script>

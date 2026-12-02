@@ -283,6 +283,82 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
 .sitebar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer}
 .sitebar .gap{flex:1}
 @media (max-width:600px){.sitebar{font-size:12.5px;padding:6px 10px;gap:4px 10px}.sitebar .nm{display:none}.sitebar .gap{display:none}.sitebar button{padding:4px 9px}}
+
+/* ---------- Hoje (painel): contador, leiloeiro/pisteiros e lista curta ---------- */
+.hj-hero{background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;display:grid;gap:12px}
+.hj-hero .top2{display:flex;align-items:center;gap:14px}
+.hj-num{display:flex;align-items:baseline;gap:10px}
+.hj-num b{font:700 clamp(54px,16vw,76px)/.9 var(--f-display);color:var(--green-2)}
+.hj-num span{font-size:13.5px;line-height:1.25;color:var(--on-ink-2)}
+.hj-bar{height:8px;border-radius:6px;background:var(--ink-3);overflow:hidden}.hj-bar i{display:block;height:8px;background:var(--green-2);transition:width .4s}
+.hj-nx small{display:block;color:#bff0c9;font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hj-nx b{display:block;font:600 clamp(20px,5vw,26px)/1.15 var(--f-display);text-transform:uppercase;margin-top:2px}
+.hj-nx>span{display:block;opacity:.9;font-size:13.5px;margin-top:2px}
+.hj-nx .ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.hj-nx .ac em{font-style:normal;color:#bff0c9;font-size:13px}
+.hj-nx .rt-t{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}
+.hj-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hj-box{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}
+.hj-box small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.hj-box>b{display:block;font:600 20px/1.2 var(--f-display);text-transform:uppercase;margin-top:2px}
+.hj-box>b i{font-style:normal;color:#b35c00;font-size:13px;font-family:var(--f-body);text-transform:none;font-weight:600}
+.hj-box .chs{margin-top:6px}.hj-box .chs .ch{padding:6px 11px;min-height:36px;font-size:.82rem}
+.hj-site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13.5px}
+.hj-site b{font-weight:700}.hj-site b.ok{color:var(--green)}.hj-site b.av{color:#b35c00}.hj-site .gap{flex:1}
+.hj-todos{display:flex;justify-content:center}
+.hj-todos button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:40px}
+@media (max-width:640px){.hj-duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hj-cab{flex-wrap:nowrap;padding:10px 14px;gap:8px}.hj-cab b{font-size:18px}.hj-cab button{padding:6px 12px;min-height:36px;font-size:13px;flex:none}.hj-cab small{font-size:11px}}
+
+/* ---------- Documentos (lista) e Site dos produtores (painel) e Mais (cartões) ---------- */
+#v-site,#v-mais{background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;min-height:72px}
+.dl:hover{border-color:var(--green-2)}
+.dl b{display:block;font:600 19px/1.2 var(--f-display);text-transform:uppercase}.dl small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.dl em{font-style:normal;font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:#fff1de;color:#8a4600;white-space:nowrap}
+.dl em.ok{background:var(--green-soft);color:var(--green)}.dl em.op{background:#eef1ee;color:var(--muted)}
+.dls{display:grid;gap:10px}
+.sp-st{background:var(--ink);color:#fff;border-radius:18px;padding:18px;display:grid;gap:6px}
+.sp-st small{color:var(--on-ink-2);font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.sp-st b{font:700 clamp(40px,12vw,58px)/1 var(--f-display);text-transform:uppercase;color:var(--green-2)}
+.sp-st b.enc{color:#ffb4a8}.sp-st b.av{color:var(--gold)}
+.sp-st span{color:#D3DCD5;font-size:14px}
+.sp-l{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.sp-l b.ok{color:var(--green)}.sp-l b.av{color:#b35c00}
+.sp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sp-g button,.sp-big{min-height:48px;border:1.5px solid var(--line);background:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+.sp-big{width:100%;background:var(--green-2);border-color:var(--green-2);color:#04210c;min-height:54px;font-size:16px}
+.sp-perigo{margin-top:6px;padding-top:14px;border-top:2px dashed var(--line);display:grid;gap:10px}
+.sp-perigo .sp-big.enc{background:#fff;border-color:#b42318;color:#b42318}
+.sp-qr{display:none;justify-self:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px}.sp-qr.on{display:block}.sp-qr img{display:block;width:200px;height:200px}
+.mc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mc button{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;min-height:132px;cursor:pointer}
+.mc button:hover{border-color:var(--green-2)}
+.mc svg{width:30px;height:30px;color:var(--green)}
+.mc b{font:600 21px/1.15 var(--f-display);text-transform:uppercase}.mc small{color:var(--muted);font-size:13px}
+.mc-t{background:none!important;border:0!important;min-height:44px!important;grid-column:1/-1;flex-direction:row!important;align-items:center!important;min-height:52px!important;color:var(--muted)}
+
+/* ---------- barra de baixo: celular e tablet em pé ---------- */
+.bar,.sheet,.scrimb{display:none}
+@media (max-width:860px){
+  :root{--bar:calc(62px + env(safe-area-inset-bottom,0px))}
+  .side,.scrim,.burger{display:none!important}
+  .main{height:calc(100svh - var(--bar))}
+  .toast{bottom:calc(var(--bar) + 14px)}
+  .bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;height:var(--bar);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--ink);z-index:55;border-top:1px solid var(--ink-line)}
+  .bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--on-ink-2);font:600 12.5px var(--f-body);cursor:pointer;min-height:62px}
+  .bar button svg{width:24px;height:24px}
+  .bar button.a{color:#fff;background:linear-gradient(0deg,rgba(36,181,59,.22),transparent)}.bar button.a svg{color:var(--green-2)}
+  body.sh-on .scrimb{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:52}
+  body.sh-on .sheet{display:block;position:fixed;left:0;right:0;bottom:var(--bar);z-index:54;background:#fff;border-radius:20px 20px 0 0;padding:14px 14px 12px;max-height:72svh;overflow-y:auto;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+  .sheet h3{margin:0 4px 8px;font:600 15px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sheet button{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 12px;border:0;border-radius:12px;background:none;text-align:left;cursor:pointer}
+  .sheet button:active,.sheet button.on{background:var(--green-soft)}
+  .sheet button svg{width:22px;height:22px;color:var(--green);flex:none}
+  .sheet button b{display:block;font-weight:600;font-size:15.5px}.sheet button small{display:block;color:var(--muted);font-size:12.5px}
+  html.publico .bar,html.publico .sheet,html.publico .scrimb{display:none!important}
+  html.publico .main{height:100svh}
+}
 html,body{overscroll-behavior:none;overflow-x:hidden}
 body{touch-action:manipulation}
 </style>
@@ -306,12 +382,17 @@ body{touch-action:manipulation}
     <div class="stage" id="stage">
       <section class="view on" id="v-hoje"><div class="hoje" id="hoje"></div></section>
       <section class="view" id="v-documentos"><div class="hoje" id="documentos"></div></section>
+      <section class="view" id="v-site"><div class="hoje" id="sitep"></div></section>
+      <section class="view" id="v-mais"><div class="hoje" id="maisp"></div></section>
       <section class="view" id="v-inicio">
         <div class="car" id="car"><div class="vazio" id="carMsg"><div><div class="spin"></div>Carregando os próximos leilões…</div></div></div>
       </section>
     </div>
   </div>
 </div>
+<nav class="bar" id="bar" aria-label="Menu principal"></nav>
+<div class="scrimb" id="scrimb"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Escolher tela"></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -354,10 +435,11 @@ const AREAS = [
         {h:'pista',nome:'Pista',desc:'Lote a lote: lance, vendido ou retorno'},
         {h:'V',nome:'Vendidos',desc:'Lotes vendidos'},
         {h:'R',nome:'Retorno',desc:'Lotes que voltaram'}]},
-  {id:'lotes', nome:'Site dos produtores', desc:'O que o produtor vê no link do QR code', ic:'lotes', url:'../LOTES/'},
+  {id:'site', nome:'Site dos produtores', desc:'No ar, mandar os lotes e encerrar', ic:'lotes'},
+  {id:'lotes', nome:'Site dos produtores', desc:'Como o produtor vê o catálogo (link do QR code)', ic:'lotes', url:'../LOTES/', menu:'site', oculto:true},
   {grp:'Depois e mais'},
   {id:'depois', nome:'Depois do leilão', desc:'Pós-leilão, relatórios, comissão e arquivo', ic:'pos', filhos:['pos','relatorio','pesoidade','comissao','comparar','arquivo']},
-  {id:'mais', nome:'Mais', desc:'Agenda, previsão do tempo e propagandas', ic:'agenda', filhos:['agenda','tempo','propagandas']},
+  {id:'mais', nome:'Mais', desc:'Agenda, previsão do tempo e propagandas', ic:'agenda', filhos:['agenda','tempo','propagandas'], tela:true},
   /* telas que só aparecem dentro de "Depois do leilão" e "Mais" (continuam com o mesmo endereço de sempre) */
   {id:'pos', nome:'Pós-leilão', desc:'Leilões encerrados e o de hoje (a cada 5 lotes) · comprador, doação e valores', ic:'pos', frame:'boleta', url:'boleta-nova.html?embed=1', aberta:'boleta-nova.html', h:'rel', oculto:true},
   {id:'relatorio', nome:'Relatório por categoria', desc:'Peso, raça, idade e sexo · médias de R$/kg', ic:'relatorio', url:'relatorio-novo.html', oculto:true},
@@ -404,7 +486,7 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 const frames = {};
 let atual = 'hoje', subAtual = {boleta:'ini'};
 
-const semQuadro = id => id === 'inicio' || id === 'hoje' || id === 'documentos';
+const semQuadro = id => ['inicio','hoje','documentos','site','mais'].includes(id);
 function ajustarPagina(fr, fid){
   let d; try { d = fr.contentDocument; } catch(e){ return; }
   if (!d || !d.head) return;
@@ -424,14 +506,13 @@ function ajustarPagina(fr, fid){
 function abrirFrame(a, h){
   const fid = a.frame || a.id;
   const v = document.createElement('section');
-  v.className = 'view' + (a.id === 'lotes' ? ' comfaixa' : ''); v.id = 'v-' + fid;
+  v.className = 'view'; v.id = 'v-' + fid;
   v.innerHTML = `<div class="loading"><div><div class="spin"></div>Carregando…</div></div>`;
   const fr = document.createElement('iframe');
   fr.title = a.frame === 'boleta' ? 'Boleta' : a.frame === 'fichas' ? 'Lotes · ADM' : a.nome; fr.src = a.url + (a.url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Math.floor(Date.now() / 6e5) + (h ? '#' + h : '');  /* sempre pega a versão nova da página (no máximo 10 min de atraso) */
   fr.setAttribute('allow', 'camera; microphone; clipboard-write; fullscreen');
   fr.addEventListener('load', () => { v.querySelector('.loading').classList.add('off'); ajustarPagina(fr, fid); });
   v.prepend(fr); stage.appendChild(v);
-  if (a.id === 'lotes'){ const fx = document.createElement('div'); fx.className = 'sitebar'; fx.id = 'sitebar'; v.prepend(fx); pintaFaixaSite(); }
   frames[fid] = fr;
 }
 function hashDe(a, sub){ return a.sub ? sub : (a.h || ''); }
@@ -443,7 +524,7 @@ function ir(rota, semHash){
   if (id === 'vendedores') id = 'fichas';   /* link antigo */
   if (!PUBLICO && (id === 'inicio' || id === 'catalogo')) id = id === 'inicio' ? 'hoje' : 'lotes';   /* o Início com banners agora é só do modo público */
   if (!BY[id]) id = PUBLICO ? 'inicio' : 'hoje';
-  if (BY[id].filhos) id = BY[id].filhos[0];   /* 'Depois do leilão' e 'Mais' abrem a primeira tela do grupo */
+  if (BY[id].filhos && !BY[id].tela) id = BY[id].filhos[0];   /* 'Depois do leilão' e 'Mais' abrem a primeira tela do grupo */
   const a = BY[id];
   if (a.sub){ sub = (a.sub.find(x => x.h === sub) || a.sub.find(x => x.h === subAtual[id]) || a.sub[0]).h; subAtual[id] = sub; } else sub = null;
   const fid = a.frame || a.id, h = hashDe(a, sub);
@@ -467,6 +548,9 @@ function ir(rota, semHash){
   carrossel(id === 'inicio');
   if (id === 'hoje') pintaHoje();
   if (id === 'documentos') pintaDocumentos();
+  if (id === 'site') pintaSite();
+  if (id === 'mais') pintaMais();
+  pintaBarra(id);
   const hh = sub ? id + '-' + sub : id;
   if (!semHash && location.hash !== '#' + hh) history.replaceState(null, '', '#' + hh);
 }
@@ -495,6 +579,8 @@ document.getElementById('reload').addEventListener('click', () => {
   if (atual === 'inicio') return carregar();
   if (atual === 'hoje') return pintaHoje(true);
   if (atual === 'documentos') return pintaDocumentos(true);
+  if (atual === 'site') return pintaSite(true);
+  if (atual === 'mais') return;
   const a = BY[atual], fr = frames[a.frame || a.id]; if (!fr) return;
   fr.parentElement.querySelector('.loading').classList.remove('off');
   try { fr.contentWindow.location.reload(); } catch(e){ fr.src = fr.src; }
@@ -503,6 +589,40 @@ document.getElementById('burger').addEventListener('click', () => app.classList.
 document.getElementById('scrim').addEventListener('click', () => app.classList.remove('open'));
 document.getElementById('mini').addEventListener('click', () => { app.classList.toggle('mini'); try { localStorage.setItem('sistema-mini', app.classList.contains('mini') ? '1' : ''); } catch(e){} });
 try { const mm = localStorage.getItem('sistema-mini'); if (mm) app.classList.add('mini'); else if (mm === null && matchMedia('(pointer:coarse) and (min-width:900px) and (max-width:1400px)').matches) app.classList.add('mini'); } catch(e){}  /* tablet deitado: menu recolhido para sobrar tela */
+
+
+/* ---------- barra de baixo (celular): Hoje, Leilão, Depois, Mais ---------- */
+const BARRA = [['hoje','Hoje','inicio'], ['leilao','Leilão','boleta'], ['depois','Depois','pos'], ['mais','Mais','agenda']];
+const FOLHAS = {
+  leilao: {t:'Leilão de agora', it:[['fichas','Lotes','fichas','Lotes, fotos, ordem de entrada e site'], ['boleta-ini','Boleta','boleta','Início, pista, vendidos e retorno'], ['site','Site dos produtores','lotes','No ar, mandar lotes, encerrar'], ['documentos','Documentos','fichas','Os PDFs do leilão']]},
+  depois: {t:'Depois do leilão', it:[['pos','Pós-leilão','pos','Lotes, compradores e doações'], ['relatorio','Relatório por categoria','relatorio','Peso, raça e sexo'], ['pesoidade','Peso e idade','relatorio','Gráficos dos lotes'], ['comissao','Comissão','comissao','Divisão do leilão'], ['comparar','Comparar leilões','comparar','Um ao lado do outro'], ['arquivo','Arquivo de leilões','vend','Leilões antigos']]}
+};
+function grupoDe(id){
+  const a = BY[id] || {}, m = a.menu || id;
+  if (m === 'hoje') return 'hoje';
+  if (['documentos','fichas','boleta','lotes','site'].includes(m) || a.frame === 'boleta' && ['boleta'].includes(id)) return 'leilao';
+  if (m === 'depois' || BY.depois.filhos.includes(m)) return 'depois';
+  if (m === 'mais' || BY.mais.filhos.includes(m)) return 'mais';
+  return 'hoje';
+}
+const barEl = document.getElementById('bar'), sheetEl = document.getElementById('sheet');
+barEl.innerHTML = BARRA.map(b => `<button type="button" data-g="${b[0]}">${svg(b[2])}<span>${b[1]}</span></button>`).join('');
+function pintaBarra(id){ const g = grupoDe(id); barEl.querySelectorAll('button').forEach(b => b.classList.toggle('a', b.dataset.g === g)); }
+function fechaFolha(){ document.body.classList.remove('sh-on'); }
+function abreFolha(g){
+  const F = FOLHAS[g], gAtual = atual === 'boleta' ? 'boleta-' + subAtual.boleta : atual;
+  sheetEl.innerHTML = `<h3>${F.t}</h3>` + F.it.map(x => `<button type="button" data-ir="${x[0]}"${(x[0] === gAtual || x[0].split('-')[0] === atual) ? ' class="on"' : ''}>${svg(x[2])}<span><b>${x[1]}</b><small>${x[3]}</small></span></button>`).join('');
+  document.body.classList.add('sh-on');
+}
+barEl.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const g = b.dataset.g;
+  if (document.body.classList.contains('sh-on')){ fechaFolha(); if (FOLHAS[g] && sheetEl.dataset.g === g) return; }
+  sheetEl.dataset.g = g;
+  if (FOLHAS[g]) abreFolha(g); else ir(g);
+});
+sheetEl.addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b){ fechaFolha(); ir(b.dataset.ir); } });
+document.getElementById('scrimb').addEventListener('click', fechaFolha);
 
 /* ---------- utilidades ---------- */
 const toast = t => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2200); };
@@ -638,7 +758,7 @@ function avisoSite(L, S){
   if (S.estado && S.estado.encerrado) return '';
   return S.leilao.data === L.data ? '' : `O site dos produtores está com o leilão de ${esc(S.leilao.data)}, mas o escolhido no Lotes ADM é o de ${esc(L.data)}. Mande os lotes para o site.`;
 }
-let hojeBusy = false;
+let hojeBusy = false, hojeTodos = false;
 try { localStorage.removeItem('leiloinga-pos-escolhido'); } catch(e){}
 const KROT = 'hoje-roteiro-v1', KESC = 'leiloinga-escolhas-v1';
 const LEILOEIROS = ['Max Teddy', 'Tadeu', 'Chico'], PISTEIROS = ['Carlos', 'Piquiri', 'Cesar', 'Cezeta', 'Ivan'], PIST_FIXOS = ['Carlos', 'Piquiri'];
@@ -674,7 +794,7 @@ function roteiro(L, B, S, conectado){
     aut('iniciar', 'No dia do leilão', 'Iniciar o leilão na Boleta', !!B, 'Leilão aberto na Boleta.', 'Boleta → Início do leilão → Iniciar leilão.', 'boleta-ini', 'Abrir boleta'),
     aut('pista', 'No dia do leilão', 'Marcar vendidos e retornos na pista', !!B && L.lotes > 0 && B.marcados >= L.lotes, 'Todos os lotes marcados.', B ? B.marcados + ' de ' + L.lotes + ' lotes marcados (' + B.vendidos + ' vendidos).' : 'Primeiro inicie o leilão.', 'boleta-pista', 'Abrir pista'),
     aut('encerrar', 'No dia do leilão', 'Encerrar o leilão', posEncerrado(L), 'Leilão encerrado e no pós-leilão.', 'Boleta → Início do leilão → Encerrar leilão. Passa tudo para o pós-leilão e encerra o site.', 'boleta-ini', 'Abrir boleta', teste),
-    aut('siteEnc', 'No dia do leilão', 'Site dos produtores encerrado', enc, 'Site encerrado: mostra o próximo leilão.', aguarda || 'O “Encerrar leilão” já encerra o site. Confira na aba Site dos produtores.', 'lotes', 'Ver site', teste),
+    aut('siteEnc', 'No dia do leilão', 'Site dos produtores encerrado', enc, 'Site encerrado: mostra o próximo leilão.', aguarda || 'O “Encerrar leilão” já encerra o site. Confira na aba Site dos produtores.', 'site', 'Ver site', teste),
     man('compradores', 'Depois do leilão', 'Conferir compradores e doações', 'Pós-leilão: confira o comprador de cada lote e as doações.', 'pos', 'Abrir pós-leilão'),
     man('relatorio', 'Depois do leilão', 'Conferir o relatório por categoria', 'Faixas de peso, raça e médias.', 'relatorio', 'Abrir relatório'),
     man('comfim', 'Depois do leilão', 'Conferir a comissão', 'Confira a divisão da comissão do leilão.', 'comissao', 'Abrir comissão'),
@@ -685,25 +805,33 @@ async function pintaHoje(forca){
   const L = leilaoEscolhido(), B = boletaDoLeilao(L);
   const conectado = !!localStorage.getItem('leiloinga-adm-gh');
   const desenha = () => {
-    const S = SITE, aviso = avisoSite(L, S), R = roteiro(L, B, S, conectado);
+    const S = SITE, aviso = avisoSite(L, S), R = roteiro(L, B, S, conectado), E = escolhas(L), kc = chaveEsc(L);
     const feitos = R.filter(x => x.estado !== 'pend').length, prox = R.find(x => x.estado === 'pend');
     const cab = L.data || L.teste
       ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>${L.teste ? '<span class="teste">🧪 NADA VAI PRO SITE</span>' : ''}`
       : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes</b></div>`;
     const btn = x => x.ir ? `<button class="hj-btn peq" type="button" data-ir="${x.ir}">${esc(x.rot)}</button>` : '';
+    const emCaixa = x => x && (x.id === 'leiloeiro' || x.id === 'pisteiros');
+    const hero = `<div class="hj-hero"><div class="top2"><div class="hj-num"><b>${feitos}</b><span>de ${R.length}<br>passos feitos</span></div></div><div class="hj-bar"><i style="width:${Math.round(feitos / R.length * 100)}%"></i></div>` +
+      (prox ? `<div class="hj-nx"><small>Próximo ▸</small><b>${esc(prox.titulo)}</b><span>${esc(prox.det)}</span><div class="ac">${emCaixa(prox) ? '<em>Escolha logo abaixo ↓</em>' : btn(prox)}${prox.manual ? `<button class="rt-t" type="button" data-tick="${prox.id}">Já fiz</button>` : ''}</div></div>`
+            : `<div class="hj-nx"><b>Tudo feito neste leilão ✓</b></div>`) + `</div>`;
+    const ctlDe = id => (R.find(x => x.id === id) || {}).ctl || '';
+    const caixas = kc ? `<div class="hj-duo"><div class="hj-box"><small>Leiloeiro</small><b>${E.leiloeiro ? esc(E.leiloeiro) : '<i>falta escolher</i>'}</b><div class="chs">${ctlDe('leiloeiro')}</div></div>` +
+      `<div class="hj-box"><small>Pisteiros</small><b>${esc(pistAtuais(L).join(', '))}${E.pisteiros ? '' : ' <i>(falta confirmar)</i>'}</b><div class="chs">${ctlDe('pisteiros')}</div></div></div>` : '';
+    const enc = !!(S && S.estado && S.estado.encerrado);
+    const siteL = S && S.ok && !L.teste ? `<div class="hj-site"><span>Site dos produtores:</span> <b class="${enc ? '' : (aviso ? 'av' : 'ok')}">${enc ? 'encerrado' : (aviso ? 'outro leilão' : 'no ar')}</b>${!enc && S.lotesNoSite != null ? `<span>${S.lotesNoSite} lotes${S.comMidia != null ? ' · ' + S.comMidia + ' com foto' : ''}</span>` : ''}<span class="gap"></span><button class="hj-btn peq" type="button" data-ir="site">Abrir</button></div>` : '';
+    const vis = R.filter(x => !emCaixa(x));
+    const lista = hojeTodos ? vis : vis.filter(x => x.estado === 'pend').slice(0, 6);
     let fase = '', linhas = '';
-    R.forEach(x => {
-      if (x.fase !== fase){ fase = x.fase; linhas += `<h4 class="rt-f">${esc(fase)}</h4>`; }
+    lista.forEach(x => {
+      if (hojeTodos && x.fase !== fase){ fase = x.fase; linhas += `<h4 class="rt-f">${esc(fase)}</h4>`; }
       const e = x === prox ? 'prox' : x.estado;
       const ic = x.estado === 'ok' ? '✓' : x.estado === 'na' ? '–' : x === prox ? '▶' : '○';
       const tique = x.manual ? `<button class="rt-t" type="button" data-tick="${x.id}">${x.estado === 'ok' ? 'Desmarcar' : 'Já fiz'}</button>` : '';
-      linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small>${x.ctl ? `<div class="chs">${x.ctl}</div>` : ''}</div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
+      linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small></div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
     });
-    const proxo = prox
-      ? `<div class="hj-prox"><small>Próximo passo · ${feitos} de ${R.length} feitos</small><b>${esc(prox.titulo)}</b><span>${esc(prox.det)}</span>${prox.ctl ? `<div class="chs">${prox.ctl}</div>` : ''}<div>${btn(prox)}${prox.manual ? `<button class="rt-t" type="button" data-tick="${prox.id}">Já fiz</button>` : ''}</div></div>`
-      : `<div class="hj-prox ok"><small>${feitos} de ${R.length} feitos</small><b>Tudo feito neste leilão ✓</b></div>`;
-    box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${proxo}<div class="hj-conf rt-lista">${linhas}</div>
-<div class="hj-mais"><button type="button" data-ir="agenda">Agenda de leilões</button><button type="button" data-ir="tempo">Previsão do tempo</button><button type="button" data-ir="propagandas">Propagandas</button></div>`;
+    const ok = vis.filter(x => x.estado !== 'pend').length;
+    box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${hero}${caixas}${siteL}<div class="hj-conf rt-lista">${linhas || '<p class="hj-nota">Nada pendente.</p>'}</div><div class="hj-todos"><button type="button" id="hjTodos">${hojeTodos ? 'Mostrar só o que falta' : 'Ver todos os passos (' + ok + ' feitos)'}</button></div>`;
     window.__hojeL = L;
   };
   try { desenha(); if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); } }
@@ -715,6 +843,7 @@ document.getElementById('hoje').addEventListener('click', e => {
   const pc = e.target.closest('[data-pis]'); if (pc){ const L = window.__hojeL || leilaoEscolhido(), a = pistAtuais(L).slice(), n = pc.dataset.pis, i = a.indexOf(n); if (i >= 0) a.splice(i, 1); else a.push(n); gravaEsc(L, {pisteiros: PISTEIROS.filter(x => a.includes(x)).concat(a.filter(x => !PISTEIROS.includes(x)))}); pintaHoje(); return; }
   const pf = e.target.closest('[data-pconf]'); if (pf){ const L = window.__hojeL || leilaoEscolhido(); gravaEsc(L, {pisteiros: pistAtuais(L).slice()}); pintaHoje(); return; }
   const tq = e.target.closest('[data-tick]'); if (tq){ trocaTique(window.__hojeL || leilaoEscolhido(), tq.dataset.tick); pintaHoje(); return; }
+  if (e.target.closest('#hjTodos')){ hojeTodos = !hojeTodos; pintaHoje(); return; }
   if (e.target.closest('#hjAtu')){ e.target.closest('#hjAtu').textContent = 'Atualizando…'; pintaHoje(true); }
 });
 window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh|hoje-roteiro|leiloinga-escolhas)/.test(e.key))) pintaHoje(); });
@@ -732,11 +861,11 @@ async function pintaDocumentos(forca){
       ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>`
       : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes</b></div><button type="button" data-ir="fichas">Escolher agora</button>`;
     box.innerHTML = `<div class="hj-cab">${cab}</div>
-<p class="hj-nota">Cada PDF tem um caminho só: toque no botão do documento e o sistema leva você ao lugar certo.</p>
-<div class="hj-passos">
-  <div class="hj-p solo" style="cursor:default"><span class="hj-n">1</span><span><b>PDF do sistema da empresa</b><span class="d">A ordem de entrada que o sistema gera. Daqui saem os lotes e as fichas em Word.</span><span class="e ${L.lotes ? 'ok' : ''}">${L.lotes ? L.lotes + ' lotes lançados' : 'Nenhum lote ainda'}</span><button class="hj-btn" type="button" data-ir="docfichas">Enviar o PDF do sistema</button></span></div>
-  <div class="hj-p solo" style="cursor:default"><span class="hj-n">2</span><span><b>Ordem oficial do leilão</b><span class="d">O PDF que vai para o site dos produtores. A Boleta segue a ordem dele.</span><span class="e ${of ? 'ok' : ''}">${S ? (of ? 'Já está no site' : 'Ainda não enviada') : 'Conferindo…'}</span><button class="hj-btn" type="button" data-ir="docordem">Enviar a ordem oficial</button></span></div>
-  <div class="hj-p solo" style="cursor:default"><span class="hj-n">3</span><span><b>Boleta em PDF</b><span class="d">Quando outra pessoa fez a boleta: os lances, vendidos e retornos entram no leilão. Só dá para anexar com o leilão aberto na Boleta.</span><span class="e ${B ? 'ok' : 'av'}">${B ? 'Leilão aberto na Boleta' : 'Leilão ainda não aberto na Boleta'}</span><button class="hj-btn" type="button" data-ir="boleta-ini">${B ? 'Enviar a boleta em PDF' : 'Abrir a Boleta (depois toque em Iniciar leilão)'}</button></span></div>
+<p class="hj-nota">Toque numa linha para enviar ou trocar o PDF.</p>
+<div class="dls">
+  <button class="dl" type="button" data-ir="docfichas"><span><b>PDF do sistema</b><small>Fichas e lotes do leilão${L.lotes ? ' · ' + L.lotes + ' lotes' : ''}</small></span><em class="${L.lotes ? 'ok' : ''}">${L.lotes ? 'enviado' : 'falta'}</em></button>
+  <button class="dl" type="button" data-ir="docordem"><span><b>Ordem oficial</b><small>O que vai para o site dos produtores</small></span><em class="${of ? 'ok' : ''}">${S ? (of ? 'enviado' : 'falta') : '…'}</em></button>
+  <button class="dl" type="button" data-ir="boleta-ini"><span><b>Boleta em PDF</b><small>${B ? 'Boleta feita por outra pessoa' : 'Boleta feita por outra pessoa · abra o leilão na Boleta antes'}</small></span><em class="op">opcional</em></button>
 </div>`;
   };
   desenha();
@@ -744,20 +873,59 @@ async function pintaDocumentos(forca){
 }
 document.getElementById('documentos').addEventListener('click', e => { const b = e.target.closest('[data-ir]'); if (b) ir(b.dataset.ir); });
 
-/* faixa de controle em cima do site dos produtores */
-async function pintaFaixaSite(){
-  const fx = document.getElementById('sitebar'); if (!fx) return;
-  const L = leilaoEscolhido(); await lerSite(); const S = SITE, aviso = avisoSite(L, S), enc = !!(S && S.estado && S.estado.encerrado);
-  const quando = S && S.leilao ? esc(S.leilao.nome || '') + ' · ' + esc(S.leilao.data || '') : '';
-  const ordem = S && S.ordem && S.leilao && S.ordem.data === S.leilao.data;
-  fx.innerHTML = (aviso ? `<div class="aviso">${aviso}</div>` : '') +
-    `<span class="st ${enc ? '' : (aviso ? 'av' : 'ok')}">${!S || !S.ok ? 'Não consegui ver o site agora' : enc ? 'Site encerrado' : 'No ar'}</span>` +
-    (S && S.ok && !enc ? `<span class="nm">${quando}</span><span>${S.lotesNoSite != null ? S.lotesNoSite + ' lotes' : ''}${S.comMidia != null ? ' · ' + S.comMidia + ' com foto ou vídeo' : ''}</span><span>Ordem oficial: ${ordem ? '<b>enviada</b>' : 'não enviada'}</span>` : '') +
-    `<span class="gap"></span><button type="button" id="sbCopiar">Copiar link</button><button type="button" id="sbLotes">Mandar lotes / encerrar</button>`;
-  fx.querySelector('#sbCopiar').onclick = () => { try { navigator.clipboard.writeText(CATALOGO).then(() => toast('Link copiado.')); } catch(e){ toast('Não consegui copiar. O link é ' + CATALOGO); } };
-  fx.querySelector('#sbLotes').onclick = () => ir('fichas');
+/* ---------- Site dos produtores: painel de controle ---------- */
+async function pintaSite(forca){
+  const box = document.getElementById('sitep'); if (!box) return;
+  const L = leilaoEscolhido();
+  const desenha = () => {
+    const S = SITE, aviso = avisoSite(L, S), enc = !!(S && S.estado && S.estado.encerrado);
+    const lei = S && S.leilao ? S.leilao : null, ordem = !!(S && S.ordem && lei && S.ordem.data === lei.data);
+    const stTxt = !S ? 'Lendo…' : !S.ok ? 'Sem leitura' : enc ? 'Encerrado' : aviso ? 'Outro leilão' : 'No ar';
+    const stCl = enc || (S && !S.ok) ? 'enc' : aviso ? 'av' : '';
+    const info = S && S.ok && !enc ? `${esc(lei ? (lei.nome || '') + ' · ' + (lei.data || '') : '')} · ${S.lotesNoSite != null ? S.lotesNoSite + ' lotes' : ''}${S.comMidia != null ? ' · ' + S.comMidia + ' com foto ou vídeo' : ''}` : (enc ? 'Mostrando o próximo leilão.' : 'Não consegui ver o site agora.');
+    box.innerHTML = `<div class="sp-st"><small>Status</small><b class="${stCl}">${stTxt}</b><span>${info}</span></div>
+${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}
+<div class="sp-l"><span>Ordem oficial</span><b class="${ordem ? 'ok' : 'av'}">${ordem ? 'enviada' : 'falta enviar'}</b>${ordem ? '' : '<button class="hj-btn peq" type="button" data-ir="docordem">Enviar</button>'}</div>
+<div class="sp-l"><span>Leilão no site</span><b class="${aviso ? 'av' : 'ok'}">${!S || !S.ok ? '—' : aviso ? 'não é o do dia' : 'é o do dia'}</b></div>
+<div class="sp-g"><button type="button" data-sp="copiar">Copiar link</button><button type="button" data-sp="qr">Mostrar QR</button><button type="button" data-sp="ver" style="grid-column:1/-1">Ver como o produtor vê</button></div>
+<div class="sp-qr" id="spQr"><img alt="QR do site dos produtores" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=${encodeURIComponent(CATALOGO)}"></div>
+<div class="sp-perigo"><button class="sp-big" type="button" data-acao="mandar">⬆ Mandar lotes pro site</button><button class="sp-big enc" type="button" data-acao="encerrar">⏹ Encerrar no site</button></div>`;
+  };
+  desenha();
+  if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); }
 }
-setInterval(() => { if (atual === 'lotes' && !document.hidden) pintaFaixaSite(); }, 60000);
+/* os dois botões do site moram no Lotes: leva até lá e aperta o botão de verdade (com as confirmações dele) */
+function acaoSite(a){
+  ir('fichas');
+  const fr = frames.fichas; if (!fr) return;
+  const manda = () => { try { fr.contentWindow.postMessage({acaoSite: a}, location.origin); } catch(e){} };
+  let pronto = false; try { pronto = fr.contentDocument && fr.contentDocument.readyState === 'complete' && !!fr.contentDocument.getElementById('pubTopo'); } catch(e){}
+  if (pronto) manda(); else fr.addEventListener('load', () => setTimeout(manda, 600), {once: true});
+}
+document.getElementById('sitep').addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
+  const a = e.target.closest('[data-acao]'); if (a) return acaoSite(a.dataset.acao);
+  const c = e.target.closest('[data-sp]'); if (!c) return;
+  if (c.dataset.sp === 'copiar') return copiar(CATALOGO, 'Link copiado.');
+  if (c.dataset.sp === 'qr') return document.getElementById('spQr').classList.toggle('on');
+  if (c.dataset.sp === 'ver') return ir('lotes');
+});
+setInterval(() => { if (atual === 'site' && !document.hidden) pintaSite(true); }, 60000);
+
+/* ---------- Mais: quatro cartões grandes ---------- */
+function pintaMais(){
+  document.getElementById('maisp').innerHTML = `<div class="mc">
+<button type="button" data-ir="agenda">${svg('agenda')}<b>Agenda</b><small>próximos leilões</small></button>
+<button type="button" data-ir="tempo">${svg('tempo')}<b>Previsão do tempo</b><small>dos próximos dias</small></button>
+<button type="button" data-ir="propagandas">${svg('propagandas')}<b>Propagandas</b><small>artes e banners</small></button>
+<button type="button" data-site="1">${svg('site')}<b>Site público</b><small>o que o produtor vê</small></button>
+<button type="button" class="mc-t" data-trancar="1">🔒 Trancar o sistema</button></div>`;
+}
+document.getElementById('maisp').addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
+  if (e.target.closest('[data-site]')) return ir('lotes');
+  if (e.target.closest('[data-trancar]')){ if (window.TRAVA) TRAVA.sair(); }
+});
 
 carregar();
 ir(location.hash.slice(1) || (PUBLICO ? 'inicio' : 'hoje'), !location.hash);
