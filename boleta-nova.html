@@ -135,7 +135,7 @@ table.rt{border-collapse:separate;border-spacing:0;width:100%;font-size:.86rem;f
 .cmc label{display:block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:10px 0 3px}
 .cmc input,.cmc select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:1rem}
 .pct{position:relative;display:block}.pct input{padding-right:28px}.pct::after{content:"%";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--mut);font-weight:700}
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dois{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.dois>div{min-width:0}.dois input{min-width:0;width:100%}
 .sv{margin-top:8px;font-size:.82rem;font-weight:700;color:var(--v)}.sv.no{color:var(--d)}
 .cad>div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
 .cad>div span{color:var(--mut)}.cad b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -154,7 +154,6 @@ body:is([data-aba=pista],[data-aba=V],[data-aba=R]) .sel,body:not([data-aba=ini]
 body:not([data-aba=ini]) #bNovo{display:none}
 /* dentro do painel: um caminho só. Anexar PDF do leilão atual = Documentos/Início; atualizar lotes = botão do Início (a sincronização já é automática) */
 html.emb #rSinc,html.emb body[data-aba=ini] .sel,html.emb .hero img,html.emb #nuvemSt{display:none!important}
-html.emb body:not([data-aba=ini]) #msg{display:none!important}
 body[data-aba=cmp] .sel{display:none!important}
 html.emb .kp4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html.emb .kp4 b{font-size:1.55rem;line-height:1.1}
 details.acx{display:block;margin:0 0 6px}details.acx>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid #B4C6B9;border-radius:12px;font-weight:700;background:#fff}details.acx>summary::-webkit-details-marker{display:none}
@@ -162,8 +161,9 @@ details.acx[open]{display:flex;flex-wrap:wrap;gap:8px}details.acx[open]>summary{
 .cpw .avs{background:#fff1de;border:1px solid #f0b060;color:#8a4600;border-radius:12px;padding:10px 14px;font-weight:600}.cpw .nt{color:#5D675F}
 .conf .cflist{display:grid;gap:2px;margin:6px 0 4px}.cfl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line,#E2E5E1)}.cfl:first-child{border-top:0}
 .cfl i{font-style:normal;font-weight:700;text-align:center;font-size:1.1rem;color:#8a948c}.cfl.pr i{color:#1E8A43}.cfl b{display:block}.cfl small{display:block;color:#5D675F;font-size:.85rem}
-.cfl em{font-style:normal;font-weight:700;font-size:.8rem;color:#1E8A43;background:#E3F4E8;border-radius:999px;padding:4px 10px}.cfl .peq{min-height:38px;padding:0 12px;font-size:.88rem}
-.conf .lnk{display:block;margin:10px auto 0;border:0;background:none;color:#5D675F;text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;min-height:36px}
+.cfl em{font-style:normal;font-weight:700;font-size:.8rem;color:#1E8A43;background:#E3F4E8;border-radius:999px;padding:4px 10px}.cfl .peq{min-height:40px;padding:0 12px;font-size:.88rem}
+.conf .lnk{display:block;margin:10px auto 0;border:0;background:none;color:#5D675F;text-decoration:underline;font:inherit;font-size:.88rem;cursor:pointer;min-height:44px}
+html.emb .modo button{min-height:44px}html.emb .flt button,html.emb .ordb button,html.emb .rolar button{min-height:40px}
 .conf .iniciar:disabled{opacity:.45}
 details.mo{margin-top:10px}details.mo>summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:center;border:1.5px dashed #B4C6B9;border-radius:12px;font-weight:700;color:#5D675F}details.mo[open]>summary{margin-bottom:10px}details.mo>summary::-webkit-details-marker{display:none}
 .sel select{font-weight:600}
@@ -1033,7 +1033,7 @@ function confDia(){
   var it=[{t:"Lotes do dia",ok:n>0,tx:n>0?n+" lotes vindos do Lotes":"nenhum lote ainda",go:"fichas"},
           {t:"Leiloeiro",ok:!!E.leiloeiro,tx:E.leiloeiro||"escolha no Hoje",go:"hoje"},
           {t:"Pisteiros",ok:!!(E.pisteiros&&E.pisteiros.length),tx:(E.pisteiros&&E.pisteiros.length)?E.pisteiros.join(", "):"confirme no Hoje",go:"hoje"},
-          {t:"Cidade e data",ok:!!(cid&&dt),tx:(cid||"sem cidade")+" · "+(dt||"sem data"),go:"fichas"}];
+          {t:"Cidade e data",ok:!!(cid&&dt),tx:(cid||"sem cidade")+" · "+(dt||"sem data"),go:S&&S.fase!=="teste"?"dados":"fichas"}];
   return {it:it,ok:it.every(function(x){return x.ok}),cid:cid,dt:dt};
 }
 function confHtml(cf){return '<div class="cflist">'+cf.it.map(function(x){return '<div class="cfl'+(x.ok?' pr':'')+'"><i>'+(x.ok?"✓":"○")+'</i><div><b>'+x.t+'</b><small>'+esc(x.tx)+'</small></div>'+(x.ok?'<em>pronto</em>':'<button type="button" class="bt peq" data-irp="'+x.go+'">Resolver</button>')+'</div>'}).join("")+'</div>'}
@@ -1055,11 +1055,12 @@ function inicio(m){var a=agDo(S)||S,src=bannerDe(a),ct=contas(),cV=ct.V.length,c
     var topo=ini0?'<div class="card2 conf"><h3>Antes de iniciar</h3>'+confHtml(cf)+'<div class="ab"><button class="bt pri iniciar" type="button" id="iPista"'+(trava?' disabled':'')+'>'+lab+'</button></div>'+(trava?'<button type="button" class="lnk" id="vForca">Iniciar mesmo assim</button>':'')+'</div>'
       :'<div class="card2 conf"><span class="kk">'+(S.finalizado?'Leilão finalizado':'Leilão em andamento')+'</span><h3>'+esc(S.nome)+'</h3><p>'+esc(dataBR(S.data))+(cf.cid?' · '+esc(cf.cid):'')+'</p><div class="prog"><div><b>'+cV+'</b> vendidos</div><div><b>'+cR+'</b> retorno</div><div><b>'+fal+'</b> faltam</div><div><b>'+L.length+'</b> lotes</div><i style="width:'+pr+'%"></i></div>'+(cf.ok?'':confHtml(cf))+'<div class="ab"><button class="bt pri iniciar" type="button" id="iPista">'+lab+'</button></div></div>';
     var dados='<div class="card2"><h3>Dados do leilão</h3><label class="lb" for="iNome">Nome do leilão</label><input id="iNome" class="big" value="'+esc(S.nome)+'"><div class="dois"><div><label class="lb" for="iData">Data</label><input id="iData" type="date" value="'+esc(S.data||"")+'"></div><div><label class="lb" for="iCid">Cidade</label><input id="iCid" value="'+esc(S.cidade||cidadeDe(S))+'"></div></div><div class="ab"><button class="bt" type="button" id="iLotes">↻ Atualizar lotes</button></div></div>';
-    m.innerHTML='<div class="ini">'+topo+(ini0?'':enc)+'<details class="mo"><summary>Mais opções</summary>'+dados+pdfB+pis+(ini0?enc:'')+apagar+'</details></div>';
+    var mo0=m.querySelector('details.mo'),aberto=!!(mo0&&mo0.open);
+    m.innerHTML='<div class="ini">'+topo+(ini0?'':enc)+pdfB+'<details class="mo"'+(aberto?' open':'')+'><summary>Mais opções</summary>'+dados+pis+(ini0?enc:'')+apagar+'</details></div>';
     var vf=$("vForca");if(vf)vf.onclick=function(){$("iPista").disabled=false;$("iPista").onclick()};
-    m.querySelectorAll("[data-irp]").forEach(function(b){b.onclick=function(){try{window.parent.postMessage({irPara:b.dataset.irp},location.origin)}catch(e){}}});
+    m.querySelectorAll("[data-irp]").forEach(function(b){b.onclick=function(){if(b.dataset.irp==="dados"){var d=m.querySelector("details.mo");if(d){d.open=true;var ci=$("iCid");if(ci){ci.scrollIntoView({block:"center"});ci.focus()}}return}try{window.parent.postMessage({irPara:b.dataset.irp},location.origin)}catch(e){}}});
   } else m.innerHTML='<div class="ini">'+capa+pdfB+pis+enc+apagar+'</div>';
-  function muda(){S.nome=$("iNome").value.trim()||"Leilão";S.data=$("iData").value;var c=$("iCid").value.trim();S.cidade=c;if(S.com&&!S.com.comp&&!S.com.vend){S.com=null}salva();montaSel()}
+  function muda(){S.nome=$("iNome").value.trim()||"Leilão";S.data=$("iData").value;var c=$("iCid").value.trim();S.cidade=c;if(S.com&&!S.com.comp&&!S.com.vend){S.com=null}salva();montaSel();if(EMB)render()}
   ["iNome","iData","iCid"].forEach(function(id){$(id).onchange=muda});
   $("iPista").onclick=function(){if(L.length&&fal===L.length&&!S.iniciado){S.iniciado=new Date().toISOString();S.cur=proximo(0);salva()}if(!L.length){try{window.parent.postMessage({irPara:"fichas"},location.origin)}catch(e){}return}tab=fal?"pista":"rel";marcaTab();render();window.scrollTo(0,0)};
   $("iLotes").onclick=atualizaLotes;

@@ -235,9 +235,9 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
 .hj-prox b{font:600 clamp(20px,4.6vw,26px)/1.15 var(--f-display);text-transform:uppercase}
 .hj-prox span{opacity:.92;font-size:14px}.hj-prox div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .hj-prox.ok{background:var(--ink)}
-.hj-btn.peq{padding:7px 12px;min-height:36px;font-size:13.5px}
+.hj-btn.peq{padding:7px 12px;min-height:40px;font-size:13.5px}
 .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chs .ch{font:inherit;font-size:.86rem;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--bd,#cfd6dd);background:#fff;color:#1c2530;cursor:pointer}.chs .ch.on{background:#1f6f43;border-color:#1f6f43;color:#fff;font-weight:600}.chs .ch.conf{border-style:dashed}
-.rt-t{border:1.5px solid rgba(0,0,0,.18);background:#fff;color:var(--fg);border-radius:10px;padding:7px 12px;min-height:36px;font-weight:600;font-size:13.5px;cursor:pointer}
+.rt-t{border:1.5px solid rgba(0,0,0,.18);background:#fff;color:var(--fg);border-radius:10px;padding:7px 12px;min-height:40px;font-weight:600;font-size:13.5px;cursor:pointer}
 .hj-prox .rt-t{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}
 .rt-lista{padding:6px 16px 12px}
 .rt-f{margin:14px 0 4px;font:600 15px var(--f-display);text-transform:uppercase;color:var(--muted);letter-spacing:.04em}
@@ -302,13 +302,13 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
 .hj-box small{display:block;color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
 .hj-box>b{display:block;font:600 20px/1.2 var(--f-display);text-transform:uppercase;margin-top:2px}
 .hj-box>b i{font-style:normal;color:#b35c00;font-size:13px;font-family:var(--f-body);text-transform:none;font-weight:600}
-.hj-box .chs{margin-top:6px}.hj-box .chs .ch{padding:6px 11px;min-height:36px;font-size:.82rem}
+.hj-box .chs{margin-top:6px}.hj-box .chs .ch{padding:6px 11px;min-height:40px;font-size:.82rem}
 .hj-site{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13.5px}
 .hj-site b{font-weight:700}.hj-site b.ok{color:var(--green)}.hj-site b.av{color:#b35c00}.hj-site .gap{flex:1}
 .hj-todos{display:flex;justify-content:center}
 .hj-todos button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;min-height:40px}
 @media (max-width:640px){.hj-duo{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.hj-cab{flex-wrap:nowrap;padding:10px 14px;gap:8px}.hj-cab b{font-size:18px}.hj-cab button{padding:6px 12px;min-height:36px;font-size:13px;flex:none}.hj-cab small{font-size:11px}}
+@media (max-width:640px){.hj-cab{flex-wrap:nowrap;padding:10px 14px;gap:8px}.hj-cab b{font-size:18px}.hj-cab button{padding:6px 12px;min-height:40px;font-size:13px;flex:none}.hj-cab small{font-size:11px}}
 
 /* ---------- Documentos (lista) e Site dos produtores (painel) e Mais (cartões) ---------- */
 #v-site,#v-mais{background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
@@ -820,7 +820,7 @@ async function pintaHoje(forca){
     const enc = !!(S && S.estado && S.estado.encerrado);
     const siteL = S && S.ok && !L.teste ? `<div class="hj-site"><span>Site dos produtores:</span> <b class="${enc ? '' : (aviso ? 'av' : 'ok')}">${enc ? 'encerrado' : (aviso ? 'outro leilão' : 'no ar')}</b>${!enc && S.lotesNoSite != null ? `<span>${S.lotesNoSite} lotes${S.comMidia != null ? ' · ' + S.comMidia + ' com foto' : ''}</span>` : ''}<span class="gap"></span><button class="hj-btn peq" type="button" data-ir="site">Abrir</button></div>` : '';
     const vis = R.filter(x => !emCaixa(x));
-    const lista = hojeTodos ? vis : vis.filter(x => x.estado === 'pend').slice(0, 6);
+    const lista = hojeTodos ? vis : vis.filter(x => x.estado === 'pend' && x !== prox).slice(0, 6);
     let fase = '', linhas = '';
     lista.forEach(x => {
       if (hojeTodos && x.fase !== fase){ fase = x.fase; linhas += `<h4 class="rt-f">${esc(fase)}</h4>`; }
@@ -829,8 +829,7 @@ async function pintaHoje(forca){
       const tique = x.manual ? `<button class="rt-t" type="button" data-tick="${x.id}">${x.estado === 'ok' ? 'Desmarcar' : 'Já fiz'}</button>` : '';
       linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small></div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
     });
-    const ok = vis.filter(x => x.estado !== 'pend').length;
-    box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${hero}${caixas}${siteL}<div class="hj-conf rt-lista">${linhas || '<p class="hj-nota">Nada pendente.</p>'}</div><div class="hj-todos"><button type="button" id="hjTodos">${hojeTodos ? 'Mostrar só o que falta' : 'Ver todos os passos (' + ok + ' feitos)'}</button></div>`;
+        box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${hero}${caixas}${siteL}<div class="hj-conf rt-lista">${linhas || '<p class="hj-nota">Nada pendente.</p>'}</div><div class="hj-todos"><button type="button" id="hjTodos">${hojeTodos ? 'Mostrar só o que falta' : 'Ver todos os passos (' + feitos + ' de ' + R.length + ' feitos)'}</button></div>`;
     window.__hojeL = L;
   };
   try { desenha(); if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); } }
@@ -888,7 +887,7 @@ ${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}
 <div class="sp-l"><span>Leilão no site</span><b class="${aviso ? 'av' : 'ok'}">${!S || !S.ok ? '—' : aviso ? 'não é o do dia' : 'é o do dia'}</b></div>
 <div class="sp-g"><button type="button" data-sp="copiar">Copiar link</button><button type="button" data-sp="qr">Mostrar QR</button><button type="button" data-sp="ver" style="grid-column:1/-1">Ver como o produtor vê</button></div>
 <div class="sp-qr" id="spQr"><img alt="QR do site dos produtores" src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=8&data=${encodeURIComponent(CATALOGO)}"></div>
-<div class="sp-perigo"><button class="sp-big" type="button" data-acao="mandar">⬆ Mandar lotes pro site</button><button class="sp-big enc" type="button" data-acao="encerrar">⏹ Encerrar no site</button></div>`;
+<div class="sp-perigo"><button class="sp-big" type="button" data-acao="mandar">⬆ Mandar lotes pro site</button><button class="sp-big enc" type="button" data-acao="encerrar">${enc ? '▶ Reabrir no site' : '⏹ Encerrar no site'}</button></div>`;
   };
   desenha();
   if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); }

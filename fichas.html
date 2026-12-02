@@ -2490,7 +2490,7 @@ $("pubDados").addEventListener("click",async function(){
 /* botão do topo: manda os dados dos lotes pro site dos produtores sem precisar abrir a aba Câmera */
 $("enviarSemFicha").addEventListener("click",function(){$("pubTopo").click();});
 /* o painel (Site dos produtores) pede para apertar os botões do topo; as confirmações continuam aqui */
-window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||!e.data.acaoSite)return;var b=$(e.data.acaoSite==="encerrar"?"encTopo":"pubTopo");if(b)b.click();});
+window.addEventListener("message",function(e){if(e.origin!==location.origin||!e.data||!e.data.acaoSite)return;if(e.data.acaoSite==="encerrar"){var be=$("encTopo"),reab=!!ENC.on;if(!GH.token){be.click();return;}if(!confirm(reab?"Reabrir o site dos produtores?":"Encerrar o site dos produtores? Tira os lotes e a ordem de entrada e mostra o próximo leilão."))return;be.click();if(!reab)setTimeout(function(){be.click();},50);return;}var b=$("pubTopo");if(b)b.click();});
 $("pubTopo").addEventListener("click",async function(){
   if(!GH.token){abrirConexao();return;}
   if(!S.rows.some(function(r){return r.lote!=null;})){toast("Ainda não tem lotes nas fichas para mandar.");return;}
