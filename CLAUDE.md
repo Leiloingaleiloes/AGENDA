@@ -41,7 +41,7 @@ Os aparelhos falam com o GitHub por uma chave guardada no navegador (localStorag
 ### Leilão atual × Pós-leilão × Teste
 - **Lotes ADM manda.** O leilão é escolhido uma vez na barra "Leilão" e cada leilão tem os seus próprios lotes. Ao trocar de leilão, os lotes do anterior ficam guardados (`fichas-arquivo-v1` e `fichas-leiloes/AAAA-MM-DD.json` no ADM) e abrem os do escolhido. Lote lançado, corrigido ou excluído no Lotes ADM vai sozinho para a Boleta daquele dia.
 - **Boleta:** o botão "▶ Iniciar leilão" abre o leilão escolhido no Lotes ADM. **A cada 5 lotes marcados na pista, o Pós-leilão é atualizado sozinho** ("ao vivo"). Comprador, doação, comissão e correções feitas no pós-leilão nunca são apagados por essa atualização (`paraPos` mantém o que foi editado, comparando com `P.snap`).
-- **Pós-leilão:** ao abrir, nenhum leilão vem escolhido. A única exceção é o leilão de hoje já ao vivo (5 lotes ou mais). O Relatório por categoria e a Comissão usam o pós-leilão.
+- **Pós-leilão:** dentro do painel abre direto no leilão mais recente (encerrado, ou o de hoje ao vivo com 5 lotes ou mais); a troca é pelo seletor do topo. O Relatório por categoria e a Comissão usam o pós-leilão e o mesmo leilão escolhido (`leiloinga-pos-escolhido`).
 - **"⏹ Encerrar leilão"** (Boleta → Início do leilão) é um botão só. Ele passa o leilão para o pós-leilão como encerrado, encerra o site dos produtores (`estado.json` no LOTES, com o banner do próximo leilão) e o Lotes ADM guarda os lotes e passa para o próximo leilão. Leilão encerrado nunca pode voltar como boleta do leilão atual.
 - **Teste:** fica separado (`fichas-teste-v1`, sessão `teste`). Mostra uma faixa laranja e não manda nada para a nuvem, o site nem o pós-leilão.
 - **PDF da boleta** feita por outra pessoa: entra em Boleta → Início ("Boleta em PDF"). O sistema lê o PDF gerado pela própria Boleta. Se o modelo for desconhecido, guarda o PDF em `boletas-pdf/` no ADM para ensinar o sistema a ler. O Rafael vai mandar o primeiro PDF real para definir como ler vendidos e retornos.
@@ -86,3 +86,14 @@ Confira sempre:
 - erros de JS (`node --check` nos `<script>` e `pageerror` no navegador);
 - se a página não passa da largura da tela no celular;
 - se os dados de um leilão não aparecem em outro.
+
+## Layouts escolhidos pelo Rafael (planilha de 02/12/2026)
+- **Navegação (B):** até 860 px de largura (celular e tablet em pé) o menu lateral some e entra a **barra de baixo** com Hoje, Leilão, Depois e Mais (`#bar` no `sistema-novo.html`). Leilão e Depois abrem uma folha com as telas do grupo (`FOLHAS`); Mais abre a tela `mais` com 4 cartões (Agenda, Previsão do tempo, Propagandas, Site público). No notebook e no tablet deitado fica o menu lateral.
+- **Hoje (C):** contador grande de passos, próximo passo, quadros de Leiloeiro e Pisteiros (escolha ali mesmo) e lista curta do que falta (botão "Ver todos os passos").
+- **Lotes (B):** dentro do painel o Lotes abre em 4 blocos (lotes e fichas → fotos e vídeos → ordem de entrada → site). Cada bloco abre a aba de sempre, com botão "‹ Lotes" para voltar (`#v-hub` em `fichas.html`). Vendedores e Pedidos ficam em botões embaixo.
+- **Documentos:** lista com "enviado / falta / opcional" (Rafael marcou C na planilha, mas o C do desenho era o Site; foi feita a lista B: confirmar com ele).
+- **Site dos produtores (C):** a tela `site` do painel é um painel de controle (status grande, ordem oficial, leilão no site, copiar link, QR, "Mandar lotes pro site" e "Encerrar no site" separados). Os dois botões chamam os botões do Lotes por `postMessage` (`acaoSite`), então as confirmações continuam no Lotes. O catálogo em si abre em `#lotes` ("Ver como o produtor vê").
+- **Boleta · Início (B):** lista de conferência (lotes, leiloeiro, pisteiros, cidade e data) que só libera "Iniciar leilão" quando tudo está pronto; há o link "Iniciar mesmo assim". O resto (dados do leilão, boleta em PDF, pisteiros, apagar) fica em "Mais opções".
+- **Boleta · Pista (A):** cartão do lote como já era.
+- **Pós-leilão (B):** 4 números grandes (vendidos, retorno, média R$/kg, faturamento), abas Lotes / Compradores / Gráficos e botões de ação recolhidos em "Ações". A aba Compradores soma, por comprador, lotes, cabeças, valor e R$/kg.
+- **Relatório por categoria (B):** a aba **Quadro** vem primeiro e mostra faixa de peso × novilho/garrote/boi (R$/kg; verde = melhor). Filtros, resumo e PDF ficam recolhidos em "Filtros, resumo e PDF".
