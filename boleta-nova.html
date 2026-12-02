@@ -568,6 +568,8 @@ function paraPos(s,final){
   var P0=DB.pos[s.id];
   /* um pós-leilão encerrado nunca é trocado por uma boleta com menos marcações (ex.: boleta vazia criada por engano) */
   if(P0&&P0.encerrado&&marcados(s)<(P0.posN||marcados(P0)))return P0;
+  /* mesma ideia da trava da boleta: uma boleta que perdeu a maioria das marcações não apaga o pós-leilão já salvo */
+  if(P0&&!final&&marcados(P0)>=4&&marcados(s)<=marcados(P0)*0.5)return P0;
   var P=P0||{id:s.id,fase:"pos",cp:{},doa:{},qm:{}};
   ["nome","data","cidade","hora","local","yt","banner","quem","com"].forEach(function(k){if(k==="com"&&P.com)return;if(s[k]!=null)P[k]=s[k]});
   P.L=JSON.parse(JSON.stringify(s.L));
@@ -580,7 +582,9 @@ var PNV={};
 async function posNuvem(P){if(!GH.token||!P)return;clearTimeout(PNV[P.id]);PNV[P.id]=setTimeout(async function(){
   var p=caminhoR(P);try{var at=await ler(p);
     /* o que foi preenchido no pós-leilão em outro aparelho (comprador, doação, comissão) continua valendo */
-    if(at){try{var c=JSON.parse(b64dec(at.content));P.cp=Object.assign({},P.cp||{},c.cp||{});P.doa=Object.assign({},P.doa||{},c.doa||{});if(c.com)P.com=c.com;DB.pos[P.id]=P;salvaLocal()}catch(e){}}
+    if(at){try{var c=JSON.parse(b64dec(at.content));
+      if(marcados(c)>=4&&marcados(P)<=marcados(c)*0.5){DB.pos[P.id]=c;salvaLocal();NV.sha[p]=at.sha;return}   /* a nuvem tem muito mais marcações: não sobrescreve */
+      P.cp=Object.assign({},P.cp||{},c.cp||{});P.doa=Object.assign({},P.doa||{},c.doa||{});if(c.com)P.com=c.com;DB.pos[P.id]=P;salvaLocal()}catch(e){}}
     var body={message:"Pós-leilão: "+titulo(P)+(P.encerrado?" (encerrado)":" ("+P.posN+" lotes)"),content:b64enc(JSON.stringify(P,null,1)+"\n")};if(at)body.sha=at.sha;
     var r=await api(caminho(p),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});if(r.ok)NV.sha[p]=(await r.json()).content.sha}catch(e){}},800)}
 function msg(t,c){var m=$("msg");m.textContent=t||"";m.className="msg"+(c?" "+c:"")}
@@ -987,7 +991,7 @@ function inicio(m){var a=agDo(S)||S,src=bannerDe(a),ct=contas(),cV=ct.V.length,c
   m.querySelectorAll("[data-rq]").forEach(function(b){b.onclick=function(){S.quem=quem().slice();S.quem.splice(+b.dataset.rq,1);salva();render()}});
   $("iCanc").onclick=function(){$("bCancel").click()};
   if($("iPdf"))$("iPdf").onclick=exportarPdf;if($("iPdfB"))$("iPdfB").onclick=function(){$("arqPdfB").click()};if($("iEnc"))$("iEnc").onclick=encerrarLeilao;if($("iTesteX"))$("iTesteX").onclick=apagaTeste;
-  var lb=$("iLimpa");lb.onclick=function(){if(!arm){arm=true;lb.textContent="Toque de novo para limpar tudo";setTimeout(function(){arm=false;if(tab==="ini")render()},4000);return}S.st={};S.la={};S.qm={};S.doa={};S.cp={};S.cur=0;arm=false;salva();render();msg("Marcações e lances apagados.","bom")};
+  var lb=$("iLimpa");lb.onclick=function(){if(!arm){arm=true;lb.textContent="Toque de novo para limpar tudo";setTimeout(function(){arm=false;if(tab==="ini")render()},4000);return}guardaBackup(S);NV.forca=true;S.st={};S.la={};S.qm={};S.doa={};S.cp={};S.cur=0;arm=false;salva();render();msg("Marcações e lances apagados.","bom")};
 }
 function hojeIso(){var h=new Date();return h.getFullYear()+"-"+z(h.getMonth()+1)+"-"+z(h.getDate())}
 
@@ -1337,7 +1341,14 @@ function apagaTeste(){if(!confirm("Apagar o leilão de teste? Os lotes e marcaç
   else if(marc&&x.data&&x.data<hj&&!P){x.fase="pos";x.encerrado=x.finalizado||x.alterado;x.aoVivo=false;x.posN=marcados(x);DB.pos[k]=x;delete DB.sess[k];mud=true}});
   if(mud){if(DB.atual&&!DB.sess[DB.atual])DB.atual=null;salvaLocal()}})();
 /* ---------- nuvem automática: quem marca salva a cada mudança; os outros aparelhos acompanham ---------- */
-var NV={sha:{},timer:null,enviando:false,pend:false};
+var NV={sha:{},marc:{},forca:false,timer:null,enviando:false,pend:false};
+/* ---------- trava contra zerar: uma versão com muito menos lotes marcados nunca substitui a que está salva ----------
+   No leilão de 29/11 a boleta (e o pós-leilão) voltaram a zero porque um aparelho com cópia vazia ou velha salvou por último
+   e os outros aceitaram. Agora: (1) este aparelho não manda para a nuvem uma versão que perde mais da metade dos lotes
+   marcados; (2) não aceita da nuvem uma versão assim; (3) guarda neste aparelho a cópia com mais marcações. */
+function nMarc(x){return Object.keys((x&&x.st)||{}).filter(function(k){return x.st[k]}).length}
+function colapso(novo,velho){var a=nMarc(velho);return a>=4&&nMarc(novo)<=a*0.5}
+function guardaBackup(x){try{if(!x||!x.id)return;var k="leiloinga-boleta-bkp-"+x.id,o=JSON.parse(localStorage.getItem(k)||"null");if(!o||nMarc(x)>=nMarc(o))localStorage.setItem(k,JSON.stringify(x))}catch(e){}}
 function nvTxt(s,c){var e=$("nuvemSt");if(e){e.textContent=s;e.style.color=c||""}}
 function caminhoB(id){return "boletas/"+id+".json"}
 function caminhoR(s){return (s&&s.fase==="pos"?"pos/":"boletas/")+s.id+".json"}
@@ -1349,11 +1360,16 @@ async function enviaNuvem(){
     /* pós-leilão ao vivo: a pista (outro aparelho) manda os lotes marcados; aqui só se acrescenta comprador/doação/comissão */
     if(s.fase==="pos"){var atP=await ler(p);if(atP){NV.sha[p]=atP.sha;try{var cP=JSON.parse(b64dec(atP.content));if((cP.posN||0)>(s.posN||0)||(cP.encerrado&&!s.encerrado)){["st","la","qm"].forEach(function(k){var nv=JSON.parse(JSON.stringify(cP[k]||{})),sn=(s.snap&&s.snap[k])||{},meu=s[k]||{};Object.keys(meu).concat(Object.keys(sn)).forEach(function(l){if(s.snap&&meu[l]!==sn[l]){if(meu[l]==null)delete nv[l];else nv[l]=meu[l]}});s[k]=nv});s.L=cP.L;s.snap=cP.snap;s.posN=cP.posN;s.aoVivo=cP.aoVivo;s.encerrado=cP.encerrado}}catch(e){}}}
     var body={message:(s.fase==="pos"?"Pós-leilão: ":"Boleta: ")+titulo(s),content:b64enc(JSON.stringify(s,null,1)+"\n")};
-    if(NV.sha[p]===undefined){var at=await ler(p);NV.sha[p]=at?at.sha:null}
+    if(NV.sha[p]===undefined){var at=await ler(p);NV.sha[p]=at?at.sha:null;if(at){try{NV.marc[p]=nMarc(JSON.parse(b64dec(at.content)))}catch(e){}}}
+    if(s.fase!=="pos"&&!NV.forca&&NV.marc[p]>=4&&nMarc(s)<=NV.marc[p]*0.5){
+      /* esta cópia perderia a maioria das marcações que já estão salvas: não envia, traz a da nuvem */
+      var atC=await ler(p);if(atC){var cC=JSON.parse(b64dec(atC.content));NV.sha[p]=atC.sha;
+        if(nMarc(cC)>nMarc(s)){guardaBackup(s);DB.sess[cC.id]=cC;if(S&&S.id===cC.id){S=cC;L=S.L}salvaLocal();render();
+          msg("Esta cópia estava com muito menos lotes marcados que a salva na nuvem. Mantive a da nuvem ("+nMarc(cC)+" marcados).","bom");nvTxt("☁ Mantida a cópia da nuvem","var(--v)");NV.enviando=false;return}}}
     if(NV.sha[p])body.sha=NV.sha[p];
     var r=await api(caminho(p),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-    if(r.status===409||r.status===422){var at2=await ler(p);NV.sha[p]=at2?at2.sha:null;NV.enviando=false;return enviaNuvem()}
-    if(!r.ok)throw new Error(r.status);NV.sha[p]=(await r.json()).content.sha;
+    if(r.status===409||r.status===422){var at2=await ler(p);NV.sha[p]=at2?at2.sha:null;if(at2){try{NV.marc[p]=nMarc(JSON.parse(b64dec(at2.content)))}catch(e){}}NV.enviando=false;return enviaNuvem()}
+    if(!r.ok)throw new Error(r.status);NV.sha[p]=(await r.json()).content.sha;NV.marc[p]=nMarc(s);NV.forca=false;guardaBackup(s);
     nvTxt("☁ Salvo na nuvem · aparece nos outros aparelhos","var(--v)")}
   catch(e){nvTxt("Sem internet · fica salvo aqui e envia quando voltar","var(--r)");NV.pend=true;setTimeout(function(){if(NV.pend)enviaNuvem()},8000)}
   NV.enviando=false}
@@ -1362,7 +1378,8 @@ async function puxaNuvem(){
   if(!GH.token){nvTxt(S?"Só neste aparelho · conecte com a senha do ADM para ver em todos":"");return}
   if(!S||NV.pend||NV.enviando||S.fase==="teste")return;
   try{var pp=caminhoR(S),at=await ler(pp);if(!at){if(S.alterado)agendaNuvem();else nvTxt("☁ Conectado","var(--v)");return}
-    NV.sha[pp]=at.sha;var r=JSON.parse(b64dec(at.content));
+    NV.sha[pp]=at.sha;var r=JSON.parse(b64dec(at.content));NV.marc[pp]=nMarc(r);
+    if(S.fase!=="pos"&&!r.encerrado&&colapso(r,S)){guardaBackup(S);S.alterado=new Date().toISOString();salvaLocal();agendaNuvem();msg("A nuvem veio com muito menos lotes marcados que este aparelho ("+nMarc(r)+" contra "+nMarc(S)+"). Mantive a cópia daqui e já mandei de volta para a nuvem.","bom");return}
     if(S.fase!=="pos"&&r.encerrado){var idE=r.id;delete DB.sess[idE];if(!DB.pos[idE]){r.fase="pos";r.aoVivo=false;DB.pos[idE]=r}DB.atual=null;S=null;L=[];salvaLocal();montaSel();render();msg("Este leilão foi encerrado em outro aparelho. Ele está no Pós-leilão.","bom");return}
     if((r.alterado||"")>(S.alterado||"")&&!NV.pend){var cur=S.cur;if(S.fase==="pos"){r.fase="pos";DB.pos[r.id]=r}else DB.sess[r.id]=r;S=r;L=r.L;if(tab==="pista"&&!pend)S.cur=r.cur;salvaLocal();montaSel();var ae=document.activeElement;if(!ae||(ae.id!=="lance"&&!(ae.closest&&ae.closest(".tw,.cmw,.gfx"))))render()}
     else if((S.alterado||"")>(r.alterado||""))agendaNuvem();

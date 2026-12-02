@@ -643,7 +643,7 @@ body{touch-action:manipulation}
     </div>
     <div class="ordtopo">
       <div>
-        <h2 style="margin:0;color:var(--accent)">Sugestão de ordem de entrada <small class="soVoce">só para você · não vai pro site</small></h2>
+        <h2 style="margin:0;color:var(--accent)">SUGESTÃO de ordem de entrada <small class="soVoce">só neste aparelho · não vai pro site, nem pra Boleta, nem pra nuvem</small></h2>
         <p class="note" style="margin:4px 0 0" id="ordLeilao"></p>
         <p class="ordregra">Sugestão montada pela regra dos últimos leilões: <b>machos antes das fêmeas</b>; depois o grupo de raça (<b>Nelore e ½ Tabapuã</b> → Anelorados → cruzas europeias → Cruz. Industrial → Canchim → <b>Cruzados</b>); dentro do grupo, <b>do mais leve pro mais pesado</b>. Lotes de 1 ou 2 cabeças e vacas (+36 M) vão pro fim de cada sexo.<br>Para mudar: digite o número da ordem, ou segure o botão <b>▲▼</b> e arraste o lote. Um toque na setinha de cima sobe uma posição; na de baixo, desce.</p>
       </div>
@@ -700,7 +700,7 @@ body{touch-action:manipulation}
     </div>
     <div class="avisocam" id="camAviso" hidden></div>
     <section class="juntos" id="juntos" aria-labelledby="jT">
-      <div class="jh"><div><h3 id="jT">🎬 Vídeos juntos</h3><p class="note" id="jInfo" style="margin:2px 0 0">Junta os vídeos dos lotes em dois vídeos: primeiro um dos machos, depois um das fêmeas, com o número do lote em cima de cada trecho.</p></div>
+      <div class="jh"><div><h3 id="jT">🎬 Vídeos juntos</h3><p class="note" id="jInfo" style="margin:2px 0 0">Junta os vídeos dos lotes em boa resolução (1080p): um dos machos, um das fêmeas e um com todos os lotes (machos primeiro, depois fêmeas), sempre do lote mais leve ao mais pesado, com o número do lote em cima de cada trecho. Demora mais de propósito (de 20 a 60 minutos), para não perder qualidade. Vídeo muito comprido é dividido em partes de até 85 MB.</p></div>
         <button class="btn pri" type="button" id="jBtn">Juntar vídeos</button></div>
       <div class="jres" id="jRes"></div>
     </section>
@@ -1554,7 +1554,7 @@ async function gravarTexto(repo,p,texto,msg){
 function limpo(st){
   st=st||{};
   return {leilao:st.leilao||"",data:st.data||"",totais:st.totais||null,
-    rows:(st.rows||[]).map(function(r){var o={};Object.keys(r).forEach(function(k){if(k!=="id")o[k]=r[k];});return o;})};
+    rows:(st.rows||[]).map(function(r){var o={};Object.keys(r).forEach(function(k){if(k!=="id"&&k!=="os"&&k!=="osPub")o[k]=r[k];});return o;})};
 }
 function porLote(st){var m={};((st&&st.rows)||[]).forEach(function(r){if(r.lote!=null)m[r.lote]=r;});return m;}
 function js(x){return JSON.stringify(x==null?null:x);}
@@ -1575,7 +1575,8 @@ function mesclar(base,local,remoto){
   return out;
 }
 function aplicarEstado(novo){
-  var x=limpo(novo);x.rows.forEach(function(r){r.id=seq++;});
+  var sug={};((S&&S.rows)||[]).forEach(function(r){if(r.lote!=null&&r.os!=null)sug[r.lote]=r.os;});   /* a sugestão de ordem fica só neste aparelho */
+  var x=limpo(novo);x.rows.forEach(function(r){r.id=seq++;if(r.lote!=null&&sug[r.lote]!=null)r.os=sug[r.lote];});
   S=x;try{localStorage.setItem(TESTE?KEYT:KEY,JSON.stringify(S));}catch(e){}
   render();
 }
@@ -1598,6 +1599,14 @@ async function enviar(){
   nuvem.enviando=true;nuvem.sujo=false;
   var inicio=limpo(S),local=inicio;
   try{
+    /* trava contra zerar: se a lista aqui ficou VAZIA e a da nuvem (mesmo leilão e mesma data) tinha lotes, não manda a lista vazia.
+       Em 29/11 a lista de lotes foi para zero no meio do leilão. Limpar de propósito muda o leilão/data, então passa. */
+    var bs=nuvem.base;
+    if(bs&&(bs.rows||[]).length>=4&&!(local.rows||[]).length&&local.leilao===(bs.leilao||"")&&local.data===(bs.data||"")){
+      var rv=await lerArq(GH.repo,ARQ),rem=null;try{rem=rv.naoExiste?null:JSON.parse(rv.texto||"{}");}catch(_){}
+      nuvem.sujo=false;
+      if(rem&&(rem.rows||[]).length){nuvem.sha=rv.sha;nuvem.base=limpo(rem);aplicarEstado(rem);estadoNuvem("ok");toast("A lista de lotes ficou vazia aqui, então mantive a da nuvem ("+rem.rows.length+" lotes).",8000);return;}
+    }
     for(var t=0;t<4;t++){
       try{
         nuvem.sha=await gravarArq(GH.repo,ARQ,b64enc(JSON.stringify(local)),nuvem.sha,"Lotes: "+(local.leilao||"fichas"));
@@ -1821,10 +1830,14 @@ function csvPublico(){
 /* manda para o site dos produtores só o que é público: sem o nome do vendedor */
 async function publicarDados(){
   await gravarTexto(PUB,"lotes.csv",csvPublico(),"Lotes: dados do leilão "+(S.leilao||""));
-  /* se a sugestão da aba "Ordem de entrada" já foi mandada pro site (botão), ela vale; senão, a ordem do PDF do sistema */
-  var pubs=S.rows.filter(function(r){return r.osPub!=null&&r.lote!=null;});
-  var ord=pubs.length?pubs.sort(function(a,b){return a.osPub-b.osPub;}):S.rows.filter(function(r){return r.ord!=null&&r.lote!=null;}).sort(function(a,b){return a.ord-b.ord;});
-  if(ord.length)await gravarTexto(PUB,"ordem.txt",ord.map(function(r){return r.lote;}).join("\n")+"\n","Lotes: ordem de entrada");
+  /* a ordem que a Boleta segue é a do PDF OFICIAL (gravada em ordem.txt quando o PDF é enviado). A sugestão nunca entra aqui.
+     Só se ainda não há PDF oficial deste leilão é que vale a ordem do PDF do sistema (campo ord). */
+  if(!OF.lido)await lerOficial();
+  var temOficial=OF.info&&OF.info.data===S.data;
+  if(!temOficial){
+    var ord=S.rows.filter(function(r){return r.ord!=null&&r.lote!=null;}).sort(function(a,b){return a.ord-b.ord;});
+    if(ord.length)await gravarTexto(PUB,"ordem.txt",ord.map(function(r){return r.lote;}).join("\n")+"\n","Lotes: ordem de entrada do sistema");
+  }
   await gravarTexto(PUB,"leilao.json",JSON.stringify({nome:S.leilao||"",data:S.data||""})+"\n","Lotes: leilão atual");
   if(ENC.on!==false){try{if(ENC.on===null)await lerEstadoPub();if(ENC.on)await gravarEstado(false);}catch(e){}}
 }
@@ -1864,30 +1877,37 @@ async function mandaVideo(b,url,nome,rotulo){
 }
 function mostraJuntos(st,carregando){
   var box=$("jRes");if(!box)return;box.textContent="";
-  if(carregando){var d=el("div","jv");d.append(el("b",null,"Juntando os vídeos…"),el("span","note","Leva de 2 a 5 minutos. Pode continuar usando o Lotes ADM; o resultado aparece aqui."));var bar=el("div","jbar");bar.append(el("i"));d.append(bar);box.append(d);return;}
+  if(carregando){var d=el("div","jv");d.append(el("b",null,"Juntando os vídeos…"),el("span","note","Em boa qualidade leva de 20 a 60 minutos, conforme a quantidade de vídeos. Pode continuar usando o Lotes ADM; o resultado aparece aqui."));var bar=el("div","jbar");bar.append(el("i"));d.append(bar);box.append(d);return;}
   if(!st)return;
   var quando=st.pronto_em?new Date(st.pronto_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
   $("jInfo").textContent="Últimos vídeos juntos: "+quando+(st.leilao&&st.leilao.data?" · leilão de "+st.leilao.data:"")+". Toque em Juntar vídeos de novo depois de mandar vídeos novos.";
-  [["machos","Machos"],["femeas","Fêmeas"]].forEach(function(x){
+  [["machos","Machos"],["femeas","Fêmeas"],["todos","Todos os lotes (machos, depois fêmeas)"]].forEach(function(x){
     var it=st[x[0]]||{},d=el("div","jv");d.append(el("b",null,x[1]+(it.lotes&&it.lotes.length?" · "+it.lotes.length+" lotes":"")));
-    if(!it.arquivo){d.append(el("span","note","Nenhum vídeo de "+x[1].toLowerCase()+"."));box.append(d);return;}
-    var url=urlPub(it.arquivo)+"?v="+encodeURIComponent(st.pronto_em||"");
-    var v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=url;d.append(v);
-    var row=el("div","row"),nome=x[0]+".mp4",mb=it.mb||"?";
-    var z=el("button","btn zap","Mandar no WhatsApp");z.type="button";
-    z.addEventListener("click",(function(u,n){return function(){mandaVideo(this,u,n,"Mandar no WhatsApp");};})(url,nome));
-    var a;
-    if(CELULAR){var rb="Salvar no aparelho ("+mb+" MB)";a=el("button","btn",rb);a.type="button";
-      a.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,rb));}
-    else{a=el("a","btn","Baixar ("+mb+" MB)");a.href=url;a.download=nome;}
-    row.append(z,a);d.append(row);box.append(d);
+    var partes=it.partes&&it.partes.length?it.partes:(it.arquivo?[{arquivo:it.arquivo,mb:it.mb}]:[]);
+    if(!partes.length){d.append(el("span","note","Nenhum vídeo."));box.append(d);return;}
+    if(partes.length>1)d.append(el("span","note","O vídeo é grande e ficou em "+partes.length+" partes (o GitHub não guarda arquivo de mais de 100 MB). Mande uma parte de cada vez, na ordem."));
+    partes.forEach(function(pt,k){
+      var url=urlPub(pt.arquivo)+"?v="+encodeURIComponent(st.pronto_em||"");
+      var sufixo=partes.length>1?" · parte "+(k+1)+" de "+partes.length:"";
+      if(partes.length>1)d.append(el("span","note",(x[0]==="todos"?"Todos":x[1])+sufixo));
+      var v=document.createElement("video");v.controls=true;v.preload="metadata";v.playsInline=true;v.src=url;d.append(v);
+      var row=el("div","row"),nome=x[0]+(partes.length>1?"-"+(k+1):"")+".mp4",mb=pt.mb||"?";
+      var z=el("button","btn zap","Mandar no WhatsApp"+sufixo);z.type="button";
+      z.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,"Mandar no WhatsApp"+sufixo));
+      var a;
+      if(CELULAR){var rb="Salvar no aparelho ("+mb+" MB)";a=el("button","btn",rb);a.type="button";
+        a.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,rb));}
+      else{a=el("a","btn","Baixar ("+mb+" MB)");a.href=url;a.download=nome;}
+      row.append(z,a);d.append(row);
+    });
+    box.append(d);
   });
 }
 async function esperaJuntos(desde){
   clearInterval(JT.timer);mostraJuntos(null,true);var tent=0;
   JT.timer=setInterval(async function(){tent++;var st=await lerJuntos();
     if(st&&st.pronto_em&&(!desde||st.pronto_em>=desde.slice(0,19))){clearInterval(JT.timer);JT.timer=null;$("jBtn").disabled=false;$("jBtn").textContent="Juntar vídeos";mostraJuntos(st);toast("Vídeos juntos prontos.");}
-    else if(tent>60){clearInterval(JT.timer);JT.timer=null;$("jBtn").disabled=false;$("jBtn").textContent="Juntar vídeos";$("jRes").textContent="";toast("Ainda não ficou pronto. Tente abrir de novo daqui a pouco.");}
+    else if(tent>300){clearInterval(JT.timer);JT.timer=null;$("jBtn").disabled=false;$("jBtn").textContent="Juntar vídeos";$("jRes").textContent="";toast("Ainda não ficou pronto. Tente abrir de novo daqui a pouco.");}
   },15000);
 }
 $("jBtn").addEventListener("click",async function(){
@@ -2645,7 +2665,7 @@ function renderIdade(box,validos){
   box.append(sec);
 }
 /* ---------- sugestão de ordem de entrada (editável: número, arrastar ou setinhas) ---------- */
-/* a posição fica em cada lote (campo "os"), então sincroniza na nuvem junto com as fichas */
+/* a posição fica em cada lote (campo "os"), só neste aparelho: limpo() tira o campo antes de ir para a nuvem */
 function semAcento(s){return up(s).normalize("NFD").replace(/[̀-ͯ]/g,"");}
 function grupoRaca(raca){
   var s=semAcento(raca).replace(/^(½|1\/2)\s*/,"");
@@ -2883,10 +2903,11 @@ $("ofArq").addEventListener("change",async function(){
   var ini="";try{ini=await new Response(f.slice(0,1024)).text();}catch(e){}
   if(ini.indexOf("%PDF")<0){toast("Esse arquivo não é um PDF.",6000);return;}
   if(f.size>15*1048576){toast("PDF grande demais (mais de 15 MB).",6000);return;}
-  var comNome=OF_NOME,arquivo=f,pergunta="";
+  var comNome=OF_NOME,arquivo=f,pergunta="",ordOf=null,ordAviso="";
   OF.ocupado=true;$("ofEnviar").disabled=true;$("ofSit").className="ofsit";$("ofSit").textContent="Lendo o PDF…";
   try{
     var o=await lerOrdem(f);
+    ordOf=o.r&&o.r.info&&o.r.info.lotes&&!(o.r.info.naoEntendi||[]).length?o.r.info.lotes:null;
     if(comNome){
       pergunta=o.comNome?"Publicar COM o nome dos vendedores?\n\nQualquer pessoa que abrir o site vai ver os nomes."
         :"Não achei nome de vendedor neste PDF. Ele vai para o site como está. Publicar?";
@@ -2915,11 +2936,15 @@ $("ofArq").addEventListener("change",async function(){
       await gravarArq(PUB,arq,await blobB64(arquivo),null,"Lotes: ordem de entrada oficial (PDF)");
       var info={arquivo:arq,data:dataL,em:new Date().toISOString()};
       await gravarTexto(PUB,OF_ARQ,JSON.stringify(info)+"\n","Lotes: publica a ordem de entrada oficial");
+      /* a Boleta segue a ordem deste PDF: guarda os números dos lotes na ordem em que aparecem nele */
+      var ordemPdf=(ordOf||[]).slice().sort(function(a,b){return a.ord-b.ord;}).map(function(l){return loteN(l.lote);}).filter(function(n){return n>0;});
+      if(ordemPdf.length)await gravarTexto(PUB,"ordem.txt",ordemPdf.join("\n")+"\n","Lotes: ordem do PDF oficial (a Boleta segue esta)");
+      ordAviso=ordemPdf.length?"":" Não consegui ler a ordem dentro do PDF; a Boleta vai seguir a ordem do sistema.";
       OF.info=info;OF.lido=true;
       if(velho&&velho!==arq){try{await apagarArq(PUB,velho,"Lotes: apaga a ordem de entrada anterior");}catch(e){}}
     });
     await lerEstadoPub();
-    msgFim=ENC.on?"PDF enviado, mas o site está encerrado. Toque em “Reabrir no site” para ele aparecer.":"Pronto! A ordem de entrada aparece no site em 1 a 2 minutos.";
+    msgFim=ENC.on?"PDF enviado, mas o site está encerrado. Toque em “Reabrir no site” para ele aparecer.":"Pronto! A ordem de entrada aparece no site em 1 a 2 minutos. A Boleta passa a seguir a ordem deste PDF."+ordAviso;
   }catch(e){
     if(!(e&&e.message==="cancelado"))msgFim=e&&(e.status===401||e.status===403)?"A chave do GitHub não deixou mandar. Toque no botão da nuvem.":"Não deu para enviar o PDF agora. Confira a internet e tente de novo.";
   }finally{OF.ocupado=false;b.disabled=false;$("ofTira").disabled=false;pintaOficial();if(msgFim)toast(msgFim,demora);}
@@ -2933,6 +2958,7 @@ $("ofTira").addEventListener("click",async function(){
   try{
     await naFila(async function(){
       await gravarTexto(PUB,OF_ARQ,"{}\n","Lotes: tira a ordem de entrada do site");
+      await gravarTexto(PUB,"ordem.txt","","Lotes: ordem de entrada limpa");
       try{await apagarArq(PUB,i.arquivo,"Lotes: apaga a ordem de entrada");}catch(e){}
     });
     OF.info=null;ok=true;
@@ -2944,7 +2970,7 @@ $("ofTira").addEventListener("click",async function(){
 function ordTitulo(){return [S.leilao,S.data].filter(Boolean).join(" · ");}
 function ordNomeArq(ext){
   var base=(S.leilao||"leilao").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/gado de corte/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"leilao";
-  return "ordem-de-entrada-"+base+"."+ext;
+  return "sugestao-ordem-de-entrada-"+base+"."+ext;
 }
 /* colunas: até 31 lotes por coluna, até 4 colunas por folha */
 var ORD_POR_COL=31;
@@ -2963,7 +2989,7 @@ function ordPdf(l){
   for(var p=0;p*porPag<l.length;p++){
     var pedaco=l.slice(p*porPag,(p+1)*porPag),c=[];
     var t=function(x,y,fonte,tam,txt,cinza){c.push("BT /"+fonte+" "+tam+" Tf "+(cinza?"0.38 0.42 0.39 rg":"0.07 0.15 0.10 rg")+" "+x.toFixed(1)+" "+y.toFixed(1)+" Td ("+pdfEsc(txt)+") Tj ET");};
-    t(M,H-58,"F2",22,"ORDEM DE ENTRADA");
+    t(M,H-58,"F2",22,"SUGESTÃO · ORDEM DE ENTRADA");
     var sub=ordTitulo();if(sub)t(M,H-80,"F1",12,sub,true);
     t(M,H-98,"F1",11,l.length+" lotes"+(pags.length||l.length>porPag?" · folha "+(p+1)+" de "+Math.ceil(l.length/porPag):""),true);
     c.push("0.12 0.54 0.26 RG 1.5 w "+M+" "+(H-110)+" m "+(W-M)+" "+(H-110)+" l S");
@@ -3006,7 +3032,7 @@ function ordDocx(l){
     rows+='<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="400" w:hRule="atLeast"/></w:trPr>'+cs+'</w:tr>';
   }
   var grid="";for(var g=0;g<cols;g++)grid+='<w:gridCol w:w="'+wO+'"/><w:gridCol w:w="'+wL+'"/>';
-  var body=par(run("ORDEM DE ENTRADA",40,true),60)+(ordTitulo()?par(run(ordTitulo(),24,false,"5F6B63"),20):"")+par(run(l.length+" lotes",22,false,"5F6B63"),240)+
+  var body=par(run("SUGESTÃO · ORDEM DE ENTRADA",40,true),60)+(ordTitulo()?par(run(ordTitulo(),24,false,"5F6B63"),20):"")+par(run(l.length+" lotes",22,false,"5F6B63"),240)+
     '<w:tbl><w:tblPr><w:tblW w:w="'+(cols*(wO+wL))+'" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+rows+'</w:tbl>'+par("");
   var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+NS+'><w:body>'+body+
     '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';
@@ -3070,7 +3096,7 @@ function logoData(pb){
   });
 }
 var DIAS=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
-async function ordPdfCompleto(l,pb){
+async function ordPdfCompleto(l,pb,SUG){
   var J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("jspdf");
   var ev=await eventoAgenda(),logo=await logoData(pb);
   var doc=new J({unit:"pt",format:"a4"}),W=595.28,H=841.89;
@@ -3103,7 +3129,7 @@ async function ordPdfCompleto(l,pb){
     if(logo)doc.addImage(logo.d,"PNG",36,top,lw,lw*logo.h/logo.w);
     doc.setFont("helvetica","bold");cor(claro);
     if(p===1){
-      doc.setFontSize(UMA?21:23);doc.text("ORDEM DE ENTRADA",W-36,UMA?44:62,{align:"right"});
+      doc.setFontSize(UMA?21:23);doc.text(SUG?"SUGESTÃO · ORDEM DE ENTRADA":"ORDEM DE ENTRADA",W-36,UMA?44:62,{align:"right"});
       doc.setFontSize(UMA?13:15);doc.text(evento.toUpperCase(),36,UMA?76:106);
       var x=36,yb=UMA?80:117;doc.setFontSize(10.5);
       info.forEach(function(t,i){
@@ -3113,7 +3139,7 @@ async function ordPdfCompleto(l,pb){
         else{fundo(ult?C.verm:C.esc);doc.roundedRect(x,yb,w,19,9.5,9.5,"F");cor([255,255,255]);}
         doc.text(t,x+10,yb+13);x+=w+8;
       });
-    }else{doc.setFontSize(16);doc.text("ORDEM DE ENTRADA",W-36,42,{align:"right"});}
+    }else{doc.setFontSize(16);doc.text(SUG?"SUGESTÃO · ORDEM DE ENTRADA":"ORDEM DE ENTRADA",W-36,42,{align:"right"});}
     doc.setFont("helvetica","normal");doc.setFontSize(9);cor(C.cinza);
     doc.text("Leiloingá Leilões  ·  página "+p+" de "+tot,W/2,H-22,{align:"center"});
     return alt+6;
@@ -3161,7 +3187,7 @@ async function ordImprimirPb(){
   var l=ordListaCompleta();if(!l.length){toast("Ainda não tem lotes na ordem.");return;}
   var w=null;try{w=window.open("","_blank");}catch(e){}
   try{
-    var blob=await ordPdfCompleto(l,true),url=URL.createObjectURL(blob);
+    var blob=await ordPdfCompleto(l,true,true),url=URL.createObjectURL(blob);
     if(w&&!w.closed){w.location.href=url;toast("PDF preto e branco aberto. Use o botão de imprimir dele (ou Ctrl+P).",7000);}
     else{baixarBlob(blob,ordNomeArq("pdf").replace(".pdf","-pb.pdf"));toast("PDF preto e branco baixado. Abra e mande imprimir.",7000);}
     setTimeout(function(){URL.revokeObjectURL(url);},120000);
@@ -3170,7 +3196,7 @@ async function ordImprimirPb(){
 async function ordEnviarCor(){
   var l=ordListaCompleta();if(!l.length){toast("Ainda não tem lotes na ordem.");return;}
   try{
-    var blob=await ordPdfCompleto(l,false),nome=ordNomeArq("pdf"),arq=null;
+    var blob=await ordPdfCompleto(l,false,true),nome=ordNomeArq("pdf"),arq=null;
     try{arq=new File([blob],nome,{type:"application/pdf"});}catch(e){}
     if(arq&&navigator.canShare&&navigator.share){
       var pode=false;try{pode=navigator.canShare({files:[arq]});}catch(e){}
@@ -3182,7 +3208,7 @@ async function ordEnviarCor(){
 }
 $("ordPb").addEventListener("click",ordImprimirPb);
 $("ordCor").addEventListener("click",ordEnviarCor);
-window.__ordPdfCompleto=function(pb){return ordPdfCompleto(ordListaCompleta(),pb);};
+window.__ordPdfCompleto=function(pb){return ordPdfCompleto(ordListaCompleta(),pb,true);};
 
 /* ---------- pedidos de mudança: guardados em pedidos.json no repositório privado do ADM ---------- */
 var PED_ARQ="pedidos.json";
