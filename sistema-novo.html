@@ -349,8 +349,8 @@ const AREAS = [
   {id:'tempo', nome:'Previsão do tempo', desc:'Cidades dos leilões da Leiloingá · dia a dia, hora a hora e mapa', ic:'tempo', url:'tempo-novo.html', oculto:true},
   {id:'propagandas', nome:'Propagandas', desc:'Artes de divulgação dos leilões', ic:'propagandas', url:'propagandas.html', oculto:true},
   /* atalhos usados pela página Documentos: abrem o Lotes direto na aba certa */
-  {id:'docfichas', nome:'Lotes · Fichas', desc:'Escolher o PDF do sistema e gerar as fichas', ic:'fichas', frame:'fichas', url:'fichas.html', h:'fichas', oculto:true},
-  {id:'docordem', nome:'Lotes · Ordem de entrada', desc:'Ordem oficial no site dos produtores', ic:'fichas', frame:'fichas', url:'fichas.html', h:'ordem', oculto:true},
+  {id:'docfichas', nome:'Lotes · Fichas', desc:'Escolher o PDF do sistema e gerar as fichas', ic:'fichas', frame:'fichas', url:'fichas.html', h:'fichas', menu:'documentos', oculto:true},
+  {id:'docordem', nome:'Lotes · Ordem de entrada', desc:'Ordem oficial no site dos produtores', ic:'fichas', frame:'fichas', url:'fichas.html', h:'ordem', menu:'documentos', oculto:true},
 ];
 const BY = Object.fromEntries(AREAS.filter(a => a.id).map(a => [a.id, a]));
 const CATALOGO = 'https://leiloingaleiloes.github.io/LOTES/';
@@ -427,10 +427,10 @@ function ir(rota, semHash){
   const fid = a.frame || a.id, h = hashDe(a, sub);
   if (!semQuadro(id)){
     if (!frames[fid]) abrirFrame(a, h);
-    else if (h){ try { const w = frames[fid].contentWindow; if (w.location.hash !== '#' + h) w.location.hash = h; } catch(e){} }
+    else if (h){ try { const w = frames[fid].contentWindow; if (w.location.hash !== '#' + h) w.location.hash = h; else if (fid === 'fichas'){ w.location.hash = '#x'; w.location.hash = '#' + h; } } catch(e){} }   /* no Lotes, as abas mudam por dentro: manda o atalho de novo para ele ir à aba pedida */
   }
   stage.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + (semQuadro(id) ? id : fid)));
-  nav.querySelectorAll('.it[data-id]').forEach(b => { const on = b.dataset.id === id || (BY[b.dataset.id].filhos || []).includes(id); b.classList.toggle('on', on); on ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); });
+  nav.querySelectorAll('.it[data-id]').forEach(b => { const on = b.dataset.id === (a.menu || id) || (BY[b.dataset.id].filhos || []).includes(id); b.classList.toggle('on', on); on ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); });
   AREAS.filter(x => x.sub || x.filhos).forEach(x => abreSubs(x.id, x.id === id || (x.filhos || []).includes(id)));
   nav.querySelectorAll('.sb').forEach(b => b.classList.toggle('on', b.dataset.go ? b.dataset.go === id : (b.dataset.id === id && b.dataset.sub === sub)));
   const sa = sub ? a.sub.find(x => x.h === sub) : null;
@@ -665,7 +665,7 @@ async function pintaDocumentos(forca){
   const box = document.getElementById('documentos'); if (!box) return;
   const L = leilaoEscolhido();
   const desenha = () => {
-    const S = SITE, of = !!(S && S.ordem && L.data && S.ordem.data === L.data);
+    const S = SITE, B = boletaDoLeilao(L), of = !!(S && S.ordem && L.data && S.ordem.data === L.data);
     const cab = L.data || L.teste
       ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>`
       : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes</b></div><button type="button" data-ir="fichas">Escolher agora</button>`;
@@ -674,7 +674,7 @@ async function pintaDocumentos(forca){
 <div class="hj-passos">
   <div class="hj-p solo" style="cursor:default"><span class="hj-n">1</span><span><b>PDF do sistema da empresa</b><span class="d">A ordem de entrada que o sistema gera. Daqui saem os lotes e as fichas em Word.</span><span class="e ${L.lotes ? 'ok' : ''}">${L.lotes ? L.lotes + ' lotes lançados' : 'Nenhum lote ainda'}</span><button class="hj-btn" type="button" data-ir="docfichas">Enviar o PDF do sistema</button></span></div>
   <div class="hj-p solo" style="cursor:default"><span class="hj-n">2</span><span><b>Ordem oficial do leilão</b><span class="d">O PDF que vai para o site dos produtores. A Boleta segue a ordem dele.</span><span class="e ${of ? 'ok' : ''}">${S ? (of ? 'Já está no site' : 'Ainda não enviada') : 'Conferindo…'}</span><button class="hj-btn" type="button" data-ir="docordem">Enviar a ordem oficial</button></span></div>
-  <div class="hj-p solo" style="cursor:default"><span class="hj-n">3</span><span><b>Boleta em PDF</b><span class="d">Quando outra pessoa fez a boleta: os lances, vendidos e retornos entram no leilão.</span><button class="hj-btn" type="button" data-ir="boleta-ini">Enviar a boleta em PDF</button></span></div>
+  <div class="hj-p solo" style="cursor:default"><span class="hj-n">3</span><span><b>Boleta em PDF</b><span class="d">Quando outra pessoa fez a boleta: os lances, vendidos e retornos entram no leilão. Só dá para anexar com o leilão aberto na Boleta.</span><span class="e ${B ? 'ok' : 'av'}">${B ? 'Leilão aberto na Boleta' : 'Leilão ainda não aberto na Boleta'}</span><button class="hj-btn" type="button" data-ir="boleta-ini">${B ? 'Enviar a boleta em PDF' : 'Abrir a Boleta (depois toque em Iniciar leilão)'}</button></span></div>
 </div>`;
   };
   desenha();
