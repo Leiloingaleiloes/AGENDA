@@ -153,7 +153,7 @@ body{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14.5px}
 body:is([data-aba=pista],[data-aba=V],[data-aba=R]) .sel,body:not([data-aba=ini]) :is(#hero,#nuvemSt){display:none!important}
 body:not([data-aba=ini]) #bNovo{display:none}
 /* dentro do painel: um caminho só. Anexar PDF do leilão atual = Documentos/Início; atualizar lotes = botão do Início (a sincronização já é automática) */
-html.emb #rSinc{display:none!important}
+html.emb #rSinc,html.emb body[data-aba=ini] .sel{display:none!important}
 body[data-aba=cmp] .sel{display:none!important}
 .sel select{font-weight:600}
 /* barra fina da pista */
@@ -546,14 +546,18 @@ function atualPadrao(){var modo="";try{modo=localStorage.getItem("fichas-modo")|
   var ad=null;try{ad=JSON.parse(localStorage.getItem("fichas-lotes-v1")||"null")}catch(e){}
   var ks=Object.keys(DB.sess).filter(function(k){return k!=="teste"});if(ad&&ad.data){var di=isoData(ad.data);for(var i=0;i<ks.length;i++)if(DB.sess[ks[i]].data===di)return ks[i]}
   ks.sort(function(a,b){return (DB.sess[a].data||"").localeCompare(DB.sess[b].data||"")});return ks[0]||(DB.sess.teste?"teste":null)}
-function ativar(){if(ehPos()&&(!DB.posAtual||!DB.pos[DB.posAtual])&&!POSESC.feito){DB.posAtual=posPadrao();if(DB.posAtual)POSESC.feito=true}
+function lePE(){try{return (JSON.parse(localStorage.getItem(KPE)||"null")||{}).id||""}catch(e){return ""}}
+function ativar(){if(ehPos()){var pe=lePE();if(pe&&DB.pos[pe]&&DB.posAtual!==pe){DB.posAtual=pe;POSESC.feito=true}}
+  if(ehPos()&&(!DB.posAtual||!DB.pos[DB.posAtual])&&!POSESC.feito){DB.posAtual=posPadrao();if(DB.posAtual)POSESC.feito=true}
   if(!ehPos()){var md="";try{md=localStorage.getItem("fichas-modo")||""}catch(e){}
     if(md==="teste"&&DB.sess.teste&&DB.atual!=="teste"&&!ATV.trocou){DB.atual="teste";ATV.trocou=true}
     if(md!=="teste"){ATV.trocou=false;if(DB.atual==="teste")DB.atual=null}
-    if(!DB.atual||!DB.sess[DB.atual])DB.atual=atualPadrao()}
+    if(!DB.atual||!DB.sess[DB.atual])DB.atual=atualPadrao();
+    /* dentro do painel a Boleta só enxerga o leilão do dia (o escolhido no Lotes ADM); os antigos ficam nos relatórios */
+    if(EMB&&md!=="teste"){var adE=null;try{adE=JSON.parse(localStorage.getItem("fichas-lotes-v1")||"null")}catch(e){}var dE=adE&&adE.data?isoData(adE.data):"",sE=dE?sessDoDia(dE):null;DB.atual=sE?sE.id:null}}
   var n=ehPos()?(DB.pos[DB.posAtual]||null):(DB.sess[DB.atual]||null);if(n!==S){S=n;L=S?S.L:[];pend=null}}
 var S=null,L=[],tab="ini",arm=false,pend=null,PROX=null,AG=[];
-var ABAS=["ini","pista","V","R","rel","com","cmp"],EMB=/[?&]embed=1/.test(location.search);
+var ABAS=["ini","pista","V","R","rel","com","cmp"],EMB=/[?&]embed=1/.test(location.search),KPE="leiloinga-pos-escolhido";
 if(EMB)document.documentElement.classList.add("emb");
 (function(){var h=location.hash.slice(1);if(ABAS.indexOf(h)>=0)tab=h})();
 var SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
@@ -661,7 +665,7 @@ async function listaNuvem(){if(!GH.token)return;try{var r=await api(caminho("bol
 async function abreNuvem(id){msg("Abrindo da nuvem…");try{var j=await ler(NUV[id]);var x=JSON.parse(b64dec(j.content));x.st=x.st||{};x.la=x.la||{};x.qm=x.qm||{};x.cur=x.cur||0;DB.sess[x.id]=x;NV.sha[x.id]=j.sha;abrir(x.id);msg("Aberto: "+titulo(x),"bom")}catch(e){msg("Não consegui abrir ("+e.message+").","err");montaSel()}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 $("leilao").onchange=function(){var v=this.value;if(!v)return;if(v.indexOf("nuvp:")===0)abrePosNuvem(v.slice(5));else if(v.indexOf("nuv:")===0)abreNuvem(v.slice(4));else if(ehPos())abrirPos(v);else abrir(v)};
-function abrirPos(id){POSESC.feito=true;DB.posAtual=id;S=DB.pos[id]||null;L=S?S.L:[];pend=null;salvaLocal();montaSel();render();puxaNuvem()}
+function abrirPos(id){POSESC.feito=true;DB.posAtual=id;try{if(lePE()!==id)localStorage.setItem(KPE,JSON.stringify({id:id,t:Date.now()}))}catch(e){}S=DB.pos[id]||null;L=S?S.L:[];pend=null;salvaLocal();montaSel();render();puxaNuvem()}
 async function abrePosNuvem(id){msg("Abrindo da nuvem…");try{var pth=NUVP[id]||NUV[id];var j=await ler(pth);var x=JSON.parse(b64dec(j.content));x.st=x.st||{};x.la=x.la||{};x.qm=x.qm||{};x.cp=x.cp||{};x.doa=x.doa||{};
   var era=x.fase==="pos";x.fase="pos";if(!era){x.encerrado=x.encerrado||x.finalizado||new Date().toISOString();x.aoVivo=false;x.posN=marcados(x)}DB.pos[x.id]=x;if(era)NV.sha[pth]=j.sha;else posNuvem(x);abrirPos(x.id);msg("Aberto: "+titulo(x),"bom")}catch(e){msg("Não consegui abrir ("+e.message+").","err");montaSel()}}
 
@@ -974,7 +978,7 @@ function compradores(){var o={};try{(JSON.parse(localStorage.getItem("leiloinga-
   Object.keys(DB.pos).forEach(function(k){var c=DB.pos[k].cp||{};Object.keys(c).forEach(function(l){if(c[l])o[c[l]]=1})});return Object.keys(o).sort(function(a,b){return a.localeCompare(b)})}
 function guardaComprador(n){try{var a=JSON.parse(localStorage.getItem("leiloinga-compradores")||"[]")||[];if(a.indexOf(n)<0){a.push(n);localStorage.setItem("leiloinga-compradores",JSON.stringify(a.slice(-800)))}}catch(e){}}
 function iniVazio(m){var ids=Object.keys(DB.sess).sort(function(a,b){return (DB.sess[b].data||"").localeCompare(DB.sess[a].data||"")});
-  m.innerHTML='<div class="ini">'+(PROX?'':'<div class="card2 inic"><h3>Iniciar leilão</h3><p>Abre a boleta do leilão escolhido no Lotes ADM, com os lotes de lá. A cada 5 lotes marcados, o Pós-leilão é atualizado.</p><div class="ab"><button class="bt pri iniciar" type="button" id="vIni">▶ Iniciar leilão</button></div><div class="msg" id="vIniMsg"></div></div>')+(ids.length?'<div class="card2"><h3>Leilões já registrados</h3><div class="recentes">'+ids.slice(0,8).map(function(i){var s=DB.sess[i],n=Object.keys(s.st||{}).length;return '<button type="button" data-ab="'+esc(i)+'"><b>'+esc(s.nome)+'</b><span>'+esc(dataBR(s.data))+' · '+(s.L||[]).length+' lotes · '+n+' marcados</span></button>'}).join("")+'</div></div>':'<div class="vazio"><b>Nenhum leilão registrado</b>Toque em “▶ Iniciar leilão”. Os lotes vêm do Lotes ADM.</div>')+'</div>';
+  m.innerHTML='<div class="ini">'+(PROX?'':'<div class="card2 inic"><h3>Iniciar leilão</h3><p>Abre a boleta do leilão escolhido no Lotes ADM, com os lotes de lá. A cada 5 lotes marcados, o Pós-leilão é atualizado.</p><div class="ab"><button class="bt pri iniciar" type="button" id="vIni">▶ Iniciar leilão</button></div><div class="msg" id="vIniMsg"></div></div>')+(ids.length&&!EMB?'<div class="card2"><h3>Leilões já registrados</h3><div class="recentes">'+ids.slice(0,8).map(function(i){var s=DB.sess[i],n=Object.keys(s.st||{}).length;return '<button type="button" data-ab="'+esc(i)+'"><b>'+esc(s.nome)+'</b><span>'+esc(dataBR(s.data))+' · '+(s.L||[]).length+' lotes · '+n+' marcados</span></button>'}).join("")+'</div></div>':'<div class="vazio"><b>Nenhum leilão registrado</b>Toque em “▶ Iniciar leilão”. Os lotes vêm do Lotes ADM.</div>')+'</div>';
   m.querySelectorAll("[data-ab]").forEach(function(b){b.onclick=function(){abrir(b.dataset.ab)}});
   if($("vIni"))$("vIni").onclick=async function(){var b=this;b.disabled=true;var sA=await garanteSessaoAdm(false);
     if(sA){abrir(sA.id);tab="ini";marcaTab();render();return}
@@ -1217,7 +1221,8 @@ function verFoto(n,i){var fs=fotosLote(n);if(!fs.length)return;i=(i+fs.length)%f
   $("fvX").onclick=fechaMod;if($("fvA")){$("fvA").onclick=function(){verFoto(n,i-1)};$("fvP").onclick=function(){verFoto(n,i+1)}}}
 $("arqPdfB").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(f)pdfNaBoletaAtual(f)});
 $("arqPdf").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(f)anexarPdf(f)});
-window.addEventListener("storage",function(e){if(e.key===KESC&&S&&S.fase!=="pos"&&aplicaEsc(S)){salva();render()}
+window.addEventListener("storage",function(e){if(e.key===KPE&&ehPos()){var pe=lePE();if(pe&&DB.pos[pe]&&DB.posAtual!==pe)abrirPos(pe)}
+  if(e.key===KESC&&S&&S.fase!=="pos"&&aplicaEsc(S)){salva();render()}
   if(e.key==="fichas-lotes-v1"||e.key==="fichas-teste-v1"||e.key==="fichas-modo"){if(e.key!=="fichas-teste-v1")carregaProx().then(function(){if(tab==="ini")render()});garanteSessaoAdm(true).then(function(){sincLotes(false)})}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)garanteSessaoAdm(true).then(function(){if(S)sincLotes(false)})});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sincLotes(false)});
