@@ -183,6 +183,7 @@ td input:focus{border-color:var(--destaque)}
 .nuvem.erro i,.nuvem.off i{background:var(--bad)} .nuvem.off{border-color:var(--bad);color:var(--bad)}
 @keyframes pisca{50%{opacity:.3}}
 /* dentro do painel cada tarefa tem um caminho só: o relatório fica em "Depois do leilão", PDF e envio ao site em Documentos e no botão do topo */
+html.emb-rel header.top,html.emb-rel .abas{display:none!important}
 html.emb .abas button[data-v="rel"],html.emb #enviarSemFicha,html.emb #pubDados,html.emb #vendNovo,html.emb #vendPdf{display:none!important}
 .abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;max-width:860px;margin:4px 0 14px;padding:5px;border-radius:14px;background:var(--surface-2);border:1.5px solid #B4C6B9}
 .abas button{min-height:46px;border:0;border-radius:10px;background:none;font:700 1.1rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer}
@@ -1760,6 +1761,7 @@ if(HASHV[location.hash])VIEW=HASHV[location.hash];
 window.addEventListener("hashchange",function(){var h=location.hash;if(HASHV[h])mostrar(HASHV[h]);else if(h==="#adm"&&(VIEW==="vend"||(EMB&&VIEW==="rel")))mostrar(VIEW_ADM||"fichas");});
 function mostrar(v){
   VIEW=v;$("v-fichas").hidden=v!=="fichas";$("v-vend").hidden=v!=="vend";$("v-cam").hidden=v!=="cam";$("v-rel").hidden=v!=="rel";$("v-ord").hidden=v!=="ord";$("v-ped").hidden=v!=="ped";
+  document.documentElement.classList.toggle("emb-rel",!!(EMB&&v==="rel"));
   if(v==="vend")renderVend();else if(!(EMB&&v==="rel"))VIEW_ADM=v;
   try{if(window.parent!==window)window.parent.postMessage({fichasView:v},location.origin);}catch(e){}
   if(v==="ped")carregarPedidos();

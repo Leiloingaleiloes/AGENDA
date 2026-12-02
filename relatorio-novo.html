@@ -426,6 +426,8 @@ html,body{overflow-x:hidden;overscroll-behavior:none;-webkit-text-size-adjust:10
 body{touch-action:manipulation}
 @media (pointer:coarse){input,select,textarea{font-size:16px}}
 </style>
+<script>try{if(window.parent!==window)document.documentElement.classList.add("emb")}catch(e){}</script>
+<style>html.emb #nuvem,html.emb #drop,html.emb #trocar,html.emb .soimp{display:none!important}</style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -1657,9 +1659,12 @@ function abrirDaBoleta(x,origem){
   DB.rel[id]=R;DB.atual=id;salvaDB();mostrar();aplicarBoleta(x,origem);
   toast(R.lotes.length+" lotes do leilão "+(x.nome||"")+".");
 }
+var KPE="leiloinga-pos-escolhido";
+function gravaPE(id){try{var o=JSON.parse(localStorage.getItem(KPE)||"null")||{};if(o.id!==id)localStorage.setItem(KPE,JSON.stringify({id:id,t:Date.now()}))}catch(e){}}
+function lePE(){try{return (JSON.parse(localStorage.getItem(KPE)||"null")||{}).id||""}catch(e){return ""}}
 async function escolheBol(v){
   if(!v)return;
-  if(v.indexOf("l:")===0){abrirDaBoleta(bolLocais()[v.slice(2)],"Boleta deste aparelho");}
+  if(v.indexOf("l:")===0){gravaPE(v.slice(2));abrirDaBoleta(bolLocais()[v.slice(2)],"Boleta deste aparelho");}
   else if(v.indexOf("n:")===0){var id=v.slice(2);toast("Buscando na nuvem…");try{var a=await api(caminho(BOLN[id]));var j=await a.json();abrirDaBoleta(JSON.parse(b64dec(j.content)),"GitHub");}catch(e){toast("Não consegui abrir da nuvem.");}}
   encheBol();
 }
@@ -1685,6 +1690,7 @@ function sincDaBoleta(){
   aplicarBoleta(x,"Boleta deste aparelho");
 }
 window.addEventListener("storage",function(e){if(e.key==="leiloinga-boleta-v1"&&R)sincDaBoleta();});
+window.addEventListener("storage",function(e){if(e.key!==KPE)return;var pe=lePE(),x=pe&&bolLocais()[pe];if(x&&(!R||R.id!=="boleta|"+pe))abrirDaBoleta(x,"Boleta deste aparelho");});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&R)sincDaBoleta();});
 
 /* ---------- início ---------- */
@@ -1692,6 +1698,7 @@ if(DB.atual&&DB.rel[DB.atual])R=DB.rel[DB.atual];
 mostrar();
 puxaRacas();
 if(R){sincDaBoleta();puxarBoleta(true);}
+(function(){var pe=lePE(),x=pe&&bolLocais()[pe];if(x&&(!R||R.id!=="boleta|"+pe))abrirDaBoleta(x,"Boleta deste aparelho");encheBol();})();
 window.__rel={abrirArquivo:abrirArquivo,faixaDe:faixaDe,grupoDe:grupoDe,aplicarBoleta:aplicarBoleta,estado:function(){return R;}};
 </script>
 </body>

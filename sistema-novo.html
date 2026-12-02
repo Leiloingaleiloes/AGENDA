@@ -639,6 +639,7 @@ function avisoSite(L, S){
   return S.leilao.data === L.data ? '' : `O site dos produtores está com o leilão de ${esc(S.leilao.data)}, mas o escolhido no Lotes ADM é o de ${esc(L.data)}. Mande os lotes para o site.`;
 }
 let hojeBusy = false;
+try { localStorage.removeItem('leiloinga-pos-escolhido'); } catch(e){}
 const KROT = 'hoje-roteiro-v1', KESC = 'leiloinga-escolhas-v1';
 const LEILOEIROS = ['Max Teddy', 'Tadeu', 'Chico'], PISTEIROS = ['Carlos', 'Piquiri', 'Cesar', 'Cezeta', 'Ivan'], PIST_FIXOS = ['Carlos', 'Piquiri'];
 const chaveEsc = L => L.teste ? 'teste' : isoDe(L.data);
