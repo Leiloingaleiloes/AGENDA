@@ -200,6 +200,7 @@ body[data-aba=cmp] .sel{display:none!important}
 .sec{margin:18px 0 8px;font:600 .8rem "Poppins",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 .cmw .cmc{padding:12px 14px}.cmw .cmc h3{font-size:.95rem}
 .rt small.ord,.rt small.sub2{display:block;font-size:.72rem;color:var(--mut);line-height:1.1}.rt td.vd{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.rt .ed{padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:inherit;font-size:.84rem;max-width:100%}.rt .exc{padding:6px 10px;min-height:36px}
 .rt input.cp{width:min(200px,16vw);min-width:140px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font:inherit;font-size:.86rem}
 .rt input.cp:disabled{opacity:.35}
 
@@ -902,18 +903,21 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
     if(q&&(z(x.l)+" "+x.l+" "+(x.v||"")+" "+(x.r||"")+" "+(S.qm[x.l]||"")+" "+((S.cp||{})[x.l]||"")).toLowerCase().indexOf(q)<0)return false;return true});
   if(RF.ord==="lote")ls=ls.slice().sort(function(a,b){return a.l-b.l});
   var tq=0,tv=0,tc=0,tcab=0;
+  /* leilão já encerrado (arquivo): dá para corrigir os dados do lote, incluir e excluir lotes */
+  var ED=S.fase==="pos"&&!!S.encerrado;
+  function ei(f,x,val,cl,w,ph){return '<input class="ed '+(cl||"")+'" data-ed="'+f+'" data-l="'+x.l+'" value="'+esc(val==null?"":val)+'"'+(cl==="n"?' inputmode="numeric"':'')+(ph?' placeholder="'+ph+'"':'')+' style="width:'+w+'" aria-label="'+f+' do lote '+z(x.l)+'">'}
   var linhas=ls.map(function(x){var v=S.la[x.l]||0,s=situ(x),vend=s==="V"||s==="D",vl=vend?v*3*x.q:0,cm=s==="V"?vl*pT:0,i=kgInfo(v,x);tq+=x.q;if(vend){tv+=vl;tcab+=x.q}tc+=cm;
     var stSel='<select data-st="'+x.l+'" aria-label="Situação do lote '+z(x.l)+'"><option value=""'+(s==="F"?" selected":"")+'>—</option><option value="V"'+(s==="V"||s==="D"?" selected":"")+'>Vendido</option><option value="R"'+(s==="R"?" selected":"")+'>Retorno</option></select>';
-    return '<tr class="'+s+'"><td><b class="lt">'+z(x.l)+'</b>'+(fotosLote(x.l).length?'<button type="button" class="fbt" data-foto="'+x.l+'" aria-label="Foto do lote '+z(x.l)+'">📷</button>':'')+'<small class="ord">'+x.o+'º</small></td><td class="n">'+x.q+' '+x.s+'</td><td>'+esc(cap(x.r))+'<small class="sub2">'+esc(x.i)+'</small></td><td class="n">'+(x.p?x.p+' kg':'')+'</td><td class="vd">'+esc(cap(x.v))+'</td>'+
+    return '<tr class="'+s+'"><td><b class="lt">'+z(x.l)+'</b>'+(fotosLote(x.l).length?'<button type="button" class="fbt" data-foto="'+x.l+'" aria-label="Foto do lote '+z(x.l)+'">📷</button>':'')+'<small class="ord">'+x.o+'º</small></td>'+(ED?'<td class="n">'+ei("q",x,x.q,"n","3.2em")+' <select class="ed" data-ed="s" data-l="'+x.l+'" aria-label="Sexo do lote '+z(x.l)+'"><option value="M"'+(x.s==="M"?" selected":"")+'>M</option><option value="F"'+(x.s==="F"?" selected":"")+'>F</option></select></td><td>'+ei("r",x,cap(x.r),"","7.5em")+'<br>'+ei("i",x,x.i,"","7.5em","idade")+'</td><td class="n">'+ei("p",x,x.p||"","n","4.5em")+' kg</td><td class="vd">'+ei("v",x,cap(x.v),"","9em")+'</td>':'<td class="n">'+x.q+' '+x.s+'</td><td>'+esc(cap(x.r))+'<small class="sub2">'+esc(x.i)+'</small></td><td class="n">'+(x.p?x.p+' kg':'')+'</td><td class="vd">'+esc(cap(x.v))+'</td>')+
      '<td>'+stSel+'</td>'+
      '<td class="n"><input class="la" data-la="'+x.l+'" inputmode="decimal" value="'+(v?f2(v):"")+'" placeholder="0,00" aria-label="Lance do lote '+z(x.l)+'"></td>'+
      '<td class="n"><b>'+(vend&&v?brl(vl):'—')+'</b><small class="sub2">'+(v?brl(v*3)+'/cab.':'')+'</small></td><td class="n">'+(i?'<span class="kg '+i.c+'" style="margin:0;font-size:.8rem">'+f2(i.k)+'</span>':'—')+'</td>'+
      '<td class="c"><input type="checkbox" data-doa="'+x.l+'"'+(s==="D"?" checked":"")+(vend?"":" disabled")+' aria-label="Lote '+z(x.l)+' é doação"></td>'+
      '<td><input class="cp" data-cp="'+x.l+'" list="cpL" value="'+esc((S.cp||{})[x.l]||"")+'" placeholder="Comprador" aria-label="Comprador do lote '+z(x.l)+'"'+(vend?'':' disabled')+'></td>'+
-     '<td><select data-qm="'+x.l+'" aria-label="Pisteiro do lote '+z(x.l)+'"><option value="">—</option>'+quem().map(function(n){return '<option'+(S.qm[x.l]===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></td></tr>'});
+     '<td><select data-qm="'+x.l+'" aria-label="Pisteiro do lote '+z(x.l)+'"><option value="">—</option>'+quem().map(function(n){return '<option'+(S.qm[x.l]===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></td>'+(ED?'<td><button type="button" class="bt exc" data-del="'+x.l+'" aria-label="Excluir lote '+z(x.l)+'">🗑</button></td>':'')+'</tr>'});
   var F=[["todos","Todos"],["V","Vendidos"],["D","Doação"],["R","Retorno"],["F","Sem marcação"]];
   m.innerHTML='<div class="rel"><div class="relh"><div><h2>Relatório pós-leilão</h2><p>'+esc(titulo(S))+(c.cidade?' · '+esc(c.cidade):'')+' · '+L.length+' lotes</p></div>'+
-   '<div class="relb">'+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button></div></div>'+
+   '<div class="relb">'+(ED?'<button class="bt" id="rAdd" type="button">+ Incluir lote</button>':'')+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button></div></div>'+
    '<div class="kp">'+
     '<div>Faturamento bruto<b>'+brl(K.bruto)+'</b><small>'+K.cab+' cabeças vendidas</small></div>'+
     '<div>Vendidos<b>'+ct.V.length+' de '+L.length+'</b><small>lotes</small></div>'+
@@ -925,13 +929,14 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
    (temGraficos()?'<div class="modo" role="group" aria-label="Ver como"><button type="button" data-ver="tabela" aria-pressed="'+!graf+'">📋 Tabela</button><button type="button" data-ver="graficos" aria-pressed="'+graf+'">📊 Gráficos</button></div>':'')+
    (graf?'<div id="rGfx"></div></div>':
    '<div class="flt">'+F.map(function(f){return '<button type="button" data-f="'+f[0]+'" aria-pressed="'+(RF.f===f[0])+'">'+f[1]+' · '+(f[0]==="V"?cont.V+cont.D:cont[f[0]])+'</button>'}).join("")+'<span class="ordb" role="group" aria-label="Ordenar"><button type="button" data-ord="lote" aria-pressed="'+(RF.ord==="lote")+'">Nº do lote</button><button type="button" data-ord="entrada" aria-pressed="'+(RF.ord!=="lote")+'">Ordem de entrada</button></span><span class="rolar"><button type="button" data-rol="-1" aria-label="Rolar a tabela para a esquerda" title="Ver colunas da esquerda">◀</button><button type="button" data-rol="1" aria-label="Rolar a tabela para a direita" title="Ver colunas da direita">▶</button></span><input id="rQ" type="search" placeholder="Buscar lote, vendedor, comprador…" value="'+esc(RF.q)+'"></div>'+
-   '<div class="tw"><table class="rt"><thead><tr><th>Lote</th><th class="n">Qtde</th><th>Raça · idade</th><th class="n">Peso</th><th>Vendedor</th><th>Situação</th><th class="n">Lance</th><th class="n">Valor do lote</th><th class="n">R$/kg</th><th class="c">Doação</th><th>Comprador</th><th>Pisteiro</th></tr></thead>'+
+   '<div class="tw"><table class="rt"><thead><tr><th>Lote</th><th class="n">Qtde</th><th>Raça · idade</th><th class="n">Peso</th><th>Vendedor</th><th>Situação</th><th class="n">Lance</th><th class="n">Valor do lote</th><th class="n">R$/kg</th><th class="c">Doação</th><th>Comprador</th><th>Pisteiro</th>'+(ED?'<th></th>':'')+'</tr></thead>'+
    '<tbody>'+(linhas.join("")||'<tr><td colspan="12" style="text-align:center;color:var(--mut);padding:20px">Nenhum lote neste filtro.</td></tr>')+'</tbody>'+
    '<tfoot><tr><td>'+ls.length+' lotes</td><td class="n">'+tq+'</td><td colspan="5">'+tcab+' cab. vendidas</td><td class="n">'+brl(tv)+'</td><td colspan="4"></td></tr></tfoot></table></div><datalist id="cpL">'+compradores().map(function(n){return '<option value="'+esc(n)+'">'}).join("")+'</datalist></div>');
   m.querySelectorAll("[data-ver]").forEach(function(b){b.onclick=function(){GRF.ver=b.dataset.ver;RF.sc=null;RF.gy=null;var y=window.scrollY;render();window.scrollTo(0,y)}});
   if(!FOTOS.dia||FOTOS.dia!==S.data)carregaFotos(S.data);
   if(graf){graficosRel();if(RF.gy!=null)window.scrollTo(0,RF.gy)}else ligaTabela(m,st0);
   if($("rCom"))$("rCom").onclick=function(){tab="com";marcaTab();render()};
+  if($("rAdd"))$("rAdd").onclick=function(){var n=L.reduce(function(a,y){return Math.max(a,y.l)},0)+1,o=L.reduce(function(a,y){return Math.max(a,+y.o||0)},0)+1;L.push({l:n,o:o,q:1,s:"M",i:"",r:"",p:0,v:""});S.L=L;salva();RF.f="todos";RF.q="";RF.ord="lote";render();setTimeout(function(){var e=document.querySelector('.tw input[data-ed="q"][data-l="'+n+'"]');if(e){e.scrollIntoView({block:"center"});e.focus();e.select()}},60)};
   if($("rSinc"))$("rSinc").onclick=function(){sincLotes(true)};if($("rAnexa"))$("rAnexa").onclick=function(){$("arqPdf").click()};
   $("rPdf").onclick=exportarPdf;$("rGh").onclick=function(){salvarGh(this)};
   $("rCopy").onclick=function(){copiaTxt(resumoTxt(),"Resumo copiado. Cole no WhatsApp.")};
@@ -947,7 +952,13 @@ function ligaTabela(m,st0){
     else if(t.dataset.la){l=+t.dataset.la;var n=lnum(t.value);if(n==null)delete S.la[l];else S.la[l]=n}
     else if(t.dataset.qm){l=+t.dataset.qm;if(t.value)S.qm[l]=t.value;else delete S.qm[l]}
     else if(t.dataset.cp){l=+t.dataset.cp;S.cp=S.cp||{};var nm=t.value.trim();if(nm){S.cp[l]=nm;guardaComprador(nm)}else delete S.cp[l]}
+    else if(t.dataset.ed){l=+t.dataset.l;var lt=L.filter(function(y){return y.l===l})[0],f=t.dataset.ed;if(!lt)return;
+      if(f==="q"||f==="p"){var nn=lnum(t.value);if(f==="q"&&(!nn||nn<1))nn=lt.q;lt[f]=f==="p"?(nn||0):Math.round(nn)}
+      else if(f==="s")lt.s=t.value;else lt[f]=t.value.trim().toUpperCase()}
     else return;salva();totais();render()});
+  tw.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-del]");if(!b)return;e.preventDefault();var l=+b.dataset.del;
+    if(b.dataset.arm!=="1"){b.dataset.arm="1";b.textContent="Excluir?";setTimeout(function(){if(b.isConnected){b.dataset.arm="";b.textContent="🗑"}},3500);return}
+    guardaBackup(S);S.L=L=L.filter(function(y){return y.l!==l});["st","la","qm","cp","doa"].forEach(function(k){if(S[k])delete S[k][l]});salva();render();msg("Lote "+z(l)+" excluído. Uma cópia do leilão ficou guardada antes.","bom")});
   tw.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset.cp){e.preventDefault();var al=[].slice.call(tw.querySelectorAll("input.cp:not([disabled])")),k=al.indexOf(e.target),nx2=al[k+(e.shiftKey?-1:1)];var id2=nx2?nx2.dataset.cp:null;e.target.blur();if(id2){var n2=tw.querySelector('input.cp[data-cp="'+id2+'"]');if(n2){n2.focus();n2.select()}}return}
     if(e.key==="Enter"&&e.target.dataset.la){e.preventDefault();var all=[].slice.call(tw.querySelectorAll("input.la")),i=all.indexOf(e.target),nx=all[i+(e.shiftKey?-1:1)];var id=nx?nx.dataset.la:null;e.target.blur();if(id){var n=tw.querySelector('input.la[data-la="'+id+'"]');if(n){n.focus();n.select()}}}});
   m.querySelectorAll(".flt [data-f]").forEach(function(b){b.onclick=function(){RF.f=b.dataset.f;render()}});
