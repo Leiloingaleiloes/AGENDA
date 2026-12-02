@@ -1927,6 +1927,7 @@ function mostraJuntos(st,carregando){
     var partes=it.partes&&it.partes.length?it.partes:(it.arquivo?[{arquivo:it.arquivo,mb:it.mb}]:[]);
     if(!partes.length){d.append(el("span","note",st[x[0]]?"Nenhum vídeo.":"Ainda não foi unido. Toque no botão de cima para unir."));box.append(d);return;}
     if(partes.length>1)d.append(el("span","note","O vídeo é grande e ficou em "+partes.length+" partes (o GitHub não guarda arquivo de mais de 100 MB). Mande uma parte de cada vez, na ordem."));
+    if(CELULAR&&x[0]!=="todos")d.append(el("span","note","No celular: toque em “Salvar no Fotos” e, no menu que abrir, escolha “Salvar vídeo”."));
     partes.forEach(function(pt,k){
       var url=urlPub(pt.arquivo)+"?v="+encodeURIComponent(st.pronto_em||"");
       var sufixo=partes.length>1?" · parte "+(k+1)+" de "+partes.length:"";
@@ -1936,7 +1937,7 @@ function mostraJuntos(st,carregando){
       var z=el("button","btn zap","Mandar no WhatsApp"+sufixo);z.type="button";
       z.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,"Mandar no WhatsApp"+sufixo));
       var a;
-      if(CELULAR){var rb="Salvar no aparelho ("+mb+" MB)";a=el("button","btn",rb);a.type="button";
+      if(CELULAR){var rb="Salvar no Fotos ("+mb+" MB)";a=el("button","btn",rb);a.type="button";
         a.addEventListener("click",(function(u,n,r){return function(){mandaVideo(this,u,n,r);};})(url,nome,rb));}
       else{a=el("a","btn","Baixar ("+mb+" MB)");a.href=url;a.download=nome;}
       row.append(z,a);d.append(row);
