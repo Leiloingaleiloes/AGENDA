@@ -2183,7 +2183,17 @@ window.addEventListener("storage",function(e){if(e.key==="fichas-encerrar"&&e.ne
    Grava estado.json no site: com encerrado:true, o site some com lotes e ordem de entrada e mostra o
    banner do próximo leilão da Leiloingá (da agenda). "Mandar lotes pro site" reabre automaticamente. */
 var ENC={on:null,arm:false};
-async function lerEstadoPub(){try{var rr=await lerArq(PUB,"estado.json");var x={};try{x=JSON.parse(rr.texto||"{}");}catch(e){}ENC.on=!!x.encerrado;}catch(e){ENC.on=false;}pintaEnc();return ENC.on;}
+async function lerEstadoPub(){try{var rr=await lerArq(PUB,"estado.json");var x={};try{x=JSON.parse(rr.texto||"{}");}catch(e){}ENC.on=!!x.encerrado;}catch(e){ENC.on=false;}pintaEnc();
+  if(ENC.on&&GH.token&&!window.__limpaMid){window.__limpaMid=1;limparMidiaVelha(true).catch(function(){});}
+  return ENC.on;}
+/* site encerrado: as fotos e vídeos do leilão que acabou saem do site (as fotos ficam 30 dias em arquivo/) */
+async function limparMidiaVelha(soSeVelha){
+  if(soSeVelha){var pub=await lerLeilaoPub();if(!pub.data||pub.data===S.data)return false;}
+  var rr=await lerArq(PUB,"midia.json"),d={};try{d=JSON.parse(rr.texto||"{}");}catch(e){}
+  if(!Object.keys(d).length)return false;
+  await mexerMidia(function(m){Object.keys(m).forEach(function(k){delete m[k];});},"Site: tira fotos e vídeos do leilão encerrado");
+  renderCam();renderVend();return true;
+}
 function pintaEnc(){var b=$("encTopo");if(!b)return;b.classList.toggle("reabrir",!!ENC.on);b.classList.remove("armado");b.textContent=ENC.on?"▶ Reabrir no site":"⏹ Encerrar no site";
   b.title=ENC.on?"O site está mostrando 'Leilão encerrado'. Toque para voltar a mostrar os lotes e a ordem de entrada.":"Tira lotes e ordem de entrada do site dos produtores e mostra o próximo leilão";}
 async function proximoLeilao(){
@@ -2201,6 +2211,7 @@ async function gravarEstado(enc){
   var x={encerrado:enc,em:new Date().toISOString()};
   if(enc){x.leilao={nome:S.leilao||"",data:S.data||""};x.proximo=await proximoLeilao();}
   await gravarTexto(PUB,"estado.json",JSON.stringify(x,null,1)+"\n",enc?"Site: leilão encerrado (lotes e ordem fora do ar)":"Site: leilão reaberto");
+  if(enc){try{await limparMidiaVelha(false);}catch(e){}}
   ENC.on=enc;pintaEnc();return x;
 }
 $("encTopo").addEventListener("click",async function(){
