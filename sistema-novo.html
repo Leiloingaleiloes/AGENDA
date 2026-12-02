@@ -220,9 +220,47 @@ body.modo-teste #t-desc::after{content:' · 🧪 MODO TESTE: nada vai para a nuv
 @media (max-width:600px) and (max-height:700px){.art .card{height:min(26dvh,220px)!important}.cd{display:none}}
 /* modo público (vindo do catálogo): só o Início, sem menu */
 html.publico .app{grid-template-columns:minmax(0,1fr)}
+html.publico #v-hoje{display:none!important}
 html.publico .side,html.publico .scrim,html.publico #burger,html.publico #newtab,html.publico #reload{display:none!important}
 .voltacat{display:none}
 html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decoration:none;white-space:nowrap}
+
+/* ---------- hoje (tela inicial do sistema) ---------- */
+#v-hoje{background:var(--bg);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.hoje{max-width:980px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:16px}
+.hj-cab{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.hj-cab small{display:block;color:var(--on-ink-2);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.hj-cab b{display:block;font:600 clamp(20px,4.6vw,28px)/1.15 var(--f-display);text-transform:uppercase}
+.hj-cab .teste{background:#f08c00;color:#fff;border-radius:8px;padding:3px 10px;font-weight:700;font-size:12px}
+.hj-cab button,.hj-btn{border:0;border-radius:10px;background:var(--green-2);color:#04210c;font-weight:700;padding:9px 14px;cursor:pointer;min-height:40px}
+.hj-passos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hj-p{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;min-height:104px}
+.hj-p:hover{border-color:var(--green-2)}
+.hj-n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:600 18px var(--f-display)}
+.hj-p b{display:block;font:600 19px/1.2 var(--f-display);text-transform:uppercase}
+.hj-p span.d{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.hj-p span.e{display:block;font-weight:600;font-size:13.5px;margin-top:6px}
+.hj-p span.e.ok{color:var(--green)}.hj-p span.e.av{color:#b35c00}
+.hj-conf{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.hj-conf h3{margin:0 0 8px;font:600 17px var(--f-display);text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hj-conf h3 button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-weight:600;cursor:pointer}
+.hj-l{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.hj-l:first-of-type{border-top:0}
+.hj-l i{font-style:normal;font-weight:700;text-align:center}
+.hj-l.ok i{color:var(--green)}.hj-l.av i{color:#d97a00}.hj-l.ne i{color:var(--muted)}
+.hj-l small{display:block;color:var(--muted);font-size:12.5px}
+.hj-mais{display:flex;flex-wrap:wrap;gap:8px}
+.hj-mais button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+@media (max-width:640px){.hj-passos{grid-template-columns:minmax(0,1fr)}.hj-p{min-height:0}}
+/* aba do site dos produtores: faixa de controle em cima da página */
+.view.comfaixa.on{display:flex;flex-direction:column}
+.view.comfaixa iframe{flex:1 1 auto;height:auto;min-height:0}
+.sitebar{flex:none;background:var(--surface);border-bottom:1px solid var(--line);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13.5px}
+.sitebar .st{font-weight:700}.sitebar .st.ok{color:var(--green)}.sitebar .st.av{color:#b35c00}
+.sitebar .aviso{background:#fff1de;border:1px solid #f0b060;color:#8a4600;border-radius:8px;padding:4px 10px;font-weight:600;flex:1 1 100%}
+.sitebar button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 11px;font-weight:600;cursor:pointer}
+.sitebar .gap{flex:1}
+@media (max-width:600px){.sitebar{font-size:12.5px;padding:6px 10px;gap:4px 10px}.sitebar .nm{display:none}.sitebar .gap{display:none}.sitebar button{padding:4px 9px}}
 html,body{overscroll-behavior:none;overflow-x:hidden}
 body{touch-action:manipulation}
 </style>
@@ -239,12 +277,13 @@ body{touch-action:manipulation}
     <header class="top">
       <button class="btn ico burger" id="burger" type="button" aria-label="Abrir menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
       <a class="btn voltacat" href="../LOTES/">&larr; Catálogo de lotes</a>
-      <div class="ttl"><b id="t-nome">Início</b><span id="t-desc">Próximos leilões da Leiloingá</span></div>
+      <div class="ttl"><b id="t-nome">Hoje</b><span id="t-desc">O leilão de agora, passo a passo</span></div>
       <button class="btn ico" id="reload" type="button" title="Recarregar" aria-label="Recarregar esta área"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3.5v3.2h-3.2"/></svg></button>
       <a class="btn" id="newtab" href="#" target="_blank" rel="noopener" title="Abrir numa aba separada"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5h5.5V9M16.5 3.5 9.5 10.5M14 12v3.5a1 1 0 0 1-1 1H4.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H8"/></svg><span class="t">Nova aba</span></a>
     </header>
     <div class="stage" id="stage">
-      <section class="view on" id="v-inicio">
+      <section class="view on" id="v-hoje"><div class="hoje" id="hoje"></div></section>
+      <section class="view" id="v-inicio">
         <div class="car" id="car"><div class="vazio" id="carMsg"><div><div class="spin"></div>Carregando os próximos leilões…</div></div></div>
       </section>
     </div>
@@ -282,11 +321,13 @@ const svg = (k, c='') => `<svg class="${c}" viewBox="0 0 20 20" fill="none" stro
 /* frame: áreas com o mesmo frame dividem a mesma página (e os mesmos dados) */
 const AREAS = [
   {grp:'Geral'},
-  {id:'inicio', nome:'Início', desc:'Próximos leilões da Leiloingá', ic:'inicio'},
+  {id:'hoje', nome:'Hoje', desc:'O leilão de agora, passo a passo', ic:'inicio'},
+  {id:'inicio', nome:'Próximos leilões', desc:'Próximos leilões da Leiloingá', ic:'inicio', oculto:true},
   {id:'agenda', nome:'Agenda de leilões', desc:'Leiloingá, Gralha Azul, Panorama e Pampa Remates', ic:'agenda', url:'agenda.html'},
   {id:'tempo', nome:'Previsão do tempo', desc:'Cidades dos leilões da Leiloingá · dia a dia, hora a hora e mapa', ic:'tempo', url:'tempo-novo.html'},
   {grp:'Leilão atual'},
   {id:'fichas', nome:'Lotes · ADM', desc:'Fichas em Word, câmera dos lotes e envio para o site', ic:'fichas', frame:'fichas', url:'fichas.html', h:'adm'},
+  {id:'lotes', nome:'Site dos produtores', desc:'O que o produtor vê no link do QR code', ic:'lotes', url:'../LOTES/'},
   {id:'boleta', nome:'Boleta', desc:'Conferência na pista', ic:'boleta', frame:'boleta', url:'boleta-nova.html?embed=1', aberta:'boleta-nova.html',
    sub:[{h:'ini',nome:'Início do leilão',desc:'Nome, pisteiros e lotes do leilão'},
         {h:'pista',nome:'Pista',desc:'Lote a lote: lance, vendido ou retorno'},
@@ -299,14 +340,13 @@ const AREAS = [
   {id:'arquivo', nome:'Arquivo de leilões', desc:'Leilões antigos: lotes, vendedores, fotos e resultados', ic:'vend', url:'arquivo-leiloes.html?embed=1', aberta:'arquivo-leiloes.html'},
   {id:'comparar', nome:'Comparar leilões', desc:'Um leilão ao lado do outro: faturamento, médias e vendas', ic:'comparar', frame:'boleta', url:'boleta-nova.html?embed=1', aberta:'boleta-nova.html', h:'cmp'},
   {grp:'Divulgação'},
-  {id:'lotes', nome:'Catálogo dos lotes', desc:'O que o produtor vê no link do QR code', ic:'lotes', url:'../LOTES/'},
   {id:'propagandas', nome:'Propagandas', desc:'Artes de divulgação dos leilões', ic:'propagandas', url:'propagandas.html'},
 ];
 const BY = Object.fromEntries(AREAS.filter(a => a.id).map(a => [a.id, a]));
 const CATALOGO = 'https://leiloingaleiloes.github.io/LOTES/';
 const app = document.getElementById('app'), nav = document.getElementById('nav'), stage = document.getElementById('stage');
 
-nav.innerHTML = AREAS.map(a => a.grp ? `<div class="grp">${a.grp}</div>` + (a.grp === 'Leilão atual' ? '<button class="atualTag" id="atualTag" type="button" title="Leilão em que os lotes estão sendo lançados · trocar no Lotes ADM"></button>' : '') :
+nav.innerHTML = AREAS.filter(a => !a.oculto).map(a => a.grp ? `<div class="grp">${a.grp}</div>` + (a.grp === 'Leilão atual' ? '<button class="atualTag" id="atualTag" type="button" title="Leilão em que os lotes estão sendo lançados · trocar no Lotes ADM"></button>' : '') :
   `<button class="it" type="button" data-id="${a.id}" data-nome="${a.nome}"${a.sub ? ' aria-expanded="false"' : ''}>${svg(a.ic)}<span class="lbl">${a.nome}</span>${a.tag ? `<span class="tag">${a.tag}</span>` : ''}${a.sub ? svg('chev','chev') : ''}</button>` +
   (a.sub ? `<div class="subs" id="subs-${a.id}"><div>${a.sub.map(x => `<button class="sb" type="button" data-id="${a.id}" data-sub="${x.h}">${x.nome}</button>`).join('')}</div></div>` : '')).join('');
 
@@ -329,8 +369,9 @@ document.addEventListener('click', e => { if (e.target.closest && e.target.close
 
 /* ---------- quadros ---------- */
 const frames = {};
-let atual = 'inicio', subAtual = {boleta:'ini'};
+let atual = 'hoje', subAtual = {boleta:'ini'};
 
+const semQuadro = id => id === 'inicio' || id === 'hoje';
 function ajustarPagina(fr, fid){
   let d; try { d = fr.contentDocument; } catch(e){ return; }
   if (!d || !d.head) return;
@@ -350,13 +391,14 @@ function ajustarPagina(fr, fid){
 function abrirFrame(a, h){
   const fid = a.frame || a.id;
   const v = document.createElement('section');
-  v.className = 'view'; v.id = 'v-' + fid;
+  v.className = 'view' + (a.id === 'lotes' ? ' comfaixa' : ''); v.id = 'v-' + fid;
   v.innerHTML = `<div class="loading"><div><div class="spin"></div>Carregando…</div></div>`;
   const fr = document.createElement('iframe');
   fr.title = a.frame === 'boleta' ? 'Boleta' : a.frame === 'fichas' ? 'Lotes · ADM' : a.nome; fr.src = a.url + (a.url.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Math.floor(Date.now() / 6e5) + (h ? '#' + h : '');  /* sempre pega a versão nova da página (no máximo 10 min de atraso) */
   fr.setAttribute('allow', 'camera; microphone; clipboard-write; fullscreen');
   fr.addEventListener('load', () => { v.querySelector('.loading').classList.add('off'); ajustarPagina(fr, fid); });
   v.prepend(fr); stage.appendChild(v);
+  if (a.id === 'lotes'){ const fx = document.createElement('div'); fx.className = 'sitebar'; fx.id = 'sitebar'; v.prepend(fx); pintaFaixaSite(); }
   frames[fid] = fr;
 }
 function hashDe(a, sub){ return a.sub ? sub : (a.h || ''); }
@@ -366,15 +408,16 @@ function ir(rota, semHash){
   let [id, sub] = String(rota || '').split('-');
   if (PUBLICO){ id = 'inicio'; sub = null; semHash = true; }
   if (id === 'vendedores') id = 'fichas';   /* link antigo */
-  if (!BY[id]) id = 'inicio';
+  if (!PUBLICO && (id === 'inicio' || id === 'catalogo')) id = id === 'inicio' ? 'hoje' : 'lotes';   /* o Início com banners agora é só do modo público */
+  if (!BY[id]) id = PUBLICO ? 'inicio' : 'hoje';
   const a = BY[id];
   if (a.sub){ sub = (a.sub.find(x => x.h === sub) || a.sub.find(x => x.h === subAtual[id]) || a.sub[0]).h; subAtual[id] = sub; } else sub = null;
   const fid = a.frame || a.id, h = hashDe(a, sub);
-  if (id !== 'inicio'){
+  if (!semQuadro(id)){
     if (!frames[fid]) abrirFrame(a, h);
     else if (h){ try { const w = frames[fid].contentWindow; if (w.location.hash !== '#' + h) w.location.hash = h; } catch(e){} }
   }
-  stage.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + (id === 'inicio' ? 'inicio' : fid)));
+  stage.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + (semQuadro(id) ? id : fid)));
   nav.querySelectorAll('.it[data-id]').forEach(b => { const on = b.dataset.id === id; b.classList.toggle('on', on); on ? b.setAttribute('aria-current','page') : b.removeAttribute('aria-current'); });
   AREAS.filter(x => x.sub).forEach(x => abreSubs(x.id, x.id === id));
   nav.querySelectorAll('.sb').forEach(b => b.classList.toggle('on', b.dataset.id === id && b.dataset.sub === sub));
@@ -385,9 +428,10 @@ function ir(rota, semHash){
   const nt = document.getElementById('newtab');
   nt.style.display = a.url ? '' : 'none';
   if (a.url) nt.href = new URL((a.aberta || a.url) + (h ? '#' + h : ''), location.href).href;
-  document.title = PUBLICO ? 'Próximos leilões · Leiloingá' : id === 'inicio' ? 'Leiloingá · Sistema' : (sa ? sa.nome : a.nome) + ' · Leiloingá';
+  document.title = PUBLICO ? 'Próximos leilões · Leiloingá' : semQuadro(id) ? 'Leiloingá · Sistema' : (sa ? sa.nome : a.nome) + ' · Leiloingá';
   atual = id; app.classList.remove('open');
   carrossel(id === 'inicio');
+  if (id === 'hoje') pintaHoje();
   const hh = sub ? id + '-' + sub : id;
   if (!semHash && location.hash !== '#' + hh) history.replaceState(null, '', '#' + hh);
 }
@@ -413,6 +457,7 @@ window.addEventListener('message', e => {
 });
 document.getElementById('reload').addEventListener('click', () => {
   if (atual === 'inicio') return carregar();
+  if (atual === 'hoje') return pintaHoje(true);
   const a = BY[atual], fr = frames[a.frame || a.id]; if (!fr) return;
   fr.parentElement.querySelector('.loading').classList.remove('off');
   try { fr.contentWindow.location.reload(); } catch(e){ fr.src = fr.src; }
@@ -519,8 +564,103 @@ function carrossel(on){ ativo = on; if (on) agenda(); else clearTimeout(timer); 
 document.addEventListener('visibilitychange', () => carrossel(!document.hidden && atual === 'inicio'));
 document.addEventListener('keydown', e => { if (atual !== 'inicio' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight') mostra(idx + 1, true); if (e.key === 'ArrowLeft') mostra(idx - 1, true); });
 
+
+/* ---------- Hoje: o leilão escolhido, os quatro passos e a conferência ---------- */
+const RAWSITE = 'https://raw.githubusercontent.com/Leiloingaleiloes/LOTES/main/';
+const jsonLS = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch(e){ return null; } };
+function leilaoEscolhido(){
+  const teste = localStorage.getItem('fichas-modo') === 'teste';
+  const x = jsonLS(teste ? 'fichas-teste-v1' : 'fichas-lotes-v1') || {};
+  return {teste, nome: x.leilao || '', data: x.data || '', lotes: (x.rows || []).length};
+}
+const isoDe = d => { const m = /^(\d\d)\/(\d\d)\/(\d{4})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : ''; };
+function boletaDoLeilao(L){
+  const b = jsonLS('leiloinga-boleta-v1'); if (!b || !b.sess) return null;
+  const k = L.teste ? 'teste' : Object.keys(b.sess).find(k => k !== 'teste' && b.sess[k] && b.sess[k].data === isoDe(L.data));
+  const x = k && b.sess[k]; if (!x || !x.st) return null;
+  const v = Object.values(x.st);
+  return {marcados: v.filter(Boolean).length, vendidos: v.filter(t => t === 'V').length};
+}
+let SITE = null;
+async function lerSite(){
+  const g = async (f, txt) => { try { const r = await fetch(RAWSITE + f + '?t=' + Date.now(), {cache:'no-store', signal: AbortSignal.timeout(8000)}); if (!r.ok) return null; return txt ? await r.text() : await r.json(); } catch(e){ return null; } };
+  const [leilao, estado, ordem, midia, csv] = await Promise.all([g('leilao.json'), g('estado.json'), g('ordem-oficial.json'), g('midia.json'), g('lotes.csv', true)]);
+  SITE = {ok: !!(leilao || estado || csv), leilao, estado, ordem, lotesNoSite: csv ? Math.max(0, csv.split(/\r?\n/).filter(l => l.trim()).length - 1) : null,
+          comMidia: midia ? Object.keys(midia).filter(k => ((midia[k] || {}).fotos || []).length || ((midia[k] || {}).videos || []).length).length : null, lido: Date.now()};
+  return SITE;
+}
+const brData = d => d || '—';
+function linhaConf(cls, ic, txt, peq){ return `<div class="hj-l ${cls}"><i>${ic}</i><div>${txt}${peq ? `<small>${peq}</small>` : ''}</div></div>`; }
+function avisoSite(L, S){
+  if (!S || !S.ok || !L.data || L.teste || !S.leilao || !S.leilao.data) return '';
+  if (S.estado && S.estado.encerrado) return '';
+  return S.leilao.data === L.data ? '' : `O site dos produtores está com o leilão de ${esc(S.leilao.data)}, mas o escolhido no Lotes ADM é o de ${esc(L.data)}. Mande os lotes para o site.`;
+}
+let hojeBusy = false;
+async function pintaHoje(forca){
+  const box = document.getElementById('hoje'); if (!box || hojeBusy) return; hojeBusy = true;
+  const L = leilaoEscolhido(), B = boletaDoLeilao(L);
+  const conectado = !!localStorage.getItem('leiloinga-adm-gh');
+  const desenha = () => {
+    const S = SITE, aviso = avisoSite(L, S), encerrado = !!(S && S.estado && S.estado.encerrado);
+    const sitePasso = !S ? 'Conferindo…' : !S.ok ? 'Não consegui ver o site agora' : encerrado ? 'Site encerrado (mostra o próximo leilão)' : S.leilao ? 'No ar: leilão de ' + brData(S.leilao.data) : 'Sem leilão no site';
+    const siteCls = aviso ? 'av' : (S && S.ok && !encerrado && S.leilao && (L.teste || S.leilao.data === L.data)) ? 'ok' : '';
+    const cab = L.data || L.teste
+      ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>${L.teste ? '<span class="teste">🧪 NADA VAI PRO SITE</span>' : ''}`
+      : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes ADM</b></div><button type="button" data-ir="fichas">Escolher agora</button>`;
+    const conf = [
+      linhaConf(conectado ? 'ok' : 'av', conectado ? '✓' : '!', conectado ? 'Este aparelho está conectado à nuvem' : 'Este aparelho NÃO está conectado à nuvem', conectado ? '' : 'Sem isso os lotes ficam só aqui. Conecte no Lotes ADM (botão no topo).'),
+      linhaConf(L.lotes ? 'ok' : 'ne', L.lotes ? '✓' : '•', L.lotes ? L.lotes + ' lotes lançados no Lotes ADM' : 'Nenhum lote lançado ainda'),
+      linhaConf(B ? 'ok' : 'ne', B ? '✓' : '•', B ? `Boleta: ${B.marcados} lotes marcados na pista (${B.vendidos} vendidos)` : 'Boleta: o leilão ainda não começou'),
+    ];
+    if (L.teste) conf.push(linhaConf('ne', '•', 'Modo teste: o site não é mexido'));
+    else if (!S) conf.push(linhaConf('ne', '…', 'Conferindo o site dos produtores…'));
+    else if (!S.ok) conf.push(linhaConf('av', '!', 'Não consegui ver o site dos produtores agora', 'Confira a internet e toque em Atualizar.'));
+    else {
+      conf.push(aviso ? linhaConf('av', '!', aviso) : linhaConf(siteCls === 'ok' ? 'ok' : 'ne', siteCls === 'ok' ? '✓' : '•', encerrado ? 'O site dos produtores está encerrado (mostra o próximo leilão)' : S.leilao ? 'O site dos produtores está com o leilão de ' + esc(brData(S.leilao.data)) : 'O site dos produtores ainda não tem leilão'));
+      if (S.lotesNoSite != null && !encerrado) conf.push(linhaConf(S.lotesNoSite ? 'ok' : 'ne', S.lotesNoSite ? '✓' : '•', S.lotesNoSite + ' lotes no site' + (S.comMidia != null ? ' · ' + S.comMidia + ' com foto ou vídeo' : '')));
+      const of = S.ordem && L.data && S.ordem.data === L.data;
+      conf.push(of ? linhaConf('ok', '✓', 'Ordem oficial no site', 'PDF enviado em ' + new Date(S.ordem.em).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) + ' · a Boleta usa essa ordem')
+        : linhaConf('ne', '•', 'Ordem oficial ainda não enviada', S.ordem && S.ordem.data ? 'O PDF que está no site é do leilão de ' + esc(S.ordem.data) + ' e não aparece para os produtores.' : 'Envie o PDF no Lotes ADM, aba Ordem de entrada.'));
+    }
+    box.innerHTML = `<div class="hj-cab">${cab}</div>
+<div class="hj-passos">
+  <button class="hj-p" type="button" data-ir="fichas"><span class="hj-n">1</span><span><b>Lotes e documentos</b><span class="d">Enviar o PDF, ver os lotes, fotos e vídeos</span><span class="e ${L.lotes ? 'ok' : ''}">${L.lotes ? L.lotes + ' lotes lançados' : 'Nenhum lote ainda'}</span></span></button>
+  <button class="hj-p" type="button" data-ir="lotes"><span class="hj-n">2</span><span><b>Site dos produtores</b><span class="d">O que o produtor vê no QR code</span><span class="e ${siteCls}">${esc(sitePasso)}</span></span></button>
+  <button class="hj-p" type="button" data-ir="boleta"><span class="hj-n">3</span><span><b>Boleta</b><span class="d">Na pista: lance, vendido ou retorno</span><span class="e ${B ? 'ok' : ''}">${B ? B.marcados + ' lotes marcados' : 'Ainda não começou'}</span></span></button>
+  <button class="hj-p" type="button" data-ir="pos"><span class="hj-n">4</span><span><b>Depois do leilão</b><span class="d">Pós-leilão, relatórios e comissão</span></span></button>
+</div>
+<div class="hj-conf"><h3>Conferência do leilão <button type="button" id="hjAtu">Atualizar</button></h3>${conf.join('')}</div>
+<div class="hj-mais"><button type="button" data-ir="agenda">Agenda de leilões</button><button type="button" data-ir="tempo">Previsão do tempo</button><button type="button" data-ir="propagandas">Propagandas</button><button type="button" data-ir="arquivo">Arquivo de leilões</button><button type="button" data-ir="comparar">Comparar leilões</button></div>`;
+  };
+  try { desenha(); if (forca || !SITE || Date.now() - SITE.lido > 30000){ await lerSite(); desenha(); } }
+  finally { hojeBusy = false; }
+}
+document.getElementById('hoje').addEventListener('click', e => {
+  const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
+  if (e.target.closest('#hjAtu')){ e.target.closest('#hjAtu').textContent = 'Atualizando…'; pintaHoje(true); }
+});
+window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh)/.test(e.key))) pintaHoje(); });
+setInterval(() => { if (atual === 'hoje' && !document.hidden) pintaHoje(); }, 15000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && atual === 'hoje') pintaHoje(); });
+
+/* faixa de controle em cima do site dos produtores */
+async function pintaFaixaSite(){
+  const fx = document.getElementById('sitebar'); if (!fx) return;
+  const L = leilaoEscolhido(); await lerSite(); const S = SITE, aviso = avisoSite(L, S), enc = !!(S && S.estado && S.estado.encerrado);
+  const quando = S && S.leilao ? esc(S.leilao.nome || '') + ' · ' + esc(S.leilao.data || '') : '';
+  const ordem = S && S.ordem && S.leilao && S.ordem.data === S.leilao.data;
+  fx.innerHTML = (aviso ? `<div class="aviso">${aviso}</div>` : '') +
+    `<span class="st ${enc ? '' : (aviso ? 'av' : 'ok')}">${!S || !S.ok ? 'Não consegui ver o site agora' : enc ? 'Site encerrado' : 'No ar'}</span>` +
+    (S && S.ok && !enc ? `<span class="nm">${quando}</span><span>${S.lotesNoSite != null ? S.lotesNoSite + ' lotes' : ''}${S.comMidia != null ? ' · ' + S.comMidia + ' com foto ou vídeo' : ''}</span><span>Ordem oficial: ${ordem ? '<b>enviada</b>' : 'não enviada'}</span>` : '') +
+    `<span class="gap"></span><button type="button" id="sbCopiar">Copiar link</button><button type="button" id="sbLotes">Mandar lotes / encerrar</button>`;
+  fx.querySelector('#sbCopiar').onclick = () => { try { navigator.clipboard.writeText(CATALOGO).then(() => toast('Link copiado.')); } catch(e){ toast('Não consegui copiar. O link é ' + CATALOGO); } };
+  fx.querySelector('#sbLotes').onclick = () => ir('fichas');
+}
+setInterval(() => { if (atual === 'lotes' && !document.hidden) pintaFaixaSite(); }, 60000);
+
 carregar();
-ir(location.hash.slice(1) || 'inicio', !location.hash);
+ir(location.hash.slice(1) || (PUBLICO ? 'inicio' : 'hoje'), !location.hash);
 }
 </script>
 <script>document.getElementById("trancar").onclick=function(){if(window.TRAVA)TRAVA.sair();};</script>
