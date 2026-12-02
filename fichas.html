@@ -476,6 +476,7 @@ input.ro:hover{background:#fff6cc!important;cursor:text}
 .jh h3{margin:0;font:700 1.1rem var(--f-display);text-transform:uppercase}
 .jres{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
 .jres:empty{display:none}
+.botoesj{display:flex;flex-wrap:wrap;gap:8px}.botoesj .btn{flex:1 1 150px}
 .jv{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}
 .jv b{font:700 1rem var(--f-display);text-transform:uppercase}
 .jv video{width:100%;max-height:360px;border-radius:8px;background:#000}
@@ -726,9 +727,14 @@ body{touch-action:manipulation}
       </div>
     </div>
     <div class="avisocam" id="camAviso" hidden></div>
+    <section class="juntos" id="baixa" aria-labelledby="bxT">
+      <div class="jh"><div><h3 id="bxT">⬇ Baixar vídeos para editar</h3><p class="note" style="margin:2px 0 0">Baixa os vídeos originais, sem perder qualidade, do lote mais leve ao mais pesado. Cada arquivo leva um número na frente (001, 002…): importe tudo no CapCut e deixe ordenado por nome. No computador (Chrome ou Edge) você escolhe uma pasta; nos outros aparelhos os arquivos vão um por um para os downloads.</p></div>
+        <div class="botoesj"><button class="btn pri" type="button" id="bxBtnM">⬇ Baixar machos na ordem</button><button class="btn pri" type="button" id="bxBtnF">⬇ Baixar fêmeas na ordem</button></div></div>
+      <div class="jres" id="bxSt" aria-live="polite"></div>
+    </section>
     <section class="juntos" id="juntos" aria-labelledby="jT">
-      <div class="jh"><div><h3 id="jT">🎬 Vídeos juntos</h3><p class="note" id="jInfo" style="margin:2px 0 0">Junta os vídeos dos lotes em boa resolução (1080p): um dos machos, um das fêmeas e um com todos os lotes (machos primeiro, depois fêmeas), sempre do lote mais leve ao mais pesado, com o número do lote em cima de cada trecho. Demora mais de propósito (de 20 a 60 minutos), para não perder qualidade. Vídeo muito comprido é dividido em partes de até 85 MB.</p></div>
-        <button class="btn pri" type="button" id="jBtn">Juntar vídeos</button></div>
+      <div class="jh"><div><h3 id="jT">🎬 Vídeos juntos</h3><p class="note" id="jInfo" style="margin:2px 0 0">Une os vídeos dos lotes em boa resolução (1080p), sempre do lote mais leve ao mais pesado, com o número do lote em cima de cada trecho. Escolha o que quer: só os machos, só as fêmeas, ou todos juntos (machos primeiro, depois fêmeas). Roda nos servidores e demora mais de propósito (de 10 a 60 minutos, conforme a quantidade), para não perder qualidade. Você pode fechar o app enquanto isso. Vídeo muito comprido é dividido em partes de até 85 MB.</p></div>
+        <div class="botoesj"><button class="btn pri jb" type="button" id="jBtnM" data-conj="machos">Unir machos</button><button class="btn pri jb" type="button" id="jBtnF" data-conj="femeas">Unir fêmeas</button><button class="btn pri jb" type="button" id="jBtnT" data-conj="todos">Unir machos e fêmeas</button></div></div>
       <div class="jres" id="jRes"></div>
     </section>
     <div class="cams" id="cams"></div>
@@ -1915,11 +1921,11 @@ function mostraJuntos(st,carregando){
   if(carregando){var d=el("div","jv");d.append(el("b",null,"Juntando os vídeos…"),el("span","note","Em boa qualidade leva de 20 a 60 minutos, conforme a quantidade de vídeos. Pode continuar usando o Lotes ADM; o resultado aparece aqui."));var bar=el("div","jbar");bar.append(el("i"));d.append(bar);box.append(d);return;}
   if(!st)return;
   var quando=st.pronto_em?new Date(st.pronto_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
-  $("jInfo").textContent="Últimos vídeos juntos: "+quando+(st.leilao&&st.leilao.data?" · leilão de "+st.leilao.data:"")+". Toque em Juntar vídeos de novo depois de mandar vídeos novos.";
+  $("jInfo").textContent="Últimos vídeos juntos: "+quando+(st.leilao&&st.leilao.data?" · leilão de "+st.leilao.data:"")+". Se mandar vídeos novos, una de novo.";
   [["machos","Machos"],["femeas","Fêmeas"],["todos","Todos os lotes (machos, depois fêmeas)"]].forEach(function(x){
     var it=st[x[0]]||{},d=el("div","jv");d.append(el("b",null,x[1]+(it.lotes&&it.lotes.length?" · "+it.lotes.length+" lotes":"")));
     var partes=it.partes&&it.partes.length?it.partes:(it.arquivo?[{arquivo:it.arquivo,mb:it.mb}]:[]);
-    if(!partes.length){d.append(el("span","note","Nenhum vídeo."));box.append(d);return;}
+    if(!partes.length){d.append(el("span","note",st[x[0]]?"Nenhum vídeo.":"Ainda não foi unido. Toque no botão de cima para unir."));box.append(d);return;}
     if(partes.length>1)d.append(el("span","note","O vídeo é grande e ficou em "+partes.length+" partes (o GitHub não guarda arquivo de mais de 100 MB). Mande uma parte de cada vez, na ordem."));
     partes.forEach(function(pt,k){
       var url=urlPub(pt.arquivo)+"?v="+encodeURIComponent(st.pronto_em||"");
@@ -1941,18 +1947,88 @@ function mostraJuntos(st,carregando){
 async function esperaJuntos(desde){
   clearInterval(JT.timer);mostraJuntos(null,true);var tent=0;
   JT.timer=setInterval(async function(){tent++;var st=await lerJuntos();
-    if(st&&st.pronto_em&&(!desde||st.pronto_em>=desde.slice(0,19))){clearInterval(JT.timer);JT.timer=null;$("jBtn").disabled=false;$("jBtn").textContent="Juntar vídeos";mostraJuntos(st);toast("Vídeos juntos prontos.");}
-    else if(tent>300){clearInterval(JT.timer);JT.timer=null;$("jBtn").disabled=false;$("jBtn").textContent="Juntar vídeos";$("jRes").textContent="";toast("Ainda não ficou pronto. Tente abrir de novo daqui a pouco.");}
+    if(st&&st.pronto_em&&(!desde||st.pronto_em>=desde.slice(0,19))){clearInterval(JT.timer);JT.timer=null;botoesJuntar(false);mostraJuntos(st);toast("Vídeos juntos prontos.");}
+    else if(tent>300){clearInterval(JT.timer);JT.timer=null;botoesJuntar(false);$("jRes").textContent="";toast("Ainda não ficou pronto. Tente abrir de novo daqui a pouco.");}
   },15000);
 }
-$("jBtn").addEventListener("click",async function(){
-  var b=this;if(!GH.token){toast("Conecte este aparelho à nuvem primeiro (botão “Só neste aparelho”).");return;}
-  b.disabled=true;b.textContent="Pedindo…";
-  try{var em=new Date().toISOString();await gravarTexto(PUB,"pedido-videos.json",JSON.stringify({em:em,leilao:S.leilao||"",data:S.data||""})+"\n","Pedido: juntar vídeos dos lotes");
-    b.textContent="Juntando…";esperaJuntos(em);}
-  catch(e){toast("Não deu agora ("+(e.message||e)+").");b.disabled=false;b.textContent="Juntar vídeos";}
-});
+var JROT={machos:"Unir machos",femeas:"Unir fêmeas",todos:"Unir machos e fêmeas"};
+function botoesJuntar(ocupado,qual){
+  document.querySelectorAll(".jb").forEach(function(b){b.disabled=ocupado;b.textContent=(ocupado&&b.dataset.conj===qual)?"Unindo…":JROT[b.dataset.conj];});
+}
+document.querySelectorAll(".jb").forEach(function(b){b.addEventListener("click",async function(){
+  var conj=this.dataset.conj;if(this.disabled)return;
+  if(!GH.token){toast("Conecte este aparelho à nuvem primeiro (botão “Só neste aparelho”).");return;}
+  botoesJuntar(true,conj);
+  try{var em=new Date().toISOString();await gravarTexto(PUB,"pedido-videos.json",JSON.stringify({em:em,leilao:S.leilao||"",data:S.data||"",conjuntos:[conj]})+"\n","Pedido: unir vídeos ("+conj+")");
+    esperaJuntos(em);}
+  catch(e){toast("Não deu agora ("+(e.message||e)+").");botoesJuntar(false);}
+});});
 lerJuntos().then(function(st){if(st)mostraJuntos(st);});
+/* ---------- baixar os vídeos originais na ordem certa (para editar no CapCut etc.) ----------
+   Ordem: machos e depois fêmeas; dentro de cada sexo, do lote mais leve ao mais pesado (sem peso vai por último). */
+function listaBaixar(d,so){
+  var info={};S.rows.forEach(function(r){if(r.lote!=null)info[r.lote]=r;});
+  var por={M:[],F:[]};
+  Object.keys(d||{}).forEach(function(k){
+    if(!/^\d+$/.test(k))return;var n=+k,r=info[n];if(!r||(r.sexo!=="M"&&r.sexo!=="F")||(so&&r.sexo!==so))return;
+    var vs=((d[k]||{}).videos||[]).filter(function(v){return v&&v.src&&!v.oculta;});
+    vs.forEach(function(v,i){por[r.sexo].push({n:n,src:v.src,peso:+r.peso||0,sexo:r.sexo,i:i,de:vs.length});});
+  });
+  ["M","F"].forEach(function(x){por[x].sort(function(a,b){return ((a.peso<=0)-(b.peso<=0))||(a.peso-b.peso)||(a.n-b.n)||(a.i-b.i);});});
+  var l=por.M.concat(por.F),cont={M:0,F:0};
+  l.forEach(function(t){
+    var k=cont[t.sexo]++;
+    var ext=(/\.([A-Za-z0-9]{2,4})$/.exec(t.src)||[0,"mp4"])[1].toLowerCase();
+    t.nome=String(k+1).padStart(3,"0")+"-"+(t.sexo==="M"?"macho":"femea")+"-lote"+dois(t.n)+(t.peso>0?"-"+Math.round(t.peso)+"kg":"")+(t.de>1?"-v"+(t.i+1):"")+"."+ext;
+  });
+  return {lista:l,semSexo:Object.keys(d||{}).filter(function(k){var r=info[+k];return /^\d+$/.test(k)&&((d[k]||{}).videos||[]).length&&(!r||(r.sexo!=="M"&&r.sexo!=="F"));})};
+}
+async function baixarOriginais(so){
+  var b=so==="M"?$("bxBtnM"):$("bxBtnF"),st=$("bxSt"),outro=so==="M"?$("bxBtnF"):$("bxBtnM"),nomeGrupo=so==="M"?"machos":"fêmeas";
+  if(b.disabled||outro.disabled)return;
+  b.disabled=true;outro.disabled=true;st.textContent="";
+  var dir=null;
+  if(window.showDirectoryPicker&&!CELULAR){
+    try{dir=await window.showDirectoryPicker({mode:"readwrite"});}
+    catch(e){if(e&&e.name==="AbortError"){b.disabled=false;outro.disabled=false;return;}dir=null;}
+  }
+  try{
+    st.textContent="Conferindo os vídeos do site…";
+    var d=null;try{var rr=await fetch(RAWPUB+"midia.json?t="+Date.now(),{cache:"no-store"});if(rr.ok)d=await rr.json();}catch(e){}
+    if(!d)d=MID.dados||{};
+    var res=listaBaixar(d,so),L=res.lista;
+    if(!L.length){st.textContent="Não achei vídeos de "+nomeGrupo+" neste leilão.";b.disabled=false;outro.disabled=false;return;}
+    var falhas=[],feitos=0;
+    for(var i=0;i<L.length;i++){
+      var t=L[i],pre="Baixando "+nomeGrupo+" "+(i+1)+" de "+L.length+" · "+t.nome;
+      st.textContent=pre;
+      var ok=false;
+      for(var tent=0;tent<2&&!ok;tent++){
+        try{
+          var r=await fetch(urlPub(t.src)+"?v="+Date.now());if(!r.ok)throw new Error("erro "+r.status);
+          var total=+r.headers.get("content-length")||0;
+          if(dir){
+            var fh=await dir.getFileHandle(t.nome,{create:true}),w=await fh.createWritable(),rd=r.body.getReader(),n=0;
+            try{for(;;){var p=await rd.read();if(p.done)break;await w.write(p.value);n+=p.value.length;if(total)st.textContent=pre+" · "+Math.min(99,Math.round(n*100/total))+"%";}
+              await w.close();}
+            catch(e2){try{await w.abort();}catch(e3){}throw e2;}
+          }else{
+            baixarBlob(await r.blob(),t.nome);
+            await new Promise(function(ok2){setTimeout(ok2,900);});
+          }
+          ok=true;feitos++;
+        }catch(e){if(tent===1)falhas.push(t.nome);}
+      }
+    }
+    var msg=feitos+" de "+L.length+" vídeos de "+nomeGrupo+" baixados, do lote mais leve ao mais pesado."+(dir?" Estão na pasta que você escolheu.":" Estão na pasta de downloads.");
+    if(falhas.length)msg+=" Não consegui baixar: "+falhas.join(", ")+". Toque de novo para tentar outra vez.";
+    if(res.semSexo.length)msg+=" Lotes com vídeo mas sem sexo na lista (ficaram de fora): "+res.semSexo.map(function(k){return dois(+k);}).join(", ")+".";
+    st.textContent=msg;toast(falhas.length?"Terminou, mas faltaram "+falhas.length+" vídeo(s).":"Vídeos baixados na ordem.",6000);
+  }catch(e){st.textContent="Não deu agora ("+(e.message||e)+"). Confira a internet e toque de novo.";}
+  b.disabled=false;outro.disabled=false;
+}
+$("bxBtnM").addEventListener("click",function(){baixarOriginais("M");});
+$("bxBtnF").addEventListener("click",function(){baixarOriginais("F");});
 /* ---------- resgatar um leilão já lançado ----------
    Cada leilão com lotes fica guardado neste aparelho (fichas-arquivo-v1). Na nuvem, o histórico do fichas.json
    no GitHub guarda todas as versões: "Buscar o último lançado" procura nele os últimos leilões com lotes. */
