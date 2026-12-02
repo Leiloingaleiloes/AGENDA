@@ -427,7 +427,11 @@ body{touch-action:manipulation}
 @media (pointer:coarse){input,select,textarea{font-size:16px}}
 </style>
 <script>try{if(window.parent!==window)document.documentElement.classList.add("emb")}catch(e){}</script>
-<style>html.emb #nuvem,html.emb #drop,html.emb #trocar,html.emb .soimp{display:none!important}</style>
+<style>html.emb #nuvem,html.emb #drop,html.emb #trocar,html.emb .soimp{display:none!important}html.emb .abas [data-aba=quadro]{order:-1}.cel.best{outline:2px solid #1E8A43;background:#E3F4E8!important}html.emb .topbar{display:none!important}
+html.emb .filtros,html.emb #soma{display:none}html.emb.fltOpen .filtros,html.emb.fltOpen #soma{display:block}
+.fltBtn{display:none}html.emb .fltBtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:0 0 10px;padding:0 16px;border:1.5px solid #B4C6B9;border-radius:12px;background:#fff;font:700 .98rem var(--f-body);cursor:pointer}
+html.emb .fltBtn small{font-weight:500;color:#5D675F}
+</style>
 </head>
 <body>
 <div class="topbar"><div class="topbar-in">
@@ -468,6 +472,7 @@ body{touch-action:manipulation}
       </div>
     </div>
 
+    <button class="fltBtn" type="button" id="fltBtn"><span>Filtros, resumo e PDF</span><small id="fltTx">mostrar ▾</small></button>
     <section class="card filtros" aria-label="O que somar">
       <div class="grupo gp"><div class="gt"><b>Peso médio do lote</b><button class="todos" type="button" data-todos="peso">Todos</button></div><div class="chips" id="chPeso"></div></div>
       <div class="grupo gr"><div class="gt"><b>Raça</b><button class="todos" type="button" data-todos="raca">Todos</button></div><div class="chips" id="chRaca"></div></div>
@@ -511,7 +516,10 @@ body{touch-action:manipulation}
     </section>
 
     <section class="card" id="p-quadro" role="tabpanel" hidden>
-      <h2>Quadro por categoria</h2>
+      <h2>Peso × categoria</h2>
+      <div class="tw"><table class="quadro" id="quadroPC"></table></div>
+      <p class="dica">R$/kg médio dos lotes vendidos: linhas = faixa de peso, colunas = novilho (até 12 meses), garrote (até 36) e boi/vaca (acima). Verde = melhor valor do quadro. Toque numa célula para ver os lotes. A idade vem da ficha do lote.</p>
+      <h2 style="margin-top:22px">Quadro por categoria</h2>
       <div class="tw"><table class="quadro" id="quadro"></table></div>
       <p class="dica">Só as categorias da seleção de cima. Em cada uma: R$/kg (quando tem lance), peso médio e cabeças. Toque num número para ver os lotes.</p>
     </section>
@@ -816,7 +824,7 @@ function salvaDB(){
   }catch(e){}
 }
 var R=null;   /* relatório aberto: {id,leilao,data,totais,lotes,sel,la:{lote:lance},st:{lote:"V"|"R"},fonte,em} */
-var ABA="medias";
+var ABA=document.documentElement.classList.contains("emb")?"quadro":"medias";
 function selTudo(){return {peso:FAIXAS.map(function(f){return f.k;}),raca:["B","C"],sexo:["M","F"],tipo:["comum"].concat(ESPECIAIS.map(function(e){return e.k;}))};}
 
 /* ---------- ler o PDF ---------- */
@@ -998,7 +1006,7 @@ function render(){
   document.querySelectorAll("[data-todos]").forEach(function(b){var g=b.dataset.todos;b.textContent=R.sel[g].length>=L[g].length?"Limpar":"Todos";});
   var tudo=R.sel.peso.length===4&&R.sel.raca.length===2&&R.sel.sexo.length===2&&R.sel.tipo.length>=L.tipo.length;
   $("tudo").textContent=tudo?"Somando tudo ✓":"Somar tudo";
-  renderSoma();renderComp();renderMedias();renderFotos();renderCategorias();renderCategoria();renderQuadro();renderLotes();renderRacas();renderAvisos();mostrarAba();if(FICHA!=null)desenhaFicha();
+  renderSoma();renderComp();renderMedias();renderFotos();renderCategorias();renderCategoria();renderQuadro();renderQuadroPC();renderLotes();renderRacas();renderAvisos();mostrarAba();if(FICHA!=null)desenhaFicha();
 }
 function renderSoma(){
   var box=$("soma");box.textContent="";
@@ -1134,6 +1142,7 @@ function lotesDoDestino(dest,raca){
     if(raca&&grupoDe(l.raca)!==raca)return false;
     if(dest==="fora")return tirado(l);
     if(dest.indexOf("esp:")===0)return catDe(l)===dest.slice(4);
+    if(dest.indexOf("pc:")===0){var q=dest.split(":");return !catDe(l)&&faixaDe(l)===q[1]&&catIdade(l)===q[2];}
     var p=dest.split(":");return l.sexo===p[1]&&!catDe(l)&&faixaDe(l)===p[2];
   }).sort(function(a,b){return a.lote-b.lote;});
 }
@@ -1256,6 +1265,25 @@ $("medSep").addEventListener("change",function(){R.medSep=this.checked;mudou();}
 $("medCopiar").addEventListener("click",function(){copiar(textoMedias());});
 $("medZap").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(textoMedias()),"_blank","noopener");});
 
+/* categoria pela idade da ficha (até 12 meses novilho, até 36 garrote, depois boi/vaca) */
+function catIdade(l){var n=String(l.idade==null?"":l.idade).match(/\d+/g);if(!n)return "sem";var m=Math.max.apply(null,n.map(Number))+(String(l.idade).trim().charAt(0)==="+"?1:0);return m<=12?"novilho":m<=36?"garrote":"boi";}
+var CATID=[{k:"novilho",t:"Novilho"},{k:"garrote",t:"Garrote"},{k:"boi",t:"Boi/vaca"},{k:"sem",t:"Sem idade"}];
+function renderQuadroPC(){
+  var t=$("quadroPC");if(!t)return;t.textContent="";
+  var val=R.lotes.filter(entra),fs=FAIXAS.filter(function(f){return R.sel.peso.indexOf(f.k)>=0;});
+  var cols=CATID.filter(function(c){return c.k!=="sem"||val.some(function(l){return !catDe(l)&&catIdade(l)==="sem";});});
+  var th=el("tr");th.append(el("th",null,"Peso médio"));cols.forEach(function(c){th.append(el("th",null,c.t));});
+  var thead=el("thead");thead.append(th);t.append(thead);var tb=el("tbody");t.append(tb);
+  var best=-1,cel={};
+  fs.forEach(function(f){cols.forEach(function(c){var ls=val.filter(function(l){return !catDe(l)&&faixaDe(l)===f.k&&catIdade(l)===c.k;}),s=soma(ls);cel[f.k+"|"+c.k]={ls:ls,s:s};if(s.c&&s.rk!=null&&s.rk>best)best=s.rk;});});
+  fs.forEach(function(f){var tr=el("tr"),tc=el("td","cat");tc.append(el("b",null,f.t+" kg"));tr.append(tc);
+    cols.forEach(function(c){var o=cel[f.k+"|"+c.k],s=o.s,b=el("button","cel"+(s.c?" in":" zero")+(s.c&&s.rk!=null&&s.rk===best?" best":""));b.type="button";
+      if(s.c){b.append(el("span","rs",s.rk!=null?"R$ "+f2(s.rk):"sem lance"));b.append(el("span",null,s.c+" cab."));b.addEventListener("click",function(){abrirCategoria(f.t+" kg · "+c.t.toLowerCase(),"pc:"+f.k+":"+c.k,"");});}
+      else{b.append(el("b",null,"–"));b.disabled=true;}
+      var td=el("td");td.append(b);tr.append(td);});
+    tb.append(tr);});
+  if(!fs.length||!cols.length)t.append(el("caption",null,"Nenhum lote nesta seleção."));
+}
 function renderQuadro(){
   var t=$("quadro");t.textContent="";
   var val=R.lotes.filter(entra),sl=R.sel;
@@ -1372,6 +1400,7 @@ function mostrarAba(){
   ["medias","fotos","cats","quadro","lotes","racas","conf"].forEach(function(a){$("p-"+a).hidden=a!==ABA;});
 }
 document.querySelectorAll(".abas [data-aba]").forEach(function(b){b.addEventListener("click",function(){ABA=b.dataset.aba;mostrarAba();});});
+$("fltBtn").addEventListener("click",function(){var o=document.documentElement.classList.toggle("fltOpen");$("fltTx").textContent=o?"esconder ▴":"mostrar ▾";});
 $("tudo").addEventListener("click",function(){R.sel=selTudo();mudou();});
 
 /* ---------- resumo da soma para copiar / WhatsApp ---------- */
@@ -1698,7 +1727,9 @@ if(DB.atual&&DB.rel[DB.atual])R=DB.rel[DB.atual];
 mostrar();
 puxaRacas();
 if(R){sincDaBoleta();puxarBoleta(true);}
-(function(){var pe=lePE(),x=pe&&bolLocais()[pe];if(x&&(!R||R.id!=="boleta|"+pe))abrirDaBoleta(x,"Boleta deste aparelho");encheBol();})();
+(function(){var pe=lePE();
+  if(!pe&&document.documentElement.classList.contains("emb")){var lc=bolLocais(),ks=Object.keys(lc).filter(function(k){var y=lc[k];return y.encerrado||(y.aoVivo&&(y.posN||0)>=5);}).sort(function(a,b){return (lc[b].data||"").localeCompare(lc[a].data||"");});if(ks[0]){gravaPE(ks[0]);pe=ks[0];}}   /* no painel abre direto no leilão mais recente */
+  var x=pe&&bolLocais()[pe];if(x&&(!R||R.id!=="boleta|"+pe))abrirDaBoleta(x,"Boleta deste aparelho");encheBol();})();
 window.__rel={abrirArquivo:abrirArquivo,faixaDe:faixaDe,grupoDe:grupoDe,aplicarBoleta:aplicarBoleta,estado:function(){return R;}};
 </script>
 </body>
