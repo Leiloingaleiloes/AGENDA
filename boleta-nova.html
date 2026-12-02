@@ -570,6 +570,8 @@ function paraPos(s,final){
   if(P0&&P0.encerrado&&marcados(s)<(P0.posN||marcados(P0)))return P0;
   /* mesma ideia da trava da boleta: uma boleta que perdeu a maioria das marcações não apaga o pós-leilão já salvo */
   if(P0&&!final&&marcados(P0)>=4&&marcados(s)<=marcados(P0)*0.5)return P0;
+  if(P0&&final&&marcados(P0)>=4&&marcados(s)<=marcados(P0)*0.5){   /* encerrar com uma cópia zerada: usa as marcações já salvas no pós-leilão */
+    ["st","la","qm"].forEach(function(k){s[k]=JSON.parse(JSON.stringify(P0[k]||{}))})}
   var P=P0||{id:s.id,fase:"pos",cp:{},doa:{},qm:{}};
   ["nome","data","cidade","hora","local","yt","banner","quem","com"].forEach(function(k){if(k==="com"&&P.com)return;if(s[k]!=null)P[k]=s[k]});
   P.L=JSON.parse(JSON.stringify(s.L));
@@ -991,7 +993,7 @@ function inicio(m){var a=agDo(S)||S,src=bannerDe(a),ct=contas(),cV=ct.V.length,c
   m.querySelectorAll("[data-rq]").forEach(function(b){b.onclick=function(){S.quem=quem().slice();S.quem.splice(+b.dataset.rq,1);salva();render()}});
   $("iCanc").onclick=function(){$("bCancel").click()};
   if($("iPdf"))$("iPdf").onclick=exportarPdf;if($("iPdfB"))$("iPdfB").onclick=function(){$("arqPdfB").click()};if($("iEnc"))$("iEnc").onclick=encerrarLeilao;if($("iTesteX"))$("iTesteX").onclick=apagaTeste;
-  var lb=$("iLimpa");lb.onclick=function(){if(!arm){arm=true;lb.textContent="Toque de novo para limpar tudo";setTimeout(function(){arm=false;if(tab==="ini")render()},4000);return}guardaBackup(S);NV.forca=true;S.st={};S.la={};S.qm={};S.doa={};S.cp={};S.cur=0;arm=false;salva();render();msg("Marcações e lances apagados.","bom")};
+  var lb=$("iLimpa");lb.onclick=function(){if(!arm){arm=true;lb.textContent="Toque de novo para limpar tudo";setTimeout(function(){arm=false;if(tab==="ini")render()},4000);return}guardaBackup(S);NV.forca=true;S.zerado=new Date().toISOString();S.st={};S.la={};S.qm={};S.doa={};S.cp={};S.cur=0;arm=false;salva();render();msg("Marcações e lances apagados.","bom")};
 }
 function hojeIso(){var h=new Date();return h.getFullYear()+"-"+z(h.getMonth()+1)+"-"+z(h.getDate())}
 
@@ -1379,7 +1381,7 @@ async function puxaNuvem(){
   if(!S||NV.pend||NV.enviando||S.fase==="teste")return;
   try{var pp=caminhoR(S),at=await ler(pp);if(!at){if(S.alterado)agendaNuvem();else nvTxt("☁ Conectado","var(--v)");return}
     NV.sha[pp]=at.sha;var r=JSON.parse(b64dec(at.content));NV.marc[pp]=nMarc(r);
-    if(S.fase!=="pos"&&!r.encerrado&&colapso(r,S)){guardaBackup(S);S.alterado=new Date().toISOString();salvaLocal();agendaNuvem();msg("A nuvem veio com muito menos lotes marcados que este aparelho ("+nMarc(r)+" contra "+nMarc(S)+"). Mantive a cópia daqui e já mandei de volta para a nuvem.","bom");return}
+    if(S.fase!=="pos"&&!r.encerrado&&colapso(r,S)&&!(r.zerado&&(!S.zerado||r.zerado>S.zerado))){guardaBackup(S);S.alterado=new Date().toISOString();salvaLocal();agendaNuvem();msg("A nuvem veio com muito menos lotes marcados que este aparelho ("+nMarc(r)+" contra "+nMarc(S)+"). Mantive a cópia daqui e já mandei de volta para a nuvem.","bom");return}
     if(S.fase!=="pos"&&r.encerrado){var idE=r.id;delete DB.sess[idE];if(!DB.pos[idE]){r.fase="pos";r.aoVivo=false;DB.pos[idE]=r}DB.atual=null;S=null;L=[];salvaLocal();montaSel();render();msg("Este leilão foi encerrado em outro aparelho. Ele está no Pós-leilão.","bom");return}
     if((r.alterado||"")>(S.alterado||"")&&!NV.pend){var cur=S.cur;if(S.fase==="pos"){r.fase="pos";DB.pos[r.id]=r}else DB.sess[r.id]=r;S=r;L=r.L;if(tab==="pista"&&!pend)S.cur=r.cur;salvaLocal();montaSel();var ae=document.activeElement;if(!ae||(ae.id!=="lance"&&!(ae.closest&&ae.closest(".tw,.cmw,.gfx"))))render()}
     else if((S.alterado||"")>(r.alterado||""))agendaNuvem();

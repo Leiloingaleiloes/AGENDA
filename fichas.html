@@ -1575,7 +1575,7 @@ function mesclar(base,local,remoto){
   return out;
 }
 function aplicarEstado(novo){
-  var sug={};((S&&S.rows)||[]).forEach(function(r){if(r.lote!=null&&r.os!=null)sug[r.lote]=r.os;});   /* a sugestão de ordem fica só neste aparelho */
+  var sug={};if(S&&novo&&S.data===(novo.data||"")&&S.leilao===(novo.leilao||""))S.rows.forEach(function(r){if(r.lote!=null&&r.os!=null)sug[r.lote]=r.os;});   /* a sugestão de ordem fica só neste aparelho */
   var x=limpo(novo);x.rows.forEach(function(r){r.id=seq++;if(r.lote!=null&&sug[r.lote]!=null)r.os=sug[r.lote];});
   S=x;try{localStorage.setItem(TESTE?KEYT:KEY,JSON.stringify(S));}catch(e){}
   render();
@@ -1834,7 +1834,7 @@ async function publicarDados(){
      Só se ainda não há PDF oficial deste leilão é que vale a ordem do PDF do sistema (campo ord). */
   if(!OF.lido)await lerOficial();
   var temOficial=OF.info&&OF.info.data===S.data;
-  if(!temOficial){
+  if(OF.lido&&!temOficial){
     var ord=S.rows.filter(function(r){return r.ord!=null&&r.lote!=null;}).sort(function(a,b){return a.ord-b.ord;});
     if(ord.length)await gravarTexto(PUB,"ordem.txt",ord.map(function(r){return r.lote;}).join("\n")+"\n","Lotes: ordem de entrada do sistema");
   }
@@ -2939,6 +2939,8 @@ $("ofArq").addEventListener("change",async function(){
       /* a Boleta segue a ordem deste PDF: guarda os números dos lotes na ordem em que aparecem nele */
       var ordemPdf=(ordOf||[]).slice().sort(function(a,b){return a.ord-b.ord;}).map(function(l){return loteN(l.lote);}).filter(function(n){return n>0;});
       if(ordemPdf.length)await gravarTexto(PUB,"ordem.txt",ordemPdf.join("\n")+"\n","Lotes: ordem do PDF oficial (a Boleta segue esta)");
+      else{var ordSis=S.rows.filter(function(r){return r.ord!=null&&r.lote!=null;}).sort(function(a,b){return a.ord-b.ord;}).map(function(r){return r.lote;});
+        await gravarTexto(PUB,"ordem.txt",ordSis.length?ordSis.join("\n")+"\n":"","Lotes: ordem do sistema (não deu para ler a do PDF)");}
       ordAviso=ordemPdf.length?"":" Não consegui ler a ordem dentro do PDF; a Boleta vai seguir a ordem do sistema.";
       OF.info=info;OF.lido=true;
       if(velho&&velho!==arq){try{await apagarArq(PUB,velho,"Lotes: apaga a ordem de entrada anterior");}catch(e){}}
