@@ -34,6 +34,14 @@ function grupoIdade(txt){
   return m<=12?"12":m<=18?"18":m<=24?"24":"+24";
 }
 
+/* categoria pelo nome que o Rafael usa: até 12 meses novilho(a), até 36 garrote(a), acima disso boi / vaca (maior idade registrada) */
+function categoria(txt,sexo){
+  var s=String(txt==null?"":txt).trim(),n=(s.match(/\d+/g)||[]).map(Number);
+  if(!n.length||(sexo!=="M"&&sexo!=="F"))return null;
+  var m=Math.max.apply(null,n)+(s.charAt(0)==="+"?1:0),f=sexo==="F";
+  return m<=12?(f?"novilha":"novilho"):m<=36?(f?"garrota":"garrote"):(f?"vaca":"boi");
+}
+
 /* ---------- um registro por lote VENDIDO (doação entra); nada de comissão ---------- */
 function texto(v){var s=String(v==null?"":v).trim();return s||null;}
 function registros(sessao,salvas){
@@ -43,22 +51,23 @@ function registros(sessao,salvas){
     var raca=texto(x.r)?chaveRaca(x.r).replace(/^1\/2 /,"½ "):null,peso=x.p>0?x.p:null;
     return {leilao:sessao.id,data:sessao.data||"",lote:x.l,ordem:x.o!=null?x.o:null,q:x.q||0,
       sexo:x.s==="M"||x.s==="F"?x.s:null,raca:raca,grupo:grupoRaca(x.r,salvas),idade:grupoIdade(x.i),
-      faixa:faixaPeso(peso),peso:peso,lance:la[x.l]>0?la[x.l]:null,
+      faixa:faixaPeso(peso),cat:categoria(x.i,x.s),peso:peso,lance:la[x.l]>0?la[x.l]:null,
       vendedor:texto(x.v),comprador:texto(cp[x.l]),pisteiro:texto(qm[x.l])};
   });
 }
 
 /* ---------- nomes e ordem ---------- */
-var DIMS=["lote","grupo","raca","sexo","faixa","idade","vendedor","comprador","pisteiro"];
+var DIMS=["lote","grupo","raca","sexo","faixa","idade","cat","vendedor","comprador","pisteiro"];
 var MEDIDAS=["rkg","cabeca","peso","fat","cab"];
 var TEMPO=["linha","colunasTempo"];
 var NOMES={
   grupo:{B:"Branco",C:"Cruzado",X:"Britânico"},
   sexo:{M:"Macho",F:"Fêmea"},
   faixa:{"200":"Até 200 kg","250":"200/250 kg","300":"250/300 kg","+300":"+300 kg"},
-  idade:{"12":"Até 12 meses","18":"12 a 18 meses","24":"18 a 24 meses","+24":"Mais de 24 meses"}
+  idade:{"12":"Até 12 meses","18":"12 a 18 meses","24":"18 a 24 meses","+24":"Mais de 24 meses"},
+  cat:{novilho:"Novilho (até 12 m)",novilha:"Novilha (até 12 m)",garrote:"Garrote (12 a 36 m)",garrota:"Garrota (12 a 36 m)",boi:"Boi (+36 m)",vaca:"Vaca (+36 m)"}
 };
-var ORDEM={grupo:["B","C","X"],sexo:["M","F"],faixa:["200","250","300","+300"],idade:["12","18","24","+24"]};
+var ORDEM={grupo:["B","C","X"],sexo:["M","F"],faixa:["200","250","300","+300"],idade:["12","18","24","+24"],cat:["novilho","novilha","garrote","garrota","boi","vaca"]};
 function ddmm(d){var m=/^\d{4}-(\d{2})-(\d{2})/.exec(d||"");return m?m[2]+"/"+m[1]:"";}
 function variosLeiloes(regs){return regs.some(function(r){return r.leilao!==regs[0].leilao;});}
 /* {chave,rotulo} do lote na dimensão, ou null se o dado não foi preenchido */
@@ -166,7 +175,7 @@ function normalizaCfg(x){
   return c;
 }
 
-var API={chaveRaca:chaveRaca,grupoRaca:grupoRaca,faixaPeso:faixaPeso,grupoIdade:grupoIdade,registros:registros,
+var API={categoria:categoria,chaveRaca:chaveRaca,grupoRaca:grupoRaca,faixaPeso:faixaPeso,grupoIdade:grupoIdade,registros:registros,
   DIMS:DIMS,MEDIDAS:MEDIDAS,NOMES:NOMES,ORDEM:ORDEM,filtrar:filtrar,agregar:agregar,dispersao:dispersao,serie:serie,
   tiposValidos:tiposValidos,normalizaCfg:normalizaCfg,novoId:novoId};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;

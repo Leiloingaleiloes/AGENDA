@@ -3,7 +3,7 @@
 "use strict";
 var D=window.GraficosDados;
 var KG="leiloinga-graficos-v1";
-var ROT_DIM={lote:"Lote",grupo:"Grupo de raça",raca:"Raça",sexo:"Sexo",faixa:"Faixa de peso",idade:"Idade",vendedor:"Vendedor",comprador:"Comprador",pisteiro:"Pisteiro"};
+var ROT_DIM={lote:"Lote",grupo:"Grupo de raça",raca:"Raça",sexo:"Sexo",faixa:"Faixa de peso",idade:"Idade",cat:"Categoria (novilho, garrote, boi/vaca)",vendedor:"Vendedor",comprador:"Comprador",pisteiro:"Pisteiro"};
 var ROT_MED={rkg:"R$/kg",cabeca:"Valor por cabeça",peso:"Peso médio",fat:"Faturamento",cab:"Cabeças vendidas"};
 var ROT_TIPO={barras:"Barras em ranking",colunas:"Colunas",rosca:"Rosca (pizza)",dispersao:"Dispersão peso × R$/kg",linha:"Linha",colunasTempo:"Colunas por leilão"};
 var ROT_FILTRO={sexo:"Sexo",grupo:"Grupo de raça",faixa:"Faixa de peso"};
