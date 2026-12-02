@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><script src="trava.js?v=2"></script>
+<meta charset="utf-8"><script src="trava.js?v=2"></script><script>try{if(window.parent!==window)document.documentElement.classList.add("emb")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
@@ -182,6 +182,8 @@ td input:focus{border-color:var(--destaque)}
 .nuvem.sync i{background:var(--destaque);animation:pisca 1s infinite}
 .nuvem.erro i,.nuvem.off i{background:var(--bad)} .nuvem.off{border-color:var(--bad);color:var(--bad)}
 @keyframes pisca{50%{opacity:.3}}
+/* dentro do painel cada tarefa tem um caminho só: o relatório fica em "Depois do leilão", PDF e envio ao site em Documentos e no botão do topo */
+html.emb .abas button[data-v="rel"],html.emb #enviarSemFicha,html.emb #pubDados,html.emb #vendNovo,html.emb #vendPdf{display:none!important}
 .abas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;max-width:860px;margin:4px 0 14px;padding:5px;border-radius:14px;background:var(--surface-2);border:1.5px solid #B4C6B9}
 .abas button{min-height:46px;border:0;border-radius:10px;background:none;font:700 1.1rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);cursor:pointer}
 .abas button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 2px 8px rgba(30,138,67,.3)}
@@ -1747,15 +1749,18 @@ $("c-ok").addEventListener("click",async function(){
 /* ---------- abas ---------- */
 var VIEW="fichas";
 try{VIEW=localStorage.getItem("leiloinga-adm-view")||(window.innerWidth<700?"cam":"fichas");}catch(e){}
+var EMB=document.documentElement.classList.contains("emb"),HASHV={"#fichas":"fichas","#vendedores":"vend","#cam":"cam","#rel":"rel","#ordem":"ord","#pedidos":"ped"};
 if(location.hash==="#pedidos")VIEW="ped";
 if(location.hash==="#ordem")VIEW="ord";
-var VIEW_ADM=VIEW==="vend"?"fichas":VIEW;if(location.hash==="#adm"&&VIEW_ADM==="vend")VIEW_ADM="fichas";
+if(EMB&&VIEW==="rel"&&location.hash!=="#rel")VIEW="fichas";   /* o relatório só abre pelo menu "Depois do leilão" */
+var VIEW_ADM=VIEW==="vend"||(EMB&&VIEW==="rel")?"fichas":VIEW;if(location.hash==="#adm"&&VIEW_ADM==="vend")VIEW_ADM="fichas";
 if(location.hash==="#vendedores")VIEW="vend";
 if(location.hash==="#adm"&&VIEW==="vend")VIEW="fichas";
-window.addEventListener("hashchange",function(){if(location.hash==="#vendedores")mostrar("vend");else if(location.hash==="#adm"&&VIEW==="vend")mostrar(VIEW_ADM||"fichas");});
+if(HASHV[location.hash])VIEW=HASHV[location.hash];
+window.addEventListener("hashchange",function(){var h=location.hash;if(HASHV[h])mostrar(HASHV[h]);else if(h==="#adm"&&(VIEW==="vend"||(EMB&&VIEW==="rel")))mostrar(VIEW_ADM||"fichas");});
 function mostrar(v){
   VIEW=v;$("v-fichas").hidden=v!=="fichas";$("v-vend").hidden=v!=="vend";$("v-cam").hidden=v!=="cam";$("v-rel").hidden=v!=="rel";$("v-ord").hidden=v!=="ord";$("v-ped").hidden=v!=="ped";
-  if(v==="vend")renderVend();else VIEW_ADM=v;
+  if(v==="vend")renderVend();else if(!(EMB&&v==="rel"))VIEW_ADM=v;
   try{if(window.parent!==window)window.parent.postMessage({fichasView:v},location.origin);}catch(e){}
   if(v==="ped")carregarPedidos();
   document.querySelectorAll(".abas button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v));});

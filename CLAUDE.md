@@ -21,10 +21,10 @@ Os aparelhos falam com o GitHub por uma chave guardada no navegador (localStorag
 
 ## Páginas do AGENDA (todas em HTML, CSS e JS puro, sem build)
 - `sistema-novo.html` — **painel principal**. Tem menu lateral e cada área abre num iframe (`AREAS`). Grupos do menu:
-  - **Geral:** **Hoje** (tela inicial: leilão escolhido, quatro passos e conferência do leilão), Agenda, Previsão do tempo. Os banners animados dos próximos leilões (área `inicio`) ficam só no modo público, fora do menu.
-  - **Leilão atual:** Lotes · ADM, **Site dos produtores** (o catálogo do LOTES com uma faixa de controle em cima: leilão no ar, ordem oficial, aviso se o site está com outro leilão) e Boleta (Início do leilão, Pista, Vendidos, Retorno).
-  - **Pós-leilão:** Pós-leilão, Relatório por categoria, Comissão, Arquivo de leilões, Comparar leilões.
-  - **Divulgação:** Propagandas.
+  - **Geral:** **Hoje** (tela inicial: leilão escolhido, cinco passos e conferência do leilão) e **Documentos** (cada PDF tem um caminho só: PDF do sistema → Lotes/Fichas; ordem oficial → Lotes/Ordem de entrada; boleta em PDF → Boleta/Início). Os banners animados dos próximos leilões (área `inicio`) ficam só no modo público, fora do menu.
+  - **Leilão atual:** **Lotes** (`fichas.html`), **Boleta** (Início do leilão, Pista, Vendidos, Retorno) e **Site dos produtores** (o catálogo do LOTES com uma faixa de controle em cima: leilão no ar, ordem oficial, aviso se o site está com outro leilão).
+  - **Depois e mais:** **Depois do leilão** (Pós-leilão, Relatório por categoria, Relatório por peso e idade, Comissão, Comparar leilões, Arquivo de leilões) e **Mais** (Agenda, Previsão do tempo, Propagandas). São itens-grupo no menu (`filhos` em `AREAS`); as telas continuam com os mesmos endereços (`#pos`, `#comissao`...).
+  - **Um caminho só por tarefa** (regra do Rafael): dentro do painel (`html.emb` no `fichas.html`) ficam escondidos, e não apagados, os botões repetidos: "Enviar lotes" da barra de baixo, "Atualizar dados no site", "+ Novo lote" e "Anexar PDF" da aba Vendedores e a aba Relatório (que passa a abrir por Depois do leilão). Mandar lotes pro site = botão do topo do Lotes. Lançar lote à mão = quadro "Ou digite o lote" da aba Fichas.
   - Em `?publico=1` mostra só os banners (área `inicio`), sem senha e sem menu. É o botão "Agenda" do catálogo.
 - `fichas.html` — **Lotes ADM**. Barra "Leilão" no topo, com os leilões de hoje em diante mais o "🧪 Leilão de teste". Abas: Fichas (PDF da ordem de entrada → Word), Vendedores (cartões; dois cliques para editar; adicionar e excluir; anexar PDF; botão 📷), Câmera (fotos e vídeos para o site, ocultar foto, "Vídeos juntos"), Relatório, Ordem de entrada, Pedidos. Botões "Mandar lotes pro site" e "Encerrar no site".
 - `boleta-nova.html` — **Boleta e Pós-leilão** (o mesmo arquivo; abas `ini, pista, V, R` = leilão atual; `rel, com, cmp` = pós-leilão).
