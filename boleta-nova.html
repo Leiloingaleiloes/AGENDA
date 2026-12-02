@@ -86,6 +86,7 @@ li button{border:1px solid var(--line);background:var(--bg);border-radius:8px;pa
 .mod .mb.lev{border:0;background:none;color:var(--mut);text-decoration:underline;font-weight:600;min-height:44px}
 .mod input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);font-size:1.1rem;text-align:center;letter-spacing:.1em;text-transform:uppercase}
 .mod .aviso{background:var(--rs);color:var(--r);border-radius:10px;padding:8px 10px;font-size:.85rem;font-weight:700}
+#pos>.aviso{background:var(--rs);color:var(--r);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.9rem;font-weight:700}
 .vazio{text-align:center;color:var(--mut);padding:30px}
 .limpa{display:block;margin:10px auto 20px;border:0;background:none;color:var(--mut);text-decoration:underline}
 /* ---- 5 abas, doação, relatório pós-leilão (computador) e comissão ---- */
@@ -939,7 +940,9 @@ function relatorio(m){$("pos").textContent="";var comp=GRF.ver==="compradores",g
      '<td><input class="cp" data-cp="'+x.l+'" list="cpL" value="'+esc((S.cp||{})[x.l]||"")+'" placeholder="Comprador" aria-label="Comprador do lote '+z(x.l)+'"'+(vend?'':' disabled')+'></td>'+
      '<td><select data-qm="'+x.l+'" aria-label="Pisteiro do lote '+z(x.l)+'"><option value="">—</option>'+quem().map(function(n){return '<option'+(S.qm[x.l]===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></td>'+(ED?'<td><button type="button" class="bt exc" data-del="'+x.l+'" aria-label="Excluir lote '+z(x.l)+'">🗑</button></td>':'')+'</tr>'});
   var F=[["todos","Todos"],["V","Vendidos"],["D","Doação"],["R","Retorno"],["F","Sem marcação"]];
-  m.innerHTML='<div class="rel"><div class="relh"><div><h2>Relatório pós-leilão</h2><p>'+esc(titulo(S))+(c.cidade?' · '+esc(c.cidade):'')+' · '+L.length+' lotes</p></div>'+
+  var semL=L.filter(function(x){return situ(x)==='V'&&!(+(S.la||{})[x.l]>0)}).map(function(x){return z(x.l)});
+  var avL=semL.length?'<div class="aviso">'+(semL.length===1?'1 lote vendido está sem lance: ':semL.length+' lotes vendidos estão sem lance: ')+'<b>'+semL.join(', ')+'</b>. Preencha o lance na tabela para entrar nas médias e no faturamento.</div>':'';
+  m.innerHTML=avL+'<div class="rel"><div class="relh"><div><h2>Relatório pós-leilão</h2><p>'+esc(titulo(S))+(c.cidade?' · '+esc(c.cidade):'')+' · '+L.length+' lotes</p></div>'+
    (EMB?'<details class="relb acx"><summary>Ações ▾</summary>':'<div class="relb">')+(ED?'<button class="bt" id="rAdd" type="button">+ Incluir lote</button>':'')+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button>'+(EMB?'</details>':'</div>')+'</div>'+
    (EMB?'<div class="kp kp4"><div>Vendidos<b>'+ct.V.length+'</b><small>de '+L.length+' lotes · '+K.cab+' cabeças</small></div><div>Retorno<b>'+ct.R.length+'</b><small>'+ct.ret.cab+' cabeças</small></div><div>Média R$/kg<b>'+f2(ct.g.mk)+'</b><small>'+brl(ct.g.mc)+' por cabeça</small></div><div>Faturamento<b>'+brl(K.bruto)+'</b><small>bruto</small></div></div>':'<div class="kp">'+
     '<div>Faturamento bruto<b>'+brl(K.bruto)+'</b><small>'+K.cab+' cabeças vendidas</small></div>'+
@@ -1422,6 +1425,10 @@ function apagaTeste(){if(!confirm("Apagar o leilão de teste? Os lotes e marcaç
   if(!marc&&((P&&P.encerrado)||(x.data&&x.data<hj))){delete DB.sess[k];mud=true}
   else if(marc&&x.data&&x.data<hj&&!P){x.fase="pos";x.encerrado=x.finalizado||x.alterado;x.aoVivo=false;x.posN=marcados(x);DB.pos[k]=x;delete DB.sess[k];mud=true}});
   if(mud){if(DB.atual&&!DB.sess[DB.atual])DB.atual=null;salvaLocal()}})();
+/* leilão ao vivo que já passou (ninguém tocou em "Encerrar leilão"): vira encerrado sozinho, para poder editar e entrar nos relatórios */
+(function(){var hj=hojeIso(),mud=false;Object.keys(DB.pos).forEach(function(k){var P=DB.pos[k];
+  if(P&&P.aoVivo&&!P.encerrado&&P.data&&P.data<hj&&(P.posN||0)>=5){P.encerrado=P.alterado||new Date().toISOString();P.aoVivo=false;mud=true;try{posNuvem(P)}catch(e){}}});
+  if(mud)salvaLocal()})();
 /* ---------- nuvem automática: quem marca salva a cada mudança; os outros aparelhos acompanham ---------- */
 var NV={sha:{},marc:{},forca:false,timer:null,enviando:false,pend:false};
 /* ---------- trava contra zerar: uma versão com muito menos lotes marcados nunca substitui a que está salva ----------
