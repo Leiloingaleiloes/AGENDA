@@ -525,10 +525,10 @@ return {lerPdf:lerPdf,loteN:loteN};
 /* Conferência Boleta: marca na pista vendido/retorno, lance e corretor de cada lote.
    Cada leilão fica salvo neste aparelho; "Salvar no GitHub" grava boletas/<id>.json e boletas/<id>.pdf
    no repositório PRIVADO do ADM (o mesmo token do Lotes · ADM). Os valores nunca vão para repositório público. */
-var DONO="Leiloingaleiloes",PUB="LOTES",QUEM_PADRAO=["Piquiri","Carlos","Cezeta"];
+var DONO="Leiloingaleiloes",PUB="LOTES",QUEM_PADRAO=["Carlos","Piquiri"];
 /* comissão: % do comprador + % do vendedor da praça (salvo por cidade); metade (ajustável por cidade) fica com a Rural; o leiloeiro sai do bruto e é
    descontado da comissão da leiloeira; do líquido, 10% é do Piquiri e, do que sobra, 7% é a minha. Doação não gera comissão. */
-var LEILOEIROS=[{n:"Max Teddy",p:0.5},{n:"Tadeu",p:0.4}],PIQ_PADRAO=10,EU_PADRAO=7,RURAL_PADRAO=50;
+var LEILOEIROS=[{n:"Max Teddy",p:0.5},{n:"Tadeu",p:0.4},{n:"Chico",p:0.5}],PIQ_PADRAO=10,EU_PADRAO=7,RURAL_PADRAO=50;
 var KC="leiloinga-comissoes-v1",CM={};try{CM=JSON.parse(localStorage.getItem(KC)||"{}")||{}}catch(e){CM={}}
 var RF={f:"todos",q:"",ord:"lote"};try{RF.ord=localStorage.getItem("boleta-ord")||"lote"}catch(e){}
 var GH={token:"",repo:"ADM"};
@@ -602,12 +602,23 @@ function dataBR(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||"");return m?m[3]+"
 function titulo(s){return (s.nome||"Leilão")+(s.data?" · "+dataBR(s.data):"")}
 try{var qp=JSON.parse(localStorage.getItem("leiloinga-pisteiros")||"null");if(qp&&qp.length)QUEM_PADRAO=qp}catch(e){}
 function quem(){return (S&&S.quem&&S.quem.length)?S.quem:QUEM_PADRAO}
+/* escolhas feitas na tela Hoje (leiloeiro e pisteiros do dia), guardadas por data do leilão (ou "teste") */
+var KESC="leiloinga-escolhas-v1";
+function escKey(s){return s?(s.fase==="teste"||s.id==="teste"?"teste":(s.data||"")):""}
+function escLer(){try{return JSON.parse(localStorage.getItem(KESC)||"{}")||{}}catch(e){return {}}}
+function escGrava(s,patch){var k=escKey(s);if(!k)return;var E=escLer();E[k]=Object.assign(E[k]||{},patch);try{localStorage.setItem(KESC,JSON.stringify(E))}catch(e){}}
+function setLeil(c,n){var l=LEILOEIROS.filter(function(x){return x.n===n})[0];if(!l)return false;c.leil=l.n;c.leilP=l.p;return true}
+function aplicaEsc(s){if(!s)return false;var e=escLer()[escKey(s)];if(!e)return false;var mud=false;
+  if(e.pisteiros&&e.pisteiros.length&&JSON.stringify(s.quem||[])!==JSON.stringify(e.pisteiros)){s.quem=e.pisteiros.slice();mud=true}
+  if(e.leiloeiro&&s.com&&s.com.leil!==e.leiloeiro&&setLeil(s.com,e.leiloeiro))mud=true;
+  return mud}
 function cap(s){return String(s||"").toLowerCase().replace(/(^|[\s.(])([a-zà-ú])/g,function(a,b,c){return b+c.toUpperCase()})}
 
 /* ---------- leilões salvos ---------- */
 function novaSessao(nome,data,lotes,quemL){
   var id=(data||hojeIso())+"-"+slug(nome||"leilao");
   var s={id:id,fase:"atual",nome:nome||"Leilão",data:data||"",quem:quemL||QUEM_PADRAO.slice(),L:lotes,st:{},la:{},qm:{},cur:0,alterado:new Date().toISOString()};
+  var eP=(escLer()[escKey(s)]||{}).pisteiros;if(eP&&eP.length)s.quem=eP.slice();
   if(PROX&&data===PROX.data){s.yt=PROX.youtube?ytId(PROX.youtube):"";s.banner=PROX.banner||"";s.cidade=PROX.cidade;s.hora=PROX.hora;s.local=PROX.local||""}
   return s;
 }
@@ -625,7 +636,7 @@ async function corrigeCopiaSite(s){try{if(!s||!s.L||!s.L.length)return;
   var t=await (await fetch(raw+"lotes.csv?t="+Date.now(),{cache:"no-store"})).text();
   var site=t.trim().split(/\r?\n/).slice(1).map(function(x){return +x.split(";")[0]}).filter(function(n){return n>0}).sort(function(a,b){return a-b}).join(",");
   if(site&&site===s.L.map(function(x){return x.l}).sort(function(a,b){return a-b}).join(",")){s.L=[];if(S===s)L=S.L;salva();render();msg("Esta boleta estava com os lotes do leilão de "+lj.data+" por engano. Tirei. Os lotes certos entram quando forem lançados no Lotes ADM.","bom")}}catch(e){}}
-function abrir(id){var cc=id==="teste"?false:corrigeCopia(DB.sess[id]);if(!cc)setTimeout(function(){corrigeCopiaSite(DB.sess[id])},600);if(cc)setTimeout(function(){salva();msg("Esta boleta estava com os lotes de "+titulo(cc)+" por engano. Tirei. Os lotes certos entram quando forem lançados no Lotes ADM.","bom")},400);S=DB.sess[id]||null;DB.atual=S?S.id:null;L=S?S.L:[];pend=null;marcaTab();setTimeout(function(){sincLotes(false)},300);salvaLocal();montaSel();render();puxaNuvem()}
+function abrir(id){var cc=id==="teste"?false:corrigeCopia(DB.sess[id]);if(!cc)setTimeout(function(){corrigeCopiaSite(DB.sess[id])},600);if(cc)setTimeout(function(){salva();msg("Esta boleta estava com os lotes de "+titulo(cc)+" por engano. Tirei. Os lotes certos entram quando forem lançados no Lotes ADM.","bom")},400);S=DB.sess[id]||null;DB.atual=S?S.id:null;L=S?S.L:[];pend=null;if(S&&S.fase!=="pos"&&aplicaEsc(S))setTimeout(salva,0);marcaTab();setTimeout(function(){sincLotes(false)},300);salvaLocal();montaSel();render();puxaNuvem()}
 var NUV={};   /* boletas salvas no GitHub que ainda não estão neste aparelho: id -> caminho */
 function nomeDoId(id){var m=/^(\d{4})-(\d{2})-(\d{2})-(.*)$/.exec(id)||[];var n=String(m[4]||id).replace(/-[a-z0-9]{4}$/,"").replace(/-/g," ");return cap(n)+(m[1]?" · "+m[3]+"/"+m[2]+"/"+m[1]:"")}
 var NUVP={};  /* pós-leilão salvos na nuvem (pos/) */
@@ -797,7 +808,8 @@ function salvaCM(){try{localStorage.setItem(KC,JSON.stringify(CM))}catch(e){}}
 function cidadeDe(s){if(s.cidade)return s.cidade.replace(/-[A-Z]{2}$/,"");var m=/\s[–-]\s*([^–-]+)$/.exec(s.nome||"");return m?m[1].trim():""}
 function com(){if(!S)return null;if(!S.doa)S.doa={};
   if(!S.com){var c=cidadeDe(S),sv=CM[slug(c)]||null;
-    S.com={cidade:c,comp:sv?sv.comp:null,vend:sv?sv.vend:null,leil:sv&&sv.leil?sv.leil:LEILOEIROS[0].n,leilP:sv&&sv.leilP!=null?sv.leilP:LEILOEIROS[0].p,rural:sv&&sv.rural!=null?sv.rural:RURAL_PADRAO,piq:PIQ_PADRAO,eu:EU_PADRAO,daCidade:!!sv}}
+    S.com={cidade:c,comp:sv?sv.comp:null,vend:sv?sv.vend:null,leil:sv&&sv.leil?sv.leil:LEILOEIROS[0].n,leilP:sv&&sv.leilP!=null?sv.leilP:LEILOEIROS[0].p,rural:sv&&sv.rural!=null?sv.rural:RURAL_PADRAO,piq:PIQ_PADRAO,eu:EU_PADRAO,daCidade:!!sv};
+    var eL=(escLer()[escKey(S)]||{}).leiloeiro;if(eL)setLeil(S.com,eL)}
   return S.com}
 function calc(){var c=com(),o={bruto:0,doa:0,nDoa:0,cab:0};
   L.forEach(function(x){if(S.st[x.l]!=="V")return;var v=(S.la[x.l]||0)*3*x.q;o.bruto+=v;o.cab+=x.q;if(S.doa[x.l]){o.doa+=v;o.nDoa++}});
@@ -863,7 +875,7 @@ function comissao(m){$("pos").textContent="";var c=com(),K=calc(),cs=Object.keys
   function muda(){var c=S.com;c.comp=num("cComp");c.vend=num("cVend");c.leilP=num("cLeilP");c.rural=num("cRur");c.piq=num("cPiq");c.eu=num("cEu");
     guardaCidade();salva();conta();totais();listaCid();var sv=$("cSv");if(c.comp==null&&c.vend==null){sv.className="sv no";sv.textContent="Coloque a comissão desta praça."}else{sv.className="sv";sv.textContent="✓ Salvo para "+(c.cidade||"esta praça")+" · vale para o próximo leilão lá"}}
   ["cComp","cVend","cRur","cLeilP","cPiq","cEu"].forEach(function(id){$(id).oninput=muda});
-  $("cLeil").onchange=function(){var l=LEILOEIROS.filter(function(x){return x.n===$("cLeil").value})[0];S.com.leil=$("cLeil").value;if(l){S.com.leilP=l.p;$("cLeilP").value=nv(l.p)}muda()};
+  $("cLeil").onchange=function(){var l=LEILOEIROS.filter(function(x){return x.n===$("cLeil").value})[0];S.com.leil=$("cLeil").value;escGrava(S,{leiloeiro:S.com.leil});if(l){S.com.leilP=l.p;$("cLeilP").value=nv(l.p)}muda()};
   $("cCid").onchange=function(){var nome=$("cCid").value.trim(),sv=CM[slug(nome)];S.com.cidade=nome;
     if(sv){S.com.comp=sv.comp;S.com.vend=sv.vend;if(sv.rural!=null)S.com.rural=sv.rural;if(sv.leil){S.com.leil=sv.leil;S.com.leilP=sv.leilP}salva();render();msg("Comissão de "+sv.cidade+" carregada.","bom")}else{guardaCidade();salva();render()}};
 }
@@ -988,11 +1000,11 @@ function inicio(m){var a=agDo(S)||S,src=bannerDe(a),ct=contas(),cV=ct.V.length,c
   ["iNome","iData","iCid"].forEach(function(id){$(id).onchange=muda});
   $("iPista").onclick=function(){if(L.length&&fal===L.length&&!S.iniciado){S.iniciado=new Date().toISOString();S.cur=proximo(0);salva()}if(!L.length){try{window.parent.postMessage({irPara:"fichas"},location.origin)}catch(e){}return}tab=fal?"pista":"rel";marcaTab();render();window.scrollTo(0,0)};
   $("iLotes").onclick=atualizaLotes;
-  function addQ(){var n=$("iQn").value.trim();if(!n)return;S.quem=quem().slice();if(S.quem.indexOf(n)<0)S.quem.push(n);salva();if($("iQp").checked)padraoQ();render();setTimeout(function(){var e=$("iQn");if(e)e.focus()},0)}
+  function addQ(){var n=$("iQn").value.trim();if(!n)return;S.quem=quem().slice();if(S.quem.indexOf(n)<0)S.quem.push(n);escGrava(S,{pisteiros:S.quem.slice()});salva();if($("iQp").checked)padraoQ();render();setTimeout(function(){var e=$("iQn");if(e)e.focus()},0)}
   function padraoQ(){QUEM_PADRAO=quem().slice();try{localStorage.setItem("leiloinga-pisteiros",JSON.stringify(QUEM_PADRAO))}catch(e){}msg("Pisteiros salvos para os próximos leilões.","bom")}
   $("iQa").onclick=addQ;$("iQn").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();addQ()}};
   $("iQp").onchange=function(){if(this.checked)padraoQ()};
-  m.querySelectorAll("[data-rq]").forEach(function(b){b.onclick=function(){S.quem=quem().slice();S.quem.splice(+b.dataset.rq,1);salva();render()}});
+  m.querySelectorAll("[data-rq]").forEach(function(b){b.onclick=function(){S.quem=quem().slice();S.quem.splice(+b.dataset.rq,1);escGrava(S,{pisteiros:S.quem.slice()});salva();render()}});
   $("iCanc").onclick=function(){$("bCancel").click()};
   if($("iPdf"))$("iPdf").onclick=exportarPdf;if($("iPdfB"))$("iPdfB").onclick=function(){$("arqPdfB").click()};if($("iEnc"))$("iEnc").onclick=encerrarLeilao;if($("iTesteX"))$("iTesteX").onclick=apagaTeste;
   var lb=$("iLimpa");lb.onclick=function(){if(!arm){arm=true;lb.textContent="Toque de novo para limpar tudo";setTimeout(function(){arm=false;if(tab==="ini")render()},4000);return}guardaBackup(S);NV.forca=true;S.zerado=new Date().toISOString();S.st={};S.la={};S.qm={};S.doa={};S.cp={};S.cur=0;arm=false;salva();render();msg("Marcações e lances apagados.","bom")};
@@ -1205,7 +1217,8 @@ function verFoto(n,i){var fs=fotosLote(n);if(!fs.length)return;i=(i+fs.length)%f
   $("fvX").onclick=fechaMod;if($("fvA")){$("fvA").onclick=function(){verFoto(n,i-1)};$("fvP").onclick=function(){verFoto(n,i+1)}}}
 $("arqPdfB").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(f)pdfNaBoletaAtual(f)});
 $("arqPdf").addEventListener("change",function(e){var f=e.target.files[0];e.target.value="";if(f)anexarPdf(f)});
-window.addEventListener("storage",function(e){if(e.key==="fichas-lotes-v1"||e.key==="fichas-teste-v1"||e.key==="fichas-modo"){if(e.key!=="fichas-teste-v1")carregaProx().then(function(){if(tab==="ini")render()});garanteSessaoAdm(true).then(function(){sincLotes(false)})}});
+window.addEventListener("storage",function(e){if(e.key===KESC&&S&&S.fase!=="pos"&&aplicaEsc(S)){salva();render()}
+  if(e.key==="fichas-lotes-v1"||e.key==="fichas-teste-v1"||e.key==="fichas-modo"){if(e.key!=="fichas-teste-v1")carregaProx().then(function(){if(tab==="ini")render()});garanteSessaoAdm(true).then(function(){sincLotes(false)})}});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)garanteSessaoAdm(true).then(function(){if(S)sincLotes(false)})});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)sincLotes(false)});
 

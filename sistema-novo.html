@@ -236,6 +236,7 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
 .hj-prox span{opacity:.92;font-size:14px}.hj-prox div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .hj-prox.ok{background:var(--ink)}
 .hj-btn.peq{padding:7px 12px;min-height:36px;font-size:13.5px}
+.chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chs .ch{font:inherit;font-size:.86rem;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--bd,#cfd6dd);background:#fff;color:#1c2530;cursor:pointer}.chs .ch.on{background:#1f6f43;border-color:#1f6f43;color:#fff;font-weight:600}.chs .ch.conf{border-style:dashed}
 .rt-t{border:1.5px solid rgba(0,0,0,.18);background:#fff;color:var(--fg);border-radius:10px;padding:7px 12px;min-height:36px;font-weight:600;font-size:13.5px;cursor:pointer}
 .hj-prox .rt-t{border-color:rgba(255,255,255,.5);background:transparent;color:#fff}
 .rt-lista{padding:6px 16px 12px}
@@ -638,13 +639,18 @@ function avisoSite(L, S){
   return S.leilao.data === L.data ? '' : `O site dos produtores está com o leilão de ${esc(S.leilao.data)}, mas o escolhido no Lotes ADM é o de ${esc(L.data)}. Mande os lotes para o site.`;
 }
 let hojeBusy = false;
-const KROT = 'hoje-roteiro-v1';
+const KROT = 'hoje-roteiro-v1', KESC = 'leiloinga-escolhas-v1';
+const LEILOEIROS = ['Max Teddy', 'Tadeu', 'Chico'], PISTEIROS = ['Carlos', 'Piquiri', 'Cesar', 'Cezeta', 'Ivan'], PIST_FIXOS = ['Carlos', 'Piquiri'];
+const chaveEsc = L => L.teste ? 'teste' : isoDe(L.data);
+const escolhas = L => { const k = chaveEsc(L), E = jsonLS(KESC) || {}; return k ? (E[k] || {}) : {}; };
+function gravaEsc(L, patch){ const k = chaveEsc(L); if (!k) return; const E = jsonLS(KESC) || {}; E[k] = Object.assign(E[k] || {}, patch); try { localStorage.setItem(KESC, JSON.stringify(E)); } catch(e){} }
+const pistAtuais = L => { const e = escolhas(L); return (e.pisteiros && e.pisteiros.length) ? e.pisteiros : PIST_FIXOS; };
 const chaveRot = L => L.teste ? 'teste' : (L.data || 'sem-data');
 function tiques(L){ const t = jsonLS(KROT) || {}; return t[chaveRot(L)] || {}; }
 function trocaTique(L, id){ const t = jsonLS(KROT) || {}, k = chaveRot(L); t[k] = t[k] || {}; if (t[k][id]) delete t[k][id]; else t[k][id] = 1; try { localStorage.setItem(KROT, JSON.stringify(t)); } catch(e){} }
 /* o roteiro do leilão, na ordem em que as coisas acontecem. estado: ok (feito), pend (falta) ou na (não vale no teste) */
 function roteiro(L, B, S, conectado){
-  const T = tiques(L), site = S && S.ok, enc = !!(S && S.estado && S.estado.encerrado), teste = L.teste;
+  const T = tiques(L), E = escolhas(L), site = S && S.ok, enc = !!(S && S.estado && S.estado.encerrado), teste = L.teste;
   const noSite = site && !enc && S.leilao && S.leilao.data === L.data;
   const man = (id, fase, titulo, det, ir, rot) => ({id, fase, titulo, det, ir, rot, manual: true, estado: T[id] ? 'ok' : 'pend'});
   const aut = (id, fase, titulo, ok, detOk, detPend, ir, rot, na) => ({id, fase, titulo, ir, rot, estado: na ? 'na' : ok ? 'ok' : 'pend', det: na ? 'No teste o site não é mexido.' : ok ? detOk : detPend});
@@ -653,8 +659,10 @@ function roteiro(L, B, S, conectado){
   return [
     aut('escolher', 'Antes do leilão', 'Escolher o leilão', !!(L.data || teste), teste ? 'Leilão de teste' : L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase()), 'Escolha na barra “Leilão”, no topo do Lotes.', 'fichas', 'Escolher'),
     aut('nuvem', 'Antes do leilão', 'Conectar este aparelho à nuvem', conectado, 'Conectado.', 'Sem isso os lotes ficam só neste aparelho. O botão fica no topo do Lotes.', 'fichas', 'Conectar'),
-    man('leiloeiro', 'Antes do leilão', 'Escolher o leiloeiro', 'Combine quem vai ser o leiloeiro do dia.', 'comissao', 'Abrir comissão'),
-    man('pisteiros', 'Antes do leilão', 'Conferir os pisteiros', 'Boleta → Início do leilão: confira os nomes dos pisteiros.', 'boleta-ini', 'Abrir boleta'),
+    Object.assign(aut('leiloeiro', 'Antes do leilão', 'Escolher o leiloeiro', !!E.leiloeiro, 'Leiloeiro: ' + E.leiloeiro + '. A Boleta e a Comissão já usam.', (chaveEsc(L) ? 'Toque no nome do leiloeiro do dia.' : 'Primeiro escolha o leilão no Lotes.'), null, null),
+      {ctl: !chaveEsc(L) ? '' : LEILOEIROS.map(n => `<button type="button" class="ch${E.leiloeiro === n ? ' on' : ''}" data-leil="${esc(n)}">${esc(n)}</button>`).join('')}),
+    Object.assign(aut('pisteiros', 'Antes do leilão', 'Escolher os pisteiros', !!(E.pisteiros && E.pisteiros.length), 'Pisteiros: ' + (E.pisteiros || []).join(', ') + '. Já estão na Boleta.', (chaveEsc(L) ? 'Carlos e Piquiri já vêm marcados. Marque quem mais vai e toque em Confirmar.' : 'Primeiro escolha o leilão no Lotes.'), null, null),
+      {ctl: !chaveEsc(L) ? '' : PISTEIROS.map(n => `<button type="button" class="ch${pistAtuais(L).includes(n) ? ' on' : ''}" data-pis="${esc(n)}">${esc(n)}</button>`).join('') + `<button type="button" class="ch conf" data-pconf="1">${E.pisteiros ? 'Confirmado ✓' : 'Confirmar pisteiros'}</button>`}),
     man('pct', 'Antes do leilão', 'Conferir a comissão da cidade', 'Os percentuais do comprador e do vendedor desta cidade.', 'comissao', 'Abrir comissão'),
     aut('pdf', 'Antes do leilão', 'Enviar o PDF do sistema (lotes)', L.lotes > 0, L.lotes + ' lotes lançados.', 'Nenhum lote ainda: envie o PDF ou digite os lotes.', 'docfichas', 'Enviar PDF'),
     aut('duvida', 'Antes do leilão', 'Conferir os lotes com dúvida', L.lotes > 0 && L.duvidas === 0, 'Nenhum lote com dúvida.', L.lotes ? L.duvidas + ' lote(s) com dúvida: corrija na lista.' : 'Primeiro lance os lotes.', 'lotesfichas', 'Ver lotes'),
@@ -681,17 +689,17 @@ async function pintaHoje(forca){
     const cab = L.data || L.teste
       ? `<div><small>Leilão escolhido</small><b>${esc(L.teste ? 'Leilão de teste' : (L.data.slice(0,5) + ' · ' + L.nome.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase())))}</b></div>${L.teste ? '<span class="teste">🧪 NADA VAI PRO SITE</span>' : ''}`
       : `<div><small>Nenhum leilão escolhido</small><b>Escolha o leilão no Lotes</b></div>`;
-    const btn = x => `<button class="hj-btn peq" type="button" data-ir="${x.ir}">${esc(x.rot)}</button>`;
+    const btn = x => x.ir ? `<button class="hj-btn peq" type="button" data-ir="${x.ir}">${esc(x.rot)}</button>` : '';
     let fase = '', linhas = '';
     R.forEach(x => {
       if (x.fase !== fase){ fase = x.fase; linhas += `<h4 class="rt-f">${esc(fase)}</h4>`; }
       const e = x === prox ? 'prox' : x.estado;
       const ic = x.estado === 'ok' ? '✓' : x.estado === 'na' ? '–' : x === prox ? '▶' : '○';
       const tique = x.manual ? `<button class="rt-t" type="button" data-tick="${x.id}">${x.estado === 'ok' ? 'Desmarcar' : 'Já fiz'}</button>` : '';
-      linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small></div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
+      linhas += `<div class="rt ${e}"><i>${ic}</i><div class="rt-c"><b>${esc(x.titulo)}</b><small>${esc(x.det)}</small>${x.ctl ? `<div class="chs">${x.ctl}</div>` : ''}</div><div class="rt-b">${x.estado === 'ok' || x.estado === 'na' ? '' : btn(x)}${tique}</div></div>`;
     });
     const proxo = prox
-      ? `<div class="hj-prox"><small>Próximo passo · ${feitos} de ${R.length} feitos</small><b>${esc(prox.titulo)}</b><span>${esc(prox.det)}</span><div>${btn(prox)}${prox.manual ? `<button class="rt-t" type="button" data-tick="${prox.id}">Já fiz</button>` : ''}</div></div>`
+      ? `<div class="hj-prox"><small>Próximo passo · ${feitos} de ${R.length} feitos</small><b>${esc(prox.titulo)}</b><span>${esc(prox.det)}</span>${prox.ctl ? `<div class="chs">${prox.ctl}</div>` : ''}<div>${btn(prox)}${prox.manual ? `<button class="rt-t" type="button" data-tick="${prox.id}">Já fiz</button>` : ''}</div></div>`
       : `<div class="hj-prox ok"><small>${feitos} de ${R.length} feitos</small><b>Tudo feito neste leilão ✓</b></div>`;
     box.innerHTML = `<div class="hj-cab">${cab}<button type="button" id="hjAtu">Atualizar</button></div>${aviso ? `<div class="hj-aviso">${esc(aviso)}</div>` : ''}${proxo}<div class="hj-conf rt-lista">${linhas}</div>
 <div class="hj-mais"><button type="button" data-ir="agenda">Agenda de leilões</button><button type="button" data-ir="tempo">Previsão do tempo</button><button type="button" data-ir="propagandas">Propagandas</button></div>`;
@@ -702,10 +710,13 @@ async function pintaHoje(forca){
 }
 document.getElementById('hoje').addEventListener('click', e => {
   const b = e.target.closest('[data-ir]'); if (b) return ir(b.dataset.ir);
+  const lc = e.target.closest('[data-leil]'); if (lc){ const L = window.__hojeL || leilaoEscolhido(); gravaEsc(L, {leiloeiro: lc.dataset.leil}); pintaHoje(); return; }
+  const pc = e.target.closest('[data-pis]'); if (pc){ const L = window.__hojeL || leilaoEscolhido(), a = pistAtuais(L).slice(), n = pc.dataset.pis, i = a.indexOf(n); if (i >= 0) a.splice(i, 1); else a.push(n); gravaEsc(L, {pisteiros: PISTEIROS.filter(x => a.includes(x)).concat(a.filter(x => !PISTEIROS.includes(x)))}); pintaHoje(); return; }
+  const pf = e.target.closest('[data-pconf]'); if (pf){ const L = window.__hojeL || leilaoEscolhido(); gravaEsc(L, {pisteiros: pistAtuais(L).slice()}); pintaHoje(); return; }
   const tq = e.target.closest('[data-tick]'); if (tq){ trocaTique(window.__hojeL || leilaoEscolhido(), tq.dataset.tick); pintaHoje(); return; }
   if (e.target.closest('#hjAtu')){ e.target.closest('#hjAtu').textContent = 'Atualizando…'; pintaHoje(true); }
 });
-window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh|hoje-roteiro)/.test(e.key))) pintaHoje(); });
+window.addEventListener('storage', e => { if (atual === 'hoje' && (!e.key || /^(fichas-|leiloinga-boleta-v1|leiloinga-adm-gh|hoje-roteiro|leiloinga-escolhas)/.test(e.key))) pintaHoje(); });
 setInterval(() => { if (atual === 'hoje' && !document.hidden) pintaHoje(); }, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && atual === 'hoje') pintaHoje(); });
 
