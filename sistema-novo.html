@@ -663,7 +663,6 @@ function roteiro(L, B, S, conectado){
       {ctl: !chaveEsc(L) ? '' : LEILOEIROS.map(n => `<button type="button" class="ch${E.leiloeiro === n ? ' on' : ''}" data-leil="${esc(n)}">${esc(n)}</button>`).join('')}),
     Object.assign(aut('pisteiros', 'Antes do leilão', 'Escolher os pisteiros', !!(E.pisteiros && E.pisteiros.length), 'Pisteiros: ' + (E.pisteiros || []).join(', ') + '. Já estão na Boleta.', (chaveEsc(L) ? 'Carlos e Piquiri já vêm marcados. Marque quem mais vai e toque em Confirmar.' : 'Primeiro escolha o leilão no Lotes.'), null, null),
       {ctl: !chaveEsc(L) ? '' : PISTEIROS.map(n => `<button type="button" class="ch${pistAtuais(L).includes(n) ? ' on' : ''}" data-pis="${esc(n)}">${esc(n)}</button>`).join('') + `<button type="button" class="ch conf" data-pconf="1">${E.pisteiros ? 'Confirmado ✓' : 'Confirmar pisteiros'}</button>`}),
-    man('pct', 'Antes do leilão', 'Conferir a comissão da cidade', 'Os percentuais do comprador e do vendedor desta cidade.', 'comissao', 'Abrir comissão'),
     aut('pdf', 'Antes do leilão', 'Enviar o PDF do sistema (lotes)', L.lotes > 0, L.lotes + ' lotes lançados.', 'Nenhum lote ainda: envie o PDF ou digite os lotes.', 'docfichas', 'Enviar PDF'),
     aut('duvida', 'Antes do leilão', 'Conferir os lotes com dúvida', L.lotes > 0 && L.duvidas === 0, 'Nenhum lote com dúvida.', L.lotes ? L.duvidas + ' lote(s) com dúvida: corrija na lista.' : 'Primeiro lance os lotes.', 'lotesfichas', 'Ver lotes'),
     aut('fichas', 'Antes do leilão', 'Gerar as fichas em Word', L.lotes > 0 && L.feitas >= L.lotes, 'Todas as fichas foram feitas.', L.lotes ? L.feitas + ' de ' + L.lotes + ' fichas feitas.' : 'Primeiro lance os lotes.', 'lotesfichas', 'Gerar fichas'),
@@ -676,7 +675,7 @@ function roteiro(L, B, S, conectado){
     aut('siteEnc', 'No dia do leilão', 'Site dos produtores encerrado', enc, 'Site encerrado: mostra o próximo leilão.', aguarda || 'O “Encerrar leilão” já encerra o site. Confira na aba Site dos produtores.', 'lotes', 'Ver site', teste),
     man('compradores', 'Depois do leilão', 'Conferir compradores e doações', 'Pós-leilão: confira o comprador de cada lote e as doações.', 'pos', 'Abrir pós-leilão'),
     man('relatorio', 'Depois do leilão', 'Conferir o relatório por categoria', 'Faixas de peso, raça e médias.', 'relatorio', 'Abrir relatório'),
-    man('comfim', 'Depois do leilão', 'Conferir a comissão', 'Confira a divisão da comissão do leilão.', 'comissao', 'Abrir comissão'),
+    man('comfim', 'Depois do leilão', 'Conferir a comissão', 'Só depois do leilão: coloque os percentuais da cidade e confira a divisão.', 'comissao', 'Abrir comissão'),
   ];
 }
 async function pintaHoje(forca){
