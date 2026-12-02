@@ -152,6 +152,8 @@ body{font-family:"Poppins","Segoe UI",system-ui,sans-serif;font-size:14.5px}
 .bts,.tot{display:none!important}
 body:is([data-aba=pista],[data-aba=V],[data-aba=R]) .sel,body:not([data-aba=ini]) :is(#hero,#nuvemSt){display:none!important}
 body:not([data-aba=ini]) #bNovo{display:none}
+/* dentro do painel: um caminho só. Anexar PDF do leilão atual = Documentos/Início; atualizar lotes = botão do Início (a sincronização já é automática) */
+html.emb #rSinc{display:none!important}
 body[data-aba=cmp] .sel{display:none!important}
 .sel select{font-weight:600}
 /* barra fina da pista */
@@ -553,6 +555,7 @@ function ativar(){if(ehPos()&&(!DB.posAtual||!DB.pos[DB.posAtual])&&!POSESC.feit
 var S=null,L=[],tab="ini",arm=false,pend=null,PROX=null,AG=[];
 var ABAS=["ini","pista","V","R","rel","com","cmp"],EMB=/[?&]embed=1/.test(location.search);
 if(EMB)document.documentElement.classList.add("emb");
+if(EMB)document.documentElement.classList.add("emb");
 (function(){var h=location.hash.slice(1);if(ABAS.indexOf(h)>=0)tab=h})();
 var SEM=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 
@@ -895,7 +898,7 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
      '<td><select data-qm="'+x.l+'" aria-label="Pisteiro do lote '+z(x.l)+'"><option value="">—</option>'+quem().map(function(n){return '<option'+(S.qm[x.l]===n?" selected":"")+'>'+esc(n)+'</option>'}).join("")+'</select></td></tr>'});
   var F=[["todos","Todos"],["V","Vendidos"],["D","Doação"],["R","Retorno"],["F","Sem marcação"]];
   m.innerHTML='<div class="rel"><div class="relh"><div><h2>Relatório pós-leilão</h2><p>'+esc(titulo(S))+(c.cidade?' · '+esc(c.cidade):'')+' · '+L.length+' lotes</p></div>'+
-   '<div class="relb"><button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>'+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button></div></div>'+
+   '<div class="relb">'+(S.fase==="pos"?'<button class="bt" id="rAnexa" type="button">📄 Anexar PDF</button>':'')+(S.fase==="pos"?'':'<button class="bt" id="rSinc" type="button">↻ Puxar correções do Lotes ADM</button>')+'<button class="bt" id="rCopy" type="button">Copiar resumo</button><button class="bt" id="rCsv" type="button">Planilha (CSV)</button><button class="bt" id="rPdf" type="button">Exportar PDF</button><button class="bt pri" id="rGh" type="button">Salvar no GitHub</button></div></div>'+
    '<div class="kp">'+
     '<div>Faturamento bruto<b>'+brl(K.bruto)+'</b><small>'+K.cab+' cabeças vendidas</small></div>'+
     '<div>Vendidos<b>'+ct.V.length+' de '+L.length+'</b><small>lotes</small></div>'+
@@ -914,7 +917,7 @@ function relatorio(m){$("pos").textContent="";var graf=GRF.ver==="graficos"&&tem
   if(!FOTOS.dia||FOTOS.dia!==S.data)carregaFotos(S.data);
   if(graf){graficosRel();if(RF.gy!=null)window.scrollTo(0,RF.gy)}else ligaTabela(m,st0);
   if($("rCom"))$("rCom").onclick=function(){tab="com";marcaTab();render()};
-  if($("rSinc"))$("rSinc").onclick=function(){sincLotes(true)};$("rAnexa").onclick=function(){$("arqPdf").click()};
+  if($("rSinc"))$("rSinc").onclick=function(){sincLotes(true)};if($("rAnexa"))$("rAnexa").onclick=function(){$("arqPdf").click()};
   $("rPdf").onclick=exportarPdf;$("rGh").onclick=function(){salvarGh(this)};
   $("rCopy").onclick=function(){copiaTxt(resumoTxt(),"Resumo copiado. Cole no WhatsApp.")};
   $("rCsv").onclick=baixaCsv;
