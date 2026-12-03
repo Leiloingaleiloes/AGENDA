@@ -22,7 +22,7 @@ const sessao=()=>({id:'a',data:'2026-01-10',com:{comp:7.77},st:{1:'V',2:'R',4:'V
 test('so vendidos, doacao entra, sem comissao',()=>{
   const r=G.registros(sessao(),{});
   assert.deepEqual(r.map(x=>x.lote),[1,4]);
-  assert.deepEqual(r[0],{leilao:'a',data:'2026-01-10',lote:1,ordem:1,q:10,sexo:'M',raca:'½ ANGUS',grupo:'C',idade:'12',cat:'novilho',faixa:'200',peso:200,lance:10,vendedor:null,comprador:null,pisteiro:'Ana'});
+  assert.deepEqual(r[0],{leilao:'a',data:'2026-01-10',lote:1,ordem:1,q:10,sexo:'M',raca:'½ ANGUS',grupo:'C',idade:'12',cat:'bezerro',faixa:'200',peso:200,lance:10,vendedor:null,comprador:null,pisteiro:'Ana'});
   assert.equal(r[1].lance,null);
   assert.ok(!JSON.stringify(r).includes('7.77'));
 });
@@ -104,10 +104,12 @@ test('configuracao estragada',()=>{
   assert.equal(G.normalizaCfg({dim:'sexo',medida:'rkg',tipo:'linha'}).tipo,'linha');
   assert.equal(G.normalizaCfg({dim:'lote',medida:'rkg',tipo:'linha'}).tipo,'barras');
 });
-test('categoria pelo nome do gado: novilho ate 12, garrote ate 36, boi/vaca acima',()=>{
-  assert.equal(G.categoria('06/12 M','M'),'novilho');
-  assert.equal(G.categoria('12 A 24 M','F'),'garrota');
-  assert.equal(G.categoria('24/30 M','M'),'garrote');
+test('categoria pelo nome do gado: bezerro ate 12, garrote/novilha ate 24, boi/vaca acima',()=>{
+  assert.equal(G.categoria('06/12 M','M'),'bezerro');
+  assert.equal(G.categoria('06/12 M','F'),'bezerra');
+  assert.equal(G.categoria('12 A 24 M','F'),'novilha');
+  assert.equal(G.categoria('12 A 24 M','M'),'garrote');
+  assert.equal(G.categoria('24/30 M','M'),'boi');
   assert.equal(G.categoria('+36 M','M'),'boi');
   assert.equal(G.categoria('48 MESES','F'),'vaca');
   assert.equal(G.categoria('','M'),null);
