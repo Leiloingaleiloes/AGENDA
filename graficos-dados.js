@@ -34,12 +34,12 @@ function grupoIdade(txt){
   return m<=12?"12":m<=18?"18":m<=24?"24":"+24";
 }
 
-/* categoria pelo nome que o Rafael usa: até 12 meses novilho(a), até 36 garrote(a), acima disso boi / vaca (maior idade registrada) */
+/* categoria pelo nome que o Rafael usa: até 12 meses bezerro(a); 12 a 24 garrote (macho) ou novilha (fêmea); acima de 24 boi/touro ou vaca (maior idade registrada) */
 function categoria(txt,sexo){
   var s=String(txt==null?"":txt).trim(),n=(s.match(/\d+/g)||[]).map(Number);
   if(!n.length||(sexo!=="M"&&sexo!=="F"))return null;
   var m=Math.max.apply(null,n)+(s.charAt(0)==="+"?1:0),f=sexo==="F";
-  return m<=12?(f?"novilha":"novilho"):m<=36?(f?"garrota":"garrote"):(f?"vaca":"boi");
+  return m<=12?(f?"bezerra":"bezerro"):m<=24?(f?"novilha":"garrote"):(f?"vaca":"boi");
 }
 
 /* ---------- um registro por lote VENDIDO (doação entra); nada de comissão ---------- */
@@ -65,9 +65,9 @@ var NOMES={
   sexo:{M:"Macho",F:"Fêmea"},
   faixa:{"200":"Até 200 kg","250":"200/250 kg","300":"250/300 kg","+300":"+300 kg"},
   idade:{"12":"Até 12 meses","18":"12 a 18 meses","24":"18 a 24 meses","+24":"Mais de 24 meses"},
-  cat:{novilho:"Novilho (até 12 m)",novilha:"Novilha (até 12 m)",garrote:"Garrote (12 a 36 m)",garrota:"Garrota (12 a 36 m)",boi:"Boi (+36 m)",vaca:"Vaca (+36 m)"}
+  cat:{bezerro:"Bezerro (até 12 m)",bezerra:"Bezerra (até 12 m)",garrote:"Garrote (12 a 24 m)",novilha:"Novilha (12 a 24 m)",boi:"Boi/touro (+24 m)",vaca:"Vaca (+24 m)"}
 };
-var ORDEM={grupo:["B","C","X"],sexo:["M","F"],faixa:["200","250","300","+300"],idade:["12","18","24","+24"],cat:["novilho","novilha","garrote","garrota","boi","vaca"]};
+var ORDEM={grupo:["B","C","X"],sexo:["M","F"],faixa:["200","250","300","+300"],idade:["12","18","24","+24"],cat:["bezerro","bezerra","garrote","novilha","boi","vaca"]};
 function ddmm(d){var m=/^\d{4}-(\d{2})-(\d{2})/.exec(d||"");return m?m[2]+"/"+m[1]:"";}
 function variosLeiloes(regs){return regs.some(function(r){return r.leilao!==regs[0].leilao;});}
 /* {chave,rotulo} do lote na dimensão, ou null se o dado não foi preenchido */

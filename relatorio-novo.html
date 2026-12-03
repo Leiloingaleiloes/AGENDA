@@ -518,7 +518,7 @@ html.emb .fltBtn small{font-weight:500;color:#5D675F}
     <section class="card" id="p-quadro" role="tabpanel" hidden>
       <h2>Peso × categoria</h2>
       <div class="tw"><table class="quadro" id="quadroPC"></table></div>
-      <p class="dica">R$/kg médio dos lotes vendidos: linhas = faixa de peso, colunas = novilho (até 12 meses), garrote (até 36) e boi/vaca (acima). Verde = melhor valor do quadro. Toque numa célula para ver os lotes. A idade vem da ficha do lote.</p>
+      <p class="dica">R$/kg médio dos lotes vendidos: linhas = faixa de peso, colunas = bezerro(a) (até 12 meses), garrote/novilha (12 a 24) e boi, touro/vaca (acima de 24). Verde = melhor valor do quadro. Toque numa célula para ver os lotes. A idade vem da ficha do lote.</p>
       <h2 style="margin-top:22px">Quadro por categoria</h2>
       <div class="tw"><table class="quadro" id="quadro"></table></div>
       <p class="dica">Só as categorias da seleção de cima. Em cada uma: R$/kg (quando tem lance), peso médio e cabeças. Toque num número para ver os lotes.</p>
@@ -1265,9 +1265,9 @@ $("medSep").addEventListener("change",function(){R.medSep=this.checked;mudou();}
 $("medCopiar").addEventListener("click",function(){copiar(textoMedias());});
 $("medZap").addEventListener("click",function(){window.open("https://wa.me/?text="+encodeURIComponent(textoMedias()),"_blank","noopener");});
 
-/* categoria pela idade da ficha (até 12 meses novilho, até 36 garrote, depois boi/vaca) */
-function catIdade(l){var n=String(l.idade==null?"":l.idade).match(/\d+/g);if(!n)return "sem";var m=Math.max.apply(null,n.map(Number))+(String(l.idade).trim().charAt(0)==="+"?1:0);return m<=12?"novilho":m<=36?"garrote":"boi";}
-var CATID=[{k:"novilho",t:"Novilho"},{k:"garrote",t:"Garrote"},{k:"boi",t:"Boi/vaca"},{k:"sem",t:"Sem idade"}];
+/* categoria pela idade da ficha (até 12 meses bezerro(a), até 24 garrote/novilha, depois boi/touro/vaca) */
+function catIdade(l){var n=String(l.idade==null?"":l.idade).match(/\d+/g);if(!n)return "sem";var m=Math.max.apply(null,n.map(Number))+(String(l.idade).trim().charAt(0)==="+"?1:0);return m<=12?"bezerro":m<=24?"garrote":"boi";}
+var CATID=[{k:"bezerro",t:"Bezerro(a)"},{k:"garrote",t:"Garrote / novilha"},{k:"boi",t:"Boi, touro / vaca"},{k:"sem",t:"Sem idade"}];
 function renderQuadroPC(){
   var t=$("quadroPC");if(!t)return;t.textContent="";
   var val=R.lotes.filter(entra),fs=FAIXAS.filter(function(f){return R.sel.peso.indexOf(f.k)>=0;});
