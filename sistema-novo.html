@@ -359,6 +359,16 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
   html.publico .bar,html.publico .sheet,html.publico .scrimb{display:none!important}
   html.publico .main{height:100svh}
 }
+/* tablet em pé: barra de baixo e folha com botões maiores */
+@media (min-width:600px) and (max-width:860px){
+  :root{--bar:calc(92px + env(safe-area-inset-bottom,0px))}
+  .bar button{min-height:92px;font-size:17px;gap:6px}
+  .bar button svg{width:34px;height:34px}
+  .sheet h3{font-size:17px}
+  .sheet button{min-height:68px}
+  .sheet button b{font-size:18px}.sheet button small{font-size:14.5px}
+  .sheet button svg{width:28px;height:28px}
+}
 html,body{overscroll-behavior:none;overflow-x:hidden}
 body{touch-action:manipulation}
 </style>
