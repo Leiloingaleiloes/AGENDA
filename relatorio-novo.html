@@ -238,6 +238,36 @@ table.quadro{width:100%;border-collapse:separate;border-spacing:0;min-width:640p
 td.tc .cel{background:var(--surface-2)}
 td.tc .cel.in{background:var(--accent-soft)}
 .dica{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+/* quadro por categoria do gado: linhas que se marcam com um toque */
+.qpc{display:grid;gap:0}
+.qpc .qh{display:grid;grid-template-columns:34px minmax(0,1fr) 74px 62px 52px 52px;gap:4px;padding:6px 4px;font:600 .68rem/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);border-bottom:2px solid var(--fg);align-items:end}
+.qpc .qh span:nth-child(n+3){text-align:right}
+.qpc .qrow{display:grid;grid-template-columns:34px minmax(0,1fr) 74px 62px 52px 52px;gap:4px;align-items:center;width:100%;min-height:52px;padding:4px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.qpc .qrow.cab{background:var(--surface-2);border-bottom:1px solid #B9C4BC;margin-top:10px;border-radius:8px 8px 0 0;min-height:56px}
+.qpc .qrow.cab .qn{font:700 1.15rem/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
+.qpc .qrow.cab .qn small{display:block;font:500 .72rem var(--f-body);text-transform:none;letter-spacing:0;color:var(--muted)}
+.qpc .qrow .qn{font:600 1rem/1.2 var(--f-body)}
+.qpc .qrow .qn.qf{padding-left:12px;white-space:nowrap}
+.qpc .qrow .qv{text-align:right;font-size:.9rem}
+.qpc .qrow .qv.rs{font:700 1rem var(--f-display);color:var(--ouro)}
+.qpc .qrow .qk{width:26px;height:26px;border:2px solid #9AA59D;border-radius:7px;display:grid;place-items:center;font:700 .95rem/1 var(--f-body);color:#fff;background:#fff}
+.qpc .qrow.marc{background:var(--ouro-soft)}
+.qpc .qrow.marc .qk{background:var(--ouro);border-color:var(--ouro)}
+.qpc .qrow.best .qv.rs{color:#1E8A43;text-decoration:underline}
+.qpc .qver{justify-self:end;min-height:40px;width:100%;padding:0;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);font:600 .8rem var(--f-body);cursor:pointer;color:var(--accent)}
+.cel.marc{background:var(--ouro-soft)!important;border-color:var(--ouro)!important;box-shadow:inset 0 0 0 1.5px var(--ouro)}
+.qbar{position:sticky;bottom:8px;z-index:6;margin-top:14px;background:var(--fg);color:#fff;border-radius:14px;padding:10px 12px;display:grid;gap:8px;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+.qbar[hidden]{display:none}
+.qbar .qt{font:700 1.5rem/1 var(--f-display);color:#FFD66B;font-variant-numeric:tabular-nums}
+.qbar .qs{font-size:.84rem;opacity:.92}
+.qbar .qa{display:flex;gap:8px;flex-wrap:wrap}
+.qbar .qa button{min-height:42px;padding:0 14px;border-radius:10px;border:0;font:700 .9rem var(--f-body);cursor:pointer}
+.qbar .qa .a{background:#FFD66B;color:#2A2000}.qbar .qa .b{background:rgba(255,255,255,.16);color:#fff}
+@media (max-width:640px){
+  .qpc .qh,.qpc .qrow{grid-template-columns:28px minmax(0,1fr) 50px 54px 30px 42px;gap:3px}
+  .qpc .qrow .qv{font-size:.78rem;white-space:nowrap}.qpc .qrow .qv.rs{font-size:.88rem}.qpc .qrow .qn{font-size:.88rem}.qpc .qrow.cab .qn{font-size:1rem}
+  .qpc .qh{font-size:.58rem;letter-spacing:.02em}
+}
 @media (max-width:640px){
   table.quadro{min-width:0;table-layout:fixed}
   .quadro th:first-child{width:29%}
@@ -517,11 +547,12 @@ html.emb .fltBtn small{font-weight:500;color:#5D675F}
 
     <section class="card" id="p-quadro" role="tabpanel" hidden>
       <h2>Peso × categoria</h2>
-      <div class="tw"><table class="quadro" id="quadroPC"></table></div>
-      <p class="dica">R$/kg médio dos lotes vendidos: linhas = faixa de peso, colunas = bezerro(a) (até 12 meses), garrote/novilha (12 a 24) e boi, touro/vaca (acima de 24). Verde = melhor valor do quadro. Toque numa célula para ver os lotes. A idade vem da ficha do lote.</p>
+      <div class="qpc" id="quadroPC"></div>
+      <p class="dica">Cada categoria (bezerro, garrote, boi... e as fêmeas) mostra só as faixas de peso que existem de verdade, de 50 em 50 kg. <b>Toque numa linha para marcar</b> (toque de novo para desmarcar) e a soma das marcadas aparece na barra de baixo. O botão "Ver" abre os lotes daquela linha. Verde = melhor R$/kg. A idade vem da ficha do lote.</p>
       <h2 style="margin-top:22px">Quadro por categoria</h2>
       <div class="tw"><table class="quadro" id="quadro"></table></div>
-      <p class="dica">Só as categorias da seleção de cima. Em cada uma: R$/kg (quando tem lance), peso médio e cabeças. Toque num número para ver os lotes.</p>
+      <p class="dica">Só as categorias da seleção de cima. Em cada uma: R$/kg (quando tem lance), peso médio e cabeças. Toque num número para marcar (ele fica com borda dourada) e veja a soma na barra de baixo.</p>
+      <div class="qbar" id="qbar" hidden></div>
     </section>
 
     <section class="card" id="p-lotes" role="tabpanel" hidden>
@@ -969,7 +1000,9 @@ function frase(){
 }
 
 /* ---------- tela ---------- */
+var QID=null;
 function mostrar(){
+  if(R&&R.id!==QID){QID=R.id;QSEL=[];}
   $("semPdf").hidden=!!R;$("comPdf").hidden=!R;$("barra").hidden=!R;
   if(!R)return;
   if(!R.la)R.la={};if(!R.st)R.st={};if(!R.fora)R.fora={};if(!R.cat)R.cat={};if(!R.fxm)R.fxm={};
@@ -1006,7 +1039,7 @@ function render(){
   document.querySelectorAll("[data-todos]").forEach(function(b){var g=b.dataset.todos;b.textContent=R.sel[g].length>=L[g].length?"Limpar":"Todos";});
   var tudo=R.sel.peso.length===4&&R.sel.raca.length===2&&R.sel.sexo.length===2&&R.sel.tipo.length>=L.tipo.length;
   $("tudo").textContent=tudo?"Somando tudo ✓":"Somar tudo";
-  renderSoma();renderComp();renderMedias();renderFotos();renderCategorias();renderCategoria();renderQuadro();renderQuadroPC();renderLotes();renderRacas();renderAvisos();mostrarAba();if(FICHA!=null)desenhaFicha();
+  renderSoma();renderComp();renderMedias();renderFotos();renderCategorias();renderCategoria();renderQuadro();renderQuadroPC();renderQbar();renderLotes();renderRacas();renderAvisos();mostrarAba();if(FICHA!=null)desenhaFicha();
 }
 function renderSoma(){
   var box=$("soma");box.textContent="";
@@ -1141,6 +1174,8 @@ function lotesDoDestino(dest,raca){
     if(!passaFiltros(l))return false;
     if(raca&&grupoDe(l.raca)!==raca)return false;
     if(dest==="fora")return tirado(l);
+    if(dest==="qsel")return qTemLote(l);
+    if(dest.indexOf("cb:")===0){var z=dest.split(":");return !catDe(l)&&catGado(l)===z[1]&&(z[2]==="*"||banda50(l.peso)===+z[2]);}
     if(dest.indexOf("esp:")===0)return catDe(l)===dest.slice(4);
     if(dest.indexOf("pc:")===0){var q=dest.split(":");return !catDe(l)&&faixaDe(l)===q[1]&&catIdade(l)===q[2];}
     var p=dest.split(":");return l.sexo===p[1]&&!catDe(l)&&faixaDe(l)===p[2];
@@ -1267,22 +1302,75 @@ $("medZap").addEventListener("click",function(){window.open("https://wa.me/?text
 
 /* categoria pela idade da ficha (até 12 meses bezerro(a), até 24 garrote/novilha, depois boi/touro/vaca) */
 function catIdade(l){var n=String(l.idade==null?"":l.idade).match(/\d+/g);if(!n)return "sem";var m=Math.max.apply(null,n.map(Number))+(String(l.idade).trim().charAt(0)==="+"?1:0);return m<=12?"bezerro":m<=24?"garrote":"boi";}
-var CATID=[{k:"bezerro",t:"Bezerro(a)"},{k:"garrote",t:"Garrote / novilha"},{k:"boi",t:"Boi, touro / vaca"},{k:"sem",t:"Sem idade"}];
+/* categoria do gado pela idade e pelo sexo: bezerro/bezerra, garrote/novilha, boi-touro/vaca */
+var CATG=[
+  {k:"M-bezerro",t:"Bezerro",s:"machos · até 12 m"},{k:"F-bezerro",t:"Bezerra",s:"fêmeas · até 12 m"},
+  {k:"M-garrote",t:"Garrote",s:"machos · 12 a 24 m"},{k:"F-garrote",t:"Novilha",s:"fêmeas · 12 a 24 m"},
+  {k:"M-boi",t:"Boi / touro",s:"machos · +24 m"},{k:"F-boi",t:"Vaca",s:"fêmeas · +24 m"},
+  {k:"M-sem",t:"Machos sem idade",s:"a ficha não traz a idade"},{k:"F-sem",t:"Fêmeas sem idade",s:"a ficha não traz a idade"}
+];
+function catGado(l){return l.sexo+"-"+catIdade(l);}
+function banda50(p){return Math.ceil(p/50)*50-50;}
+/* marcados no quadro (só na tela, não grava): {d:destino, r:raça} */
+var QSEL=[];
+function qKey(d,r){return d+"|"+(r||"");}
+function qIdx(d,r){var k=qKey(d,r);return QSEL.findIndex(function(x){return qKey(x.d,x.r)===k;});}
+function qAlt(ds){ /* ds: lista de {d,r}; se todos já estão marcados, desmarca todos; senão marca todos */
+  var todos=ds.every(function(x){return qIdx(x.d,x.r)>=0;});
+  ds.forEach(function(x){var i=qIdx(x.d,x.r);if(todos){if(i>=0)QSEL.splice(i,1);}else if(i<0)QSEL.push({d:x.d,r:x.r});});
+  renderQuadroPC();renderQuadro();renderQbar();
+}
+function qTemLote(l){return QSEL.some(function(x){return lotesDoDestinoUm(x.d,x.r).indexOf(l)>=0;});}
+function lotesDoDestinoUm(d,r){return R.lotes.filter(function(l){
+  if(!passaFiltros(l))return false;if(r&&grupoDe(l.raca)!==r)return false;
+  if(d==="fora")return tirado(l);
+  if(d.indexOf("esp:")===0)return catDe(l)===d.slice(4);
+  if(d.indexOf("cb:")===0){var z=d.split(":");return !catDe(l)&&catGado(l)===z[1]&&(z[2]==="*"||banda50(l.peso)===+z[2]);}
+  var p=d.split(":");return l.sexo===p[1]&&!catDe(l)&&faixaDe(l)===p[2];});}
+function lotesMarcados(){var m=[];R.lotes.forEach(function(l){if(passaFiltros(l)&&QSEL.some(function(x){return lotesDoDestinoUm(x.d,x.r).indexOf(l)>=0;}))m.push(l);});return m;}
+function renderQbar(){
+  var bx=$("qbar");if(!bx)return;bx.textContent="";
+  if(!QSEL.length||!R){bx.hidden=true;return;}
+  var ls=lotesMarcados().filter(function(l){return !tirado(l);}),q=soma(ls);
+  bx.hidden=false;
+  bx.append(el("span","qt",q.rk!=null?"R$ "+f2(q.rk)+"/kg":(q.c?"sem lance":"nada na soma")));
+  bx.append(el("span","qs",QSEL.length+(QSEL.length>1?" marcados":" marcado")+" · "+q.c+" cab. em "+q.n+(q.n===1?" lote":" lotes")+(q.c?" · "+kg(q.m)+" kg de média":"")+(q.cv?" · vendidos "+q.cv+" cab. = "+brl0(q.fat):"")));
+  var a=el("div","qa"),v=el("button","a","Ver lotes");v.type="button";v.addEventListener("click",function(){abrirCategoria("Marcados no quadro","qsel","");});
+  var c=el("button","b","Limpar marcas");c.type="button";c.addEventListener("click",function(){QSEL=[];renderQuadroPC();renderQuadro();renderQbar();});
+  a.append(v,c);bx.append(a);
+}
 function renderQuadroPC(){
   var t=$("quadroPC");if(!t)return;t.textContent="";
-  var val=R.lotes.filter(entra),fs=FAIXAS.filter(function(f){return R.sel.peso.indexOf(f.k)>=0;});
-  var cols=CATID.filter(function(c){return c.k!=="sem"||val.some(function(l){return !catDe(l)&&catIdade(l)==="sem";});});
-  var th=el("tr");th.append(el("th",null,"Peso médio"));cols.forEach(function(c){th.append(el("th",null,c.t));});
-  var thead=el("thead");thead.append(th);t.append(thead);var tb=el("tbody");t.append(tb);
-  var best=-1,cel={};
-  fs.forEach(function(f){cols.forEach(function(c){var ls=val.filter(function(l){return !catDe(l)&&faixaDe(l)===f.k&&catIdade(l)===c.k;}),s=soma(ls);cel[f.k+"|"+c.k]={ls:ls,s:s};if(s.c&&s.rk!=null&&s.rk>best)best=s.rk;});});
-  fs.forEach(function(f){var tr=el("tr"),tc=el("td","cat");tc.append(el("b",null,f.t+" kg"));tr.append(tc);
-    cols.forEach(function(c){var o=cel[f.k+"|"+c.k],s=o.s,b=el("button","cel"+(s.c?" in":" zero")+(s.c&&s.rk!=null&&s.rk===best?" best":""));b.type="button";
-      if(s.c){b.append(el("span","rs",s.rk!=null?"R$ "+f2(s.rk):"sem lance"));b.append(el("span",null,s.c+" cab."));b.addEventListener("click",function(){abrirCategoria(f.t+" kg · "+c.t.toLowerCase(),"pc:"+f.k+":"+c.k,"");});}
-      else{b.append(el("b",null,"–"));b.disabled=true;}
-      var td=el("td");td.append(b);tr.append(td);});
-    tb.append(tr);});
-  if(!fs.length||!cols.length)t.append(el("caption",null,"Nenhum lote nesta seleção."));
+  var val=R.lotes.filter(entra).filter(function(l){return !catDe(l);});
+  var h=el("div","qh");["","Categoria · peso","R$/kg","Peso","Cab.",""].forEach(function(x){h.append(el("span",null,x));});t.append(h);
+  var best=-1,grupos=[];
+  CATG.forEach(function(c){
+    var ls=val.filter(function(l){return catGado(l)===c.k;});if(!ls.length)return;
+    var bandas={};ls.forEach(function(l){var b=banda50(l.peso);(bandas[b]=bandas[b]||[]).push(l);});
+    var bs=Object.keys(bandas).map(Number).sort(function(x,y){return x-y;}).map(function(b){var q=soma(bandas[b]);if(q.c&&q.rk!=null&&q.rk>best)best=q.rk;return {b:b,ls:bandas[b],q:q};});
+    grupos.push({c:c,ls:ls,q:soma(ls),bs:bs});
+  });
+  if(!grupos.length){t.append(el("p","muted","Nenhum lote nesta seleção."));return;}
+  function linha(cls,nome,sub,q,ds,dver,titver,ehBest){
+    var marc=ds.every(function(x){return qIdx(x.d,x.r)>=0;});
+    var r=el("div","qrow "+cls+(marc?" marc":"")+(ehBest?" best":""));r.setAttribute("role","button");r.tabIndex=0;r.setAttribute("aria-pressed",marc?"true":"false");
+    var k=el("span","qk",marc?"✓":"");
+    var n=el("span","qn"+(cls==="cab"?"":" qf"),nome);if(sub)n.append(el("small",null,sub));
+    r.append(k,n,el("span","qv rs",q.rk!=null?f2(q.rk):(q.c?"s/ lance":"–")),el("span","qv",kg(q.m)+" kg"),el("span","qv",String(q.c)));
+    var vb=el("button","qver","Ver");vb.type="button";vb.setAttribute("aria-label","Ver os lotes: "+titver);
+    vb.addEventListener("click",function(e){e.stopPropagation();abrirCategoria(titver,dver,"");});
+    r.append(vb);
+    function alt(){qAlt(ds);}
+    r.addEventListener("click",alt);r.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();alt();}});
+    t.append(r);
+  }
+  grupos.forEach(function(g){
+    var todas=g.bs.map(function(x){return {d:"cb:"+g.c.k+":"+x.b,r:""};});
+    linha("cab",g.c.t,g.c.s,g.q,todas,"cb:"+g.c.k+":*",g.c.t,false);
+    g.bs.forEach(function(x){
+      linha("qfx",x.b+"–"+(x.b+50)+" kg",null,x.q,[{d:"cb:"+g.c.k+":"+x.b,r:""}],"cb:"+g.c.k+":"+x.b,g.c.t+" · "+x.b+" a "+(x.b+50)+" kg",x.q.rk!=null&&x.q.rk===best);
+    });
+  });
 }
 function renderQuadro(){
   var t=$("quadro");t.textContent="";
@@ -1298,7 +1386,7 @@ function renderQuadro(){
       if(s.rk!=null)b.append(el("span","rs","R$ "+f2(s.rk)));
       var bb=el("b",null,kg(s.m));bb.append(el("small",null," kg"));b.append(bb);
       b.append(el("span",null,s.c+" cab."));
-      if(dest){b.setAttribute("aria-label",titulo+": ver os lotes");b.addEventListener("click",function(){abrirCategoria(titulo,dest,raca);});}
+      if(dest){b.setAttribute("aria-label",titulo+": marcar para somar");if(qIdx(dest,raca||"")>=0)b.classList.add("marc");b.addEventListener("click",function(){qAlt([{d:dest,r:raca||""}]);});}
       else b.style.cursor="default";
     }else{b.append(el("b",null,"–"));b.disabled=true;}
     var td=el("td");td.append(b);return td;
@@ -1400,6 +1488,38 @@ function mostrarAba(){
   ["medias","fotos","cats","quadro","lotes","racas","conf"].forEach(function(a){$("p-"+a).hidden=a!==ABA;});
 }
 document.querySelectorAll(".abas [data-aba]").forEach(function(b){b.addEventListener("click",function(){ABA=b.dataset.aba;mostrarAba();});});
+/* passar o dedo: da esquerda para a direita volta, da direita para a esquerda avança (abas, lista de lotes e foto grande) */
+var ORDEM_ABAS=["medias","fotos","cats","quadro","lotes","racas","conf"];
+function irAba(d){
+  var i=ORDEM_ABAS.indexOf(ABA)+d;if(i<0||i>=ORDEM_ABAS.length)return;
+  ABA=ORDEM_ABAS[i];mostrarAba();
+  var b=document.querySelector('.abas [data-aba="'+ABA+'"]'),nav=b&&b.parentNode;
+  if(b&&nav&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2;
+  var top=document.querySelector(".abas");if(top&&top.getBoundingClientRect().top<0)window.scrollTo(0,top.getBoundingClientRect().top+window.pageYOffset-8);
+}
+function passarFicha(d){var lst=ordemFicha(),k=lst.findIndex(function(x){return x.lote===FICHA;});if(k<0||!lst.length)return;FICHA=lst[(k+d+lst.length)%lst.length].lote;FICHA_I=0;desenhaFicha();}
+(function(){
+  var t0=null;
+  /* se o dedo começou numa tabela que rola para o lado, só vale o gesto se a tabela não andou (já estava na ponta) */
+  function rolavel(n){while(n&&n!==document.body){if(n.nodeType===1){var cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowX)&&n.scrollWidth>n.clientWidth+2)return n;}n=n.parentNode;}return null;}
+  document.addEventListener("touchstart",function(e){
+    t0=null;if(e.touches.length!==1)return;var t=e.touches[0],a=e.target;
+    if(t.clientX<24||t.clientX>window.innerWidth-24)return;
+    if(a.closest&&a.closest("input,select,textarea,.menulote,.cpan,#modal,.lchip"))return;
+    var sc=rolavel(a);
+    t0={x:t.clientX,y:t.clientY,t:Date.now(),sc:sc,sl:sc?sc.scrollLeft:0};
+  },{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(!t0)return;var t=e.changedTouches[0],dx=t.clientX-t0.x,dy=t.clientY-t0.y,dt=Date.now()-t0.t,moveu=t0.sc&&Math.abs(t0.sc.scrollLeft-t0.sl)>1;t0=null;
+    if(moveu||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.55||dt>900)return;
+    var d=dx>0?-1:1; /* dedo para a direita = volta (-1); para a esquerda = avança (+1) */
+    if(FICHA!=null){passarFicha(d);return;}
+    if(!$("catModal").hidden){if(d<0)fecharCategoria();return;}
+    if(!$("cpan").hidden||!$("modal").hidden)return;
+    if(R)irAba(d);
+  },{passive:true});
+  document.addEventListener("touchcancel",function(){t0=null;},{passive:true});
+})();
 $("fltBtn").addEventListener("click",function(){var o=document.documentElement.classList.toggle("fltOpen");$("fltTx").textContent=o?"esconder ▴":"mostrar ▾";});
 $("tudo").addEventListener("click",function(){R.sel=selTudo();mudou();});
 
