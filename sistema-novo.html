@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><script src="trava.js?v=2"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
-<meta name="apple-mobile-web-app-capable" content="no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Leiloingá">
 <title>Leiloingá · Sistema (teste)</title>
@@ -74,7 +75,7 @@ button{font:inherit;color:inherit}a{color:inherit}
 
 /* ---------- área principal ---------- */
 .main{display:flex;flex-direction:column;height:100svh;overflow:hidden}
-.top{height:calc(var(--top) + env(safe-area-inset-top,0px));flex:none;display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top,0px) 20px 0;background:var(--surface);border-bottom:1px solid var(--line);position:relative}
+.top{height:var(--top);flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line);position:relative}
 html{background:#fff}
 .ttl{flex:1;min-width:0;line-height:1.15}
 .ttl b{display:block;font:600 21px var(--f-display);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -178,7 +179,7 @@ html{background:#fff}
   .app.mini .grp{font-size:11px;padding:18px 12px 8px;border:0;margin:0}
   #mini{display:none}
   .burger{display:inline-flex!important}
-  .top{padding:env(safe-area-inset-top,0px) 12px 0}
+  .top{padding:0 12px}
   .btn .t{display:none}
   #v-inicio{overflow-y:auto}
   .car{position:relative;inset:auto;min-height:100%;display:grid;grid-template-rows:auto auto}
@@ -362,6 +363,8 @@ html.publico .voltacat{display:inline-flex;align-items:center;gap:6px;text-decor
   .bar button{min-height:92px;font-size:17px;gap:6px}
   .bar button svg{width:34px;height:34px}
 }
+.fotobar{display:none}
+@media (max-width:860px){.fotobar{display:block;flex:none;height:calc(env(safe-area-inset-top,0px) + 30px);background:#e9efe4 url(faixa-gado.jpg) center/cover no-repeat}}
 .toplogo{display:none;height:24px;width:auto;flex:none;border-radius:4px}
 @media (max-width:860px){.toplogo{display:block}}
 html,body{overscroll-behavior:none;overflow-x:hidden}
@@ -377,6 +380,7 @@ body{touch-action:manipulation}
   </aside>
   <div class="scrim" id="scrim"></div>
   <div class="main">
+    <div class="fotobar" aria-hidden="true"></div>
     <header class="top">
       <button class="btn ico burger" id="burger" type="button" aria-label="Abrir menu"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 5.5h14M3 10h14M3 14.5h14"/></svg></button>
       <img class="toplogo" src="logo-leiloinga.png" alt="Leiloingá Leilões">
