@@ -160,9 +160,9 @@
       "pagina": "https://www.leiloinga.com.br/leilao/leilao-especial-fim-de-ano-palmital-pr-131",
       "youtube": null,
       "canal": "https://www.youtube.com/channel/UCO1C4K1sw8uBCpYDjGH2scg",
-      "banner": "https://www.leiloinga.com.br/uploads/images/2026/09/leilao-especial-fim-de-ano-palmital-pr-131-1790791674.jpeg",
-      "bannerLocal": "banners/li-2026-12-12-palmital.jpg",
-      "bannerGenerico": true
+      "banner": "https://www.leiloinga.com.br/uploads/images/2026/12/leilao-especial-fim-de-ano-palmital-pr-131-1796309293.png",
+      "bannerLocal": "banners/li-2026-12-12-palmital.png",
+      "bannerGenerico": false
     },
     {
       "id": "pa-2026-12-13-virtual",
@@ -219,9 +219,9 @@
       "pagina": "https://www.leiloinga.com.br/leilao/leilao-especial-fim-de-ano-marquinho-pr",
       "youtube": null,
       "canal": "https://www.youtube.com/channel/UCO1C4K1sw8uBCpYDjGH2scg",
-      "banner": "https://www.leiloinga.com.br/uploads/images/2026/09/leilao-especial-fim-de-ano-marquinho-pr-1790791501.jpeg",
+      "banner": "https://www.leiloinga.com.br/uploads/images/2026/12/leilao-especial-fim-de-ano-marquinho-pr-1796309361.jpeg",
       "bannerLocal": "banners/li-2026-12-16-marquinho.jpg",
-      "bannerGenerico": true
+      "bannerGenerico": false
     },
     {
       "id": "pr-2026-12-17-doisvizinhos",
