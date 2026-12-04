@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E1410">
+<meta name="theme-color" content="#FFFFFF">
 <title>Leiloingá · Sistema (teste)</title>
 <link rel="manifest" href="manifest-sistema.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -71,7 +71,7 @@ button{font:inherit;color:inherit}a{color:inherit}
 
 /* ---------- área principal ---------- */
 .main{display:flex;flex-direction:column;height:100svh;overflow:hidden}
-.top{height:var(--top);flex:none;display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line);margin-top:env(safe-area-inset-top,0px)}
+.top{height:calc(var(--top) + env(safe-area-inset-top,0px));flex:none;display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top,0px) 20px 0;background:var(--surface);border-bottom:1px solid var(--line)}
 .ttl{flex:1;min-width:0;line-height:1.15}
 .ttl b{display:block;font:600 21px var(--f-display);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -174,7 +174,7 @@ button{font:inherit;color:inherit}a{color:inherit}
   .app.mini .grp{font-size:11px;padding:18px 12px 8px;border:0;margin:0}
   #mini{display:none}
   .burger{display:inline-flex!important}
-  .top{padding:0 12px}
+  .top{padding:env(safe-area-inset-top,0px) 12px 0}
   .btn .t{display:none}
   #v-inicio{overflow-y:auto}
   .car{position:relative;inset:auto;min-height:100%;display:grid;grid-template-rows:auto auto}
