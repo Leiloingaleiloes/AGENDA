@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0E1410">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Leiloingá">
 <title>Leiloingá · Sistema (teste)</title>
 <link rel="manifest" href="manifest-sistema.json">
@@ -76,7 +76,7 @@ button{font:inherit;color:inherit}a{color:inherit}
 /* ---------- área principal ---------- */
 .main{display:flex;flex-direction:column;height:100svh;overflow:hidden}
 .top{height:calc(var(--top) + env(safe-area-inset-top,0px));flex:none;display:flex;align-items:center;gap:12px;padding:env(safe-area-inset-top,0px) 20px 0;background:var(--surface);border-bottom:1px solid var(--line);position:relative}
-.top::before{content:"";position:absolute;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--ink)}
+@media (max-width:860px){body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:#fff;z-index:9999;pointer-events:none}}
 .ttl{flex:1;min-width:0;line-height:1.15}
 .ttl b{display:block;font:600 21px var(--f-display);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ttl span{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
