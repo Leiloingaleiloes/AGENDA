@@ -526,7 +526,7 @@ body{touch-action:manipulation}
     <button type="button" data-v="ord" aria-pressed="false">Ordem de entrada</button>
     <button type="button" data-v="ped" aria-pressed="false">✍ Pedidos</button>
   </nav>
-  <div class="faixaTeste" id="faixaTeste" hidden><b>🧪 LEILÃO DE TESTE</b><span>Nada vai para a nuvem, o site dos produtores ou o pós-leilão.</span><button class="btn" type="button" id="ftApaga">Apagar teste</button><button class="btn pri" type="button" id="ftSai">Sair do teste</button></div>
+  <div class="faixaTeste" id="faixaTeste" hidden><b>🧪 LEILÃO DE TESTE</b><span>Nada vai para a nuvem, o site dos produtores ou o pós-leilão.</span><button class="btn" type="button" id="ftExemplo">Lotes de exemplo</button><button class="btn" type="button" id="ftApaga">Apagar teste</button><button class="btn pri" type="button" id="ftSai">Sair do teste</button></div>
   <div class="lbar" id="lbar"><label for="lbSel">Leilão</label><select id="lbSel" aria-label="Leilão destes lotes"></select><span class="note" id="lbInfo"></span></div>
   <section class="resgate" id="resgate" hidden aria-labelledby="resgT">
     <div class="rgh"><div><h2 id="resgT">Que leilão você quer abrir?</h2><p class="note" id="resgSub" style="margin:2px 0 0">Comece um leilão novo ou traga de volta os lotes de um leilão que já foi lançado.</p></div>
@@ -2161,6 +2161,23 @@ function sairTeste(){try{localStorage.setItem(KEYT,JSON.stringify(S));localStora
 function apagarTeste(){if(!confirm("Apagar os lotes de teste? Os leilões de verdade não mudam."))return;S={leilao:"LEILÃO DE TESTE",data:"",totais:null,rows:[]};salvar();render();toast("Teste apagado.");}
 function pintaTeste(){var f=$("faixaTeste");if(!f)return;f.hidden=!TESTE;document.body.classList.toggle("modo-teste",TESTE);}
 $("ftApaga").addEventListener("click",apagarTeste);
+/* lotes inventados para treinar (só no leilão de teste; nada vai para a nuvem) */
+function lotesExemplo(){
+  if(!TESTE)return;
+  if(S.rows.length&&!confirm("Trocar os lotes de teste por 24 lotes de exemplo?"))return;
+  var vend=["FAZ. SANTA CLARA","SÍTIO TRÊS IRMÃOS","AGROPECUÁRIA VALE VERDE","FAZ. BOA ESPERANÇA","JOÃO DA SILVA","ESTÂNCIA DO PINHAL","MARIA DAS GRAÇAS","FAZ. RIO CLARO"];
+  var racas=["NELORE","ANGUS","CRUZ. INDUSTRIAL","½ ANGUS","HEREFORD","NELORE"];
+  var idades=[["06 A 12 M",190],["12 A 18 M",260],["18 A 24 M",330],["24 A 36 M",400],["+36 M",460]];
+  var rows=[];
+  for(var i=1;i<=24;i++){
+    var id=idades[(i*3)%5],f=i%3===0;
+    rows.push({id:seq++,lote:i,mang:i,qtde:3+((i*7)%14),sexo:f?"F":"M",vendedor:vend[(i*5)%vend.length],idade:id[0],raca:racas[(i*2)%racas.length],peso:id[1]+((i*11)%40)-(f?25:0),ord:i,duvida:false,bruto:"",feita:false,sel:true});
+  }
+  S={leilao:"LEILÃO DE TESTE",data:"",totais:null,rows:rows};
+  salvar();render();toast("24 lotes de exemplo prontos. Pode treinar à vontade.",6000);
+}
+$("ftExemplo").addEventListener("click",lotesExemplo);
+
 $("ftSai").addEventListener("click",function(){sairTeste();toast("Saiu do teste. Voltou para o leilão de verdade.");});
 pintaTeste();
 /* ---------- leilão encerrado (pela Boleta, neste ou em outro aparelho): o Lotes ADM passa para o próximo ---------- */
