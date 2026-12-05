@@ -1919,6 +1919,8 @@ async function mandaVideo(b,url,nome,rotulo){
 function mostraJuntos(st,carregando){
   var box=$("jRes");if(!box)return;box.textContent="";
   if(carregando){var d=el("div","jv");d.append(el("b",null,"Juntando os vídeos…"),el("span","note","Em boa qualidade leva de 20 a 60 minutos, conforme a quantidade de vídeos. Pode continuar usando o Lotes ADM; o resultado aparece aqui."));var bar=el("div","jbar");bar.append(el("i"));d.append(bar);box.append(d);return;}
+  /* vídeos juntos de outro leilão não aparecem aqui (ficam guardados no site, sem mexer neles) */
+  if(st&&st.leilao&&st.leilao.data&&S.data&&st.leilao.data!==S.data)st=null;
   if(!st)return;
   var quando=st.pronto_em?new Date(st.pronto_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
   $("jInfo").textContent="Últimos vídeos juntos: "+quando+(st.leilao&&st.leilao.data?" · leilão de "+st.leilao.data:"")+". Se mandar vídeos novos, una de novo.";
@@ -2116,7 +2118,7 @@ function renderLbar(){var sel=$("lbSel");if(!sel)return;var di=isoDeBr(S.data);
   sel.innerHTML=ops;$("lbar").classList.toggle("falta",!S.data);
   if(TESTE){$("lbar").classList.remove("falta");$("lbInfo").textContent="Treino: nada vai para a nuvem, o site ou o pós-leilão.";return;}
   $("lbInfo").textContent=S.data?S.rows.length+(S.rows.length===1?" lote":" lotes")+" · vão para a Boleta, o Pós-leilão e o Relatório deste leilão":"Sem o leilão escolhido, os lotes não chegam na Boleta.";}
-function escolheLeilao(l){S.leilao=nomeAg(l);S.data=brDeIso(l.data);salvar();render();renderLbar();}
+function escolheLeilao(l){S.leilao=nomeAg(l);S.data=brDeIso(l.data);salvar();render();renderLbar();if(typeof lerJuntos==='function')lerJuntos().then(function(st){mostraJuntos(st);});}
 
 /* cada leilão tem os seus lotes: trocar de leilão guarda os de agora (aparelho + nuvem, em fichas-leiloes/AAAA-MM-DD.json)
    e abre os do leilão escolhido (ou uma tabela vazia, se ainda não tem nada lançado nele) */
