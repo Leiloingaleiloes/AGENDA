@@ -243,6 +243,14 @@ html.emb .abas button[data-v="rel"],html.emb #enviarSemFicha,html.emb #pubDados,
 .grav .gt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;font-weight:700}
 .grav .gt .gr{font-size:.8rem;font-weight:400;opacity:.75}
 .grav video{flex:1;min-height:0;width:100%;object-fit:contain;background:#000}
+.grav .gv{position:relative;flex:1;min-height:0;display:flex}
+.grav .gi{position:absolute;left:10px;right:10px;top:8px;z-index:2;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);cursor:pointer;-webkit-user-select:none;user-select:none}
+.grav .gi b{display:block;font:700 1.55rem/1.2 var(--f-body)}
+.grav .gi span{display:block;font:600 1.3rem/1.3 var(--f-body)}
+.grav .gi small{display:block;margin-top:4px;font-size:.72rem;opacity:.7}
+.grav .gi.mini small,.grav .gi.mini span{display:none}
+.grav .gt .gl{background:none;border:0;color:#fff;font:700 1rem var(--f-body);padding:0;min-height:0;min-width:0;border-radius:0;cursor:pointer}
+@media (max-height:520px){.grav .gi{padding:6px 12px}.grav .gi b{font-size:1.15rem}.grav .gi span{font-size:1rem;display:inline;margin-right:12px}.grav .gi small{display:none}}
 .grav .gm{text-align:center;padding:6px 14px 0;min-height:1.6em}
 .grav .gb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:10px 12px calc(14px + env(safe-area-inset-bottom))}
 .grav button{min-height:56px;min-width:120px;border-radius:30px;border:2px solid #fff;background:transparent;color:#fff;font:700 1.05rem var(--f-body);padding:0 20px}
@@ -2280,18 +2288,34 @@ function salvarCopia(f){
   var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();
 }
 window.addEventListener("beforeunload",function(e){if(PEND.length){e.preventDefault();e.returnValue="";}});
+function dadosLoteCam(n){
+  var r=null;(S.rows||[]).forEach(function(x){if(!r&&loteN(x.lote)===n)r=x;});
+  if(!r)return null;
+  var q=r.qtde,sx=r.sexo==="M"?(q===1?"macho":"machos"):r.sexo==="F"?(q===1?"fêmea":"fêmeas"):"animais";
+  var l1=(q!=null?q+" ":"")+sx+(r.peso!=null?" · peso médio "+r.peso+" kg":"");
+  var l2=[racaFicha(r.raca),idadeFicha(r.idade)].filter(Boolean).join(" · ");
+  var d=el("div","gi");d.append(el("b",null,l1));
+  if(l2)d.append(el("span",null,l2));
+  if(r.vendedor)d.append(el("span",null,r.vendedor));
+  d.append(el("small",null,"Só aparece aqui na tela, não vai no vídeo. Toque para recolher."));
+  return d;
+}
 function abrirGravador(n){
   if(!GH.token){abrirConexao();return;}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast("Este aparelho não grava por dentro do sistema. Use o botão Galeria.",6000);return;}
   if(document.querySelector(".grav"))return;
   var tela=el("div","grav"),topo=el("div","gt"),res=el("span","gr",""),tempo=el("span",null,"00:00");
-  topo.append(el("span",null,"Lote "+dois(n)),res,tempo);
+  var lblLote=el("button","gl","Lote "+dois(n));lblLote.type="button";lblLote.setAttribute("aria-label","Mostrar ou esconder os dados do lote");
+  topo.append(lblLote,res,tempo);
   var v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.autoplay=true;
+  /* dados do lote por cima da imagem (só na tela: não entram no vídeo gravado) para ler enquanto filma */
+  var gv=el("div","gv"),info=dadosLoteCam(n);gv.append(v);
+  if(info){gv.append(info);var alterna=function(){info.classList.toggle("mini");};info.addEventListener("click",alterna);lblLote.addEventListener("click",function(){info.hidden=!info.hidden;info.classList.remove("mini");});}
   var msg=el("div","gm","Abrindo a câmera…"),bar=el("div","gb");
   function botao(txt,cls,fn){var b=el("button",cls||null,txt);b.type="button";b.onclick=fn;bar.append(b);return b;}
   var bSair=botao("Fechar","",fechar),bRec=botao("● Gravar","rec",function(){rec&&rec.state==="recording"?parar():gravar();});
   var bRefazer=botao("Refazer","",abrirCamera),bUsar=botao("✓ Enviar","ok",usar);
-  tela.append(topo,v,msg,bar);document.body.appendChild(tela);
+  tela.append(topo,gv,msg,bar);document.body.appendChild(tela);
   var st=null,rec=null,blob=null,url="",relogio=null,vivo=true,vez=0;
   function desligar(){if(st){st.getTracks().forEach(function(t){t.stop();});st=null;}}
   function limparUrl(){if(url){URL.revokeObjectURL(url);url="";}}
@@ -2306,7 +2330,7 @@ function abrirGravador(n){
     if(!rec||rec.state!=="recording")msg.textContent=v.videoHeight>v.videoWidth?"Deite o aparelho para gravar":"Pronto para gravar";}}
   v.addEventListener("loadedmetadata",medida);v.addEventListener("resize",medida);
   async function abrirCamera(){
-    var minha=++vez;blob=null;limparUrl();desligar();
+    var minha=++vez;blob=null;limparUrl();desligar();if(info)info.hidden=false;
     bRec.hidden=false;bRec.disabled=true;bRec.textContent="● Gravar";bRefazer.hidden=bUsar.hidden=true;tempo.textContent="00:00";res.textContent="";msg.textContent="Abrindo a câmera…";
     var video={facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},s=null;
     try{s=await navigator.mediaDevices.getUserMedia({video:video,audio:true});}
@@ -2325,6 +2349,7 @@ function abrirGravador(n){
         var t=(rec.mimeType||tipo||"video/mp4").split(";")[0];blob=new Blob(partes,{type:t});desligar();
         bRec.hidden=true;bRefazer.hidden=false;
         if(!blob.size){blob=null;msg.textContent="Não gravou. Toque em Refazer.";return;}
+        if(info)info.hidden=true;
         url=URL.createObjectURL(blob);v.srcObject=null;v.muted=true;v.controls=true;v.src=url;
         msg.textContent="Confira o vídeo ("+mb(blob.size)+")";bUsar.hidden=false;
       };
