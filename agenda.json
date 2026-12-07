@@ -1,29 +1,7 @@
 {
-  "atualizadoEm": "2026-12-06T07:40:00-03:00",
-  "observacao": "Leilões sem mudanças (Panorama segue fora do ar, mantidos os gravados). Nenhuma transmissão nova no YouTube. Palmital 12/12: temporal à tarde (~26 mm); embarque 13/12 agora só pancadas (antes temporal). Marquinho 16/12: 72% de chuva. Climatempo 06 a 20/12; Agrolink desatualizado (ainda em 05/12), sem mm2 hoje.",
+  "atualizadoEm": "2026-12-07T07:40:00-03:00",
+  "observacao": "Removidos os leilões de 04/12. Agendas sem mudanças (Panorama segue fora do ar, mantidos os gravados). Nenhuma transmissão nova no YouTube. Palmital 12/12: sai o temporal, fica chuva rápida (95%, ~16 mm). Marquinho 16/12: 77% (~8 mm), 15/12 com ~46 mm. Climatempo 07 a 21/12 (Toledo sem 15 e 17-20/12); Agrolink desatualizado (06/12), sem mm2.",
   "leiloes": [
-    {
-      "id": "ga-2026-12-04-guarapuava",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Guarapuava-PR",
-      "data": "2026-12-04",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": "https://www.youtube.com/watch?v=ighIJVjJsio"
-    },
-    {
-      "id": "pr-2026-12-04-seara",
-      "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
-      "cidade": "Seara-SC",
-      "data": "2026-12-04",
-      "hora": "19:00",
-      "leiloeira": "Pampa Remates",
-      "nome": "Leilão de Gado Geral",
-      "pagina": "https://www.pamparemates.com.br/leilao/2004/leilao-de-gado-geral--04-12-2026",
-      "youtube": "https://www.youtube.com/watch?v=2DFTHP7mcL8"
-    },
     {
       "id": "pa-2026-12-06-virtual",
       "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
@@ -417,1015 +395,970 @@
     "li-2026-12-12-palmital": {
       "cidade": "Palmital-PR",
       "data": "2026-12-12",
-      "min": 21,
-      "max": 23,
-      "chuvaPct": 93,
-      "chuvaMm": 25.6,
-      "rajada": 37,
-      "resumo": "Chuva de manhã e temporal à tarde.",
-      "alerta": "Temporal à tarde: ~26 mm (93%). 13/12 (embarque): pancadas, 90% (~7 mm). 09/12 com chuva forte e trovoadas (~50 mm).",
+      "min": 20,
+      "max": 26,
+      "chuvaPct": 95,
+      "chuvaMm": 15.8,
+      "rajada": 35,
+      "resumo": "Sol e nuvens, com chuva rápida de dia e à noite.",
+      "alerta": "95% de chance de chuva (~16 mm), sem temporal agora. 13/12 (embarque): 91% (~5 mm). 09/12 com chuva forte e trovoadas (~49 mm).",
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00"
+      "atualizado": "2026-12-07T07:40:00-03:00"
     },
     "li-2026-12-16-marquinho": {
       "cidade": "Marquinho-PR",
       "data": "2026-12-16",
-      "min": 20,
-      "max": 24,
-      "chuvaPct": 72,
-      "chuvaMm": 3.9,
-      "rajada": 28,
-      "resumo": "Chuva de manhã, sol à tarde e pancadas até a noite.",
-      "alerta": "72% de chance de chuva (~4 mm): de manhã e pancadas até a noite. 15/12: chuva, 91% (~22 mm), rajadas de 45 km/h.",
+      "min": 18,
+      "max": 23,
+      "chuvaPct": 77,
+      "chuvaMm": 8.3,
+      "rajada": 35,
+      "resumo": "Chuva o dia todo e à noite.",
+      "alerta": "77% de chance de chuva (~8 mm). 15/12: chuva forte, 91% (~46 mm); 17/12: 71% (~38 mm).",
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00"
+      "atualizado": "2026-12-07T07:40:00-03:00"
     }
   },
   "clima": {
     "Laranjeiras do Sul-PR": {
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
+      "atualizado": "2026-12-07T07:40:00-03:00",
       "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 16,
-          "max": 20,
-          "chuvaMm": 14.7,
-          "chuvaPct": 98,
-          "rajada": 28,
-          "resumo": "Sol cedo, chuva forte à tarde, pancadas à noite"
-        },
         {
           "data": "2026-12-07",
           "min": 18,
-          "max": 26,
-          "chuvaMm": 0.6,
-          "chuvaPct": 94,
-          "rajada": 26,
-          "resumo": "Nuvens e pancadas à tarde"
+          "max": 25,
+          "chuvaMm": 0.0,
+          "chuvaPct": 0,
+          "rajada": 27,
+          "resumo": "Sol com muitas nuvens"
         },
         {
           "data": "2026-12-08",
-          "min": 18,
+          "min": 17,
           "max": 28,
-          "chuvaMm": 2.2,
-          "chuvaPct": 80,
-          "rajada": 29,
-          "resumo": "Nuvens, pancadas à tarde e à noite"
+          "chuvaMm": 1.7,
+          "chuvaPct": 82,
+          "rajada": 23,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-09",
           "min": 20,
-          "max": 25,
-          "chuvaMm": 35.3,
-          "chuvaPct": 97,
-          "rajada": 36,
-          "resumo": "Pancadas de dia, temporal à noite"
+          "max": 22,
+          "chuvaMm": 39.9,
+          "chuvaPct": 96,
+          "rajada": 44,
+          "resumo": "Chuva forte e trovoadas"
         },
         {
           "data": "2026-12-10",
           "min": 19,
           "max": 24,
-          "chuvaMm": 11.9,
-          "chuvaPct": 95,
-          "rajada": 39,
-          "resumo": "Sol entre nuvens, chuva rápida"
+          "chuvaMm": 18.2,
+          "chuvaPct": 96,
+          "rajada": 41,
+          "resumo": "Chuva passageira, noite firme"
         },
         {
           "data": "2026-12-11",
-          "min": 19,
-          "max": 24,
-          "chuvaMm": 5.5,
-          "chuvaPct": 90,
-          "rajada": 35,
-          "resumo": "Sol entre nuvens, chuva rápida"
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 18.8,
+          "chuvaPct": 94,
+          "rajada": 39,
+          "resumo": "Chuva forte de manhã, pancadas"
         },
         {
           "data": "2026-12-12",
-          "min": 21,
-          "max": 23,
-          "chuvaMm": 33.0,
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 25.9,
           "chuvaPct": 93,
-          "rajada": 37,
-          "resumo": "Nublado, chuva forte de dia"
+          "rajada": 34,
+          "resumo": "Pancadas à tarde, temporal à noite"
         },
         {
           "data": "2026-12-13",
           "min": 20,
-          "max": 25,
-          "chuvaMm": 7.6,
-          "chuvaPct": 87,
-          "rajada": 38,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "max": 27,
+          "chuvaMm": 4.0,
+          "chuvaPct": 89,
+          "rajada": 43,
+          "resumo": "Chuva rápida de dia e à noite"
         },
         {
           "data": "2026-12-14",
-          "min": 20,
+          "min": 21,
           "max": 26,
-          "chuvaMm": 13.0,
+          "chuvaMm": 13.3,
           "chuvaPct": 90,
-          "rajada": 43,
-          "resumo": "Sol entre nuvens, chuva rápida"
+          "rajada": 52,
+          "resumo": "Chuva rápida de dia e à noite"
         },
         {
           "data": "2026-12-15",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 31.3,
-          "chuvaPct": 88,
-          "rajada": 44,
-          "resumo": "Chuva forte de dia"
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 60.9,
+          "chuvaPct": 91,
+          "rajada": 37,
+          "resumo": "Chuva forte o dia todo"
         },
         {
           "data": "2026-12-16",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 2.6,
-          "chuvaPct": 70,
-          "rajada": 28,
-          "resumo": "Chuva de manhã, sol e pancadas"
+          "min": 17,
+          "max": 25,
+          "chuvaMm": 8.6,
+          "chuvaPct": 71,
+          "rajada": 33,
+          "resumo": "Chuva o dia todo"
         },
         {
           "data": "2026-12-17",
           "min": 18,
-          "max": 26,
-          "chuvaMm": 0.3,
-          "chuvaPct": 49,
-          "rajada": 36,
-          "resumo": "Sol com nuvens"
+          "max": 23,
+          "chuvaMm": 36.0,
+          "chuvaPct": 70,
+          "rajada": 39,
+          "resumo": "Chuva o dia todo"
         },
         {
           "data": "2026-12-18",
-          "min": 16,
+          "min": 17,
           "max": 27,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 37,
-          "resumo": "Sol, nuvens à tarde"
+          "chuvaMm": 1.5,
+          "chuvaPct": 42,
+          "rajada": 32,
+          "resumo": "Sol com algumas nuvens"
         },
         {
           "data": "2026-12-19",
-          "min": 18,
-          "max": 25,
-          "chuvaMm": 14.8,
-          "chuvaPct": 73,
-          "rajada": 44,
-          "resumo": "Sol entre nuvens, chuva rápida"
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 6.8,
+          "chuvaPct": 78,
+          "rajada": 26,
+          "resumo": "Sol, pancadas à tarde"
         },
         {
           "data": "2026-12-20",
-          "min": 19,
+          "min": 20,
           "max": 27,
-          "chuvaMm": 14.4,
-          "chuvaPct": 83,
-          "rajada": 20,
-          "resumo": "Sol entre nuvens, chuva rápida"
+          "chuvaMm": 9.4,
+          "chuvaPct": 82,
+          "rajada": 26,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 25.1,
+          "chuvaPct": 85,
+          "rajada": 40,
+          "resumo": "Chuva rápida de dia e à noite"
         }
       ]
     },
     "Cantagalo-PR": {
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
+      "atualizado": "2026-12-07T07:40:00-03:00",
       "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 16,
-          "max": 20,
-          "chuvaMm": 14.7,
-          "chuvaPct": 98,
-          "rajada": 29,
-          "resumo": "Chuva forte à tarde"
-        },
         {
           "data": "2026-12-07",
           "min": 17,
           "max": 25,
-          "chuvaMm": 1.2,
+          "chuvaMm": 0.0,
+          "chuvaPct": 0,
+          "rajada": 28,
+          "resumo": "Sol com nuvens"
+        },
+        {
+          "data": "2026-12-08",
+          "min": 16,
+          "max": 29,
+          "chuvaMm": 2.9,
+          "chuvaPct": 84,
+          "rajada": 25,
+          "resumo": "Pancadas à tarde e à noite"
+        },
+        {
+          "data": "2026-12-09",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 46.5,
+          "chuvaPct": 96,
+          "rajada": 40,
+          "resumo": "Chuva forte e trovoadas"
+        },
+        {
+          "data": "2026-12-10",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 18.3,
+          "chuvaPct": 96,
+          "rajada": 40,
+          "resumo": "Chuva passageira, noite firme"
+        },
+        {
+          "data": "2026-12-11",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 22.2,
           "chuvaPct": 94,
-          "rajada": 26,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "rajada": 39,
+          "resumo": "Chuva forte de dia"
+        },
+        {
+          "data": "2026-12-12",
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 24.4,
+          "chuvaPct": 94,
+          "rajada": 34,
+          "resumo": "Pancadas, temporal à noite"
+        },
+        {
+          "data": "2026-12-13",
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 5.6,
+          "chuvaPct": 90,
+          "rajada": 39,
+          "resumo": "Chuva rápida de dia e à noite"
+        },
+        {
+          "data": "2026-12-14",
+          "min": 21,
+          "max": 26,
+          "chuvaMm": 11.2,
+          "chuvaPct": 91,
+          "rajada": 50,
+          "resumo": "Chuva rápida de dia e à noite"
+        },
+        {
+          "data": "2026-12-15",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 45.1,
+          "chuvaPct": 91,
+          "rajada": 37,
+          "resumo": "Chuva forte de manhã, sol à tarde"
+        },
+        {
+          "data": "2026-12-16",
+          "min": 17,
+          "max": 25,
+          "chuvaMm": 8.6,
+          "chuvaPct": 74,
+          "rajada": 35,
+          "resumo": "Chuva o dia todo"
+        },
+        {
+          "data": "2026-12-17",
+          "min": 18,
+          "max": 25,
+          "chuvaMm": 37.1,
+          "chuvaPct": 69,
+          "rajada": 41,
+          "resumo": "Chuva de manhã, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-18",
+          "min": 17,
+          "max": 28,
+          "chuvaMm": 0.0,
+          "chuvaPct": null,
+          "rajada": 31,
+          "resumo": "Sol com nuvens, sem chuva"
+        },
+        {
+          "data": "2026-12-19",
+          "min": 18,
+          "max": 24,
+          "chuvaMm": 7.2,
+          "chuvaPct": 78,
+          "rajada": 24,
+          "resumo": "Pancadas à tarde e à noite"
+        },
+        {
+          "data": "2026-12-20",
+          "min": 19,
+          "max": 27,
+          "chuvaMm": 9.0,
+          "chuvaPct": 83,
+          "rajada": 24,
+          "resumo": "Chuva rápida de dia e à noite"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 19,
+          "max": 26,
+          "chuvaMm": 27.8,
+          "chuvaPct": 86,
+          "rajada": 37,
+          "resumo": "Chuva rápida de dia e à noite"
+        }
+      ]
+    },
+    "Palmital-PR": {
+      "fonte": "Climatempo",
+      "atualizado": "2026-12-07T07:40:00-03:00",
+      "dias": [
+        {
+          "data": "2026-12-07",
+          "min": 18,
+          "max": 25,
+          "chuvaMm": 0.4,
+          "chuvaPct": 93,
+          "rajada": 22,
+          "resumo": "Sol e nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-08",
+          "min": 17,
+          "max": 28,
+          "chuvaMm": 2.5,
+          "chuvaPct": 88,
+          "rajada": 24,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-09",
+          "min": 20,
+          "max": 23,
+          "chuvaMm": 49.2,
+          "chuvaPct": 98,
+          "rajada": 40,
+          "resumo": "Chuva forte e trovoadas"
+        },
+        {
+          "data": "2026-12-10",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 22.3,
+          "chuvaPct": 97,
+          "rajada": 34,
+          "resumo": "Chuva forte de manhã, pancadas à noite"
+        },
+        {
+          "data": "2026-12-11",
+          "min": 21,
+          "max": 25,
+          "chuvaMm": 12.5,
+          "chuvaPct": 94,
+          "rajada": 36,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-12",
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 15.8,
+          "chuvaPct": 95,
+          "rajada": 35,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-13",
+          "min": 21,
+          "max": 26,
+          "chuvaMm": 4.6,
+          "chuvaPct": 91,
+          "rajada": 37,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-14",
+          "min": 21,
+          "max": 25,
+          "chuvaMm": 11.9,
+          "chuvaPct": 90,
+          "rajada": 46,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-15",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 43.5,
+          "chuvaPct": 91,
+          "rajada": 34,
+          "resumo": "Chuva forte de manhã, pancadas à noite"
+        },
+        {
+          "data": "2026-12-16",
+          "min": 18,
+          "max": 23,
+          "chuvaMm": 8.4,
+          "chuvaPct": 79,
+          "rajada": 39,
+          "resumo": "Chuva o dia todo"
+        },
+        {
+          "data": "2026-12-17",
+          "min": 19,
+          "max": 25,
+          "chuvaMm": 33.9,
+          "chuvaPct": 72,
+          "rajada": 43,
+          "resumo": "Chuva o dia todo"
+        },
+        {
+          "data": "2026-12-18",
+          "min": 18,
+          "max": 26,
+          "chuvaMm": 1.4,
+          "chuvaPct": 46,
+          "rajada": 30,
+          "resumo": "Muitas nuvens, nublado"
+        },
+        {
+          "data": "2026-12-19",
+          "min": 19,
+          "max": 23,
+          "chuvaMm": 6.2,
+          "chuvaPct": 78,
+          "rajada": 27,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-20",
+          "min": 20,
+          "max": 27,
+          "chuvaMm": 8.3,
+          "chuvaPct": 84,
+          "rajada": 27,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 34.8,
+          "chuvaPct": 85,
+          "rajada": 35,
+          "resumo": "Chuva de manhã, temporal à tarde"
+        }
+      ]
+    },
+    "Marquinho-PR": {
+      "fonte": "Climatempo",
+      "atualizado": "2026-12-07T07:40:00-03:00",
+      "dias": [
+        {
+          "data": "2026-12-07",
+          "min": 18,
+          "max": 25,
+          "chuvaMm": 0.2,
+          "chuvaPct": 91,
+          "rajada": 22,
+          "resumo": "Sol e nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-08",
           "min": 17,
           "max": 28,
           "chuvaMm": 2.9,
-          "chuvaPct": 80,
-          "rajada": 34,
-          "resumo": "Muitas nuvens, pancadas à tarde e à noite"
+          "chuvaPct": 87,
+          "rajada": 23,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-09",
-          "min": 19,
-          "max": 25,
-          "chuvaMm": 53.2,
+          "min": 20,
+          "max": 23,
+          "chuvaMm": 61.7,
           "chuvaPct": 97,
-          "rajada": 35,
-          "resumo": "Chuva forte de manhã e à noite"
+          "rajada": 41,
+          "resumo": "Chuva forte e trovoadas"
         },
         {
           "data": "2026-12-10",
           "min": 19,
           "max": 24,
-          "chuvaMm": 14.0,
-          "chuvaPct": 95,
-          "rajada": 36,
-          "resumo": "Chuva rápida de dia e à noite"
-        },
-        {
-          "data": "2026-12-11",
-          "min": 19,
-          "max": 24,
-          "chuvaMm": 7.4,
-          "chuvaPct": 90,
-          "rajada": 34,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-12",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 27.8,
-          "chuvaPct": 93,
-          "rajada": 34,
-          "resumo": "Chuva de manhã, temporal à tarde"
-        },
-        {
-          "data": "2026-12-13",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 9.6,
-          "chuvaPct": 88,
-          "rajada": 30,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-14",
-          "min": 20,
-          "max": 27,
-          "chuvaMm": 11.2,
-          "chuvaPct": 91,
-          "rajada": 39,
-          "resumo": "Chuva rápida de dia e à noite"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 31.9,
-          "chuvaPct": 90,
-          "rajada": 45,
-          "resumo": "Chuva de manhã, temporal à tarde"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 19,
-          "max": 24,
-          "chuvaMm": 1.5,
-          "chuvaPct": 71,
-          "rajada": 27,
-          "resumo": "Nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 37,
-          "resumo": "Sol com muitas nuvens"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 16,
-          "max": 27,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 38,
-          "resumo": "Sol com nuvens"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 17,
-          "max": 26,
-          "chuvaMm": 16.3,
-          "chuvaPct": 75,
-          "rajada": 42,
-          "resumo": "Pancadas à tarde, temporal à noite"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 18,
-          "max": 27,
           "chuvaMm": 19.9,
-          "chuvaPct": 82,
-          "rajada": 21,
-          "resumo": "Pancadas à tarde, temporal à noite"
-        }
-      ]
-    },
-    "Palmital-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 16,
-          "max": 21,
-          "chuvaMm": 17.5,
-          "chuvaPct": 99,
-          "rajada": 26,
-          "resumo": "Chuva forte à tarde, pancadas à noite"
-        },
-        {
-          "data": "2026-12-07",
-          "min": 18,
-          "max": 25,
-          "chuvaMm": 2.4,
-          "chuvaPct": 96,
-          "rajada": 26,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-08",
-          "min": 18,
-          "max": 28,
-          "chuvaMm": 2.5,
-          "chuvaPct": 86,
-          "rajada": 31,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-09",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 49.8,
-          "chuvaPct": 98,
-          "rajada": 38,
-          "resumo": "Chuva forte e trovoadas o dia todo"
-        },
-        {
-          "data": "2026-12-10",
-          "min": 19,
-          "max": 23,
-          "chuvaMm": 22.6,
-          "chuvaPct": 96,
-          "rajada": 34,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "chuvaPct": 97,
+          "rajada": 36,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-11",
-          "min": 19,
-          "max": 23,
-          "chuvaMm": 7.6,
-          "chuvaPct": 91,
-          "rajada": 35,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 13.7,
+          "chuvaPct": 94,
+          "rajada": 38,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-12",
-          "min": 21,
-          "max": 23,
-          "chuvaMm": 25.6,
-          "chuvaPct": 93,
-          "rajada": 37,
-          "resumo": "Chuva de manhã, temporal à tarde"
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 17.6,
+          "chuvaPct": 94,
+          "rajada": 35,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-13",
-          "min": 20,
+          "min": 21,
           "max": 26,
-          "chuvaMm": 7.2,
+          "chuvaMm": 4.0,
           "chuvaPct": 90,
-          "rajada": 31,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "rajada": 38,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-14",
           "min": 21,
           "max": 25,
           "chuvaMm": 11.4,
-          "chuvaPct": 90,
-          "rajada": 36,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "chuvaPct": 91,
+          "rajada": 48,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-15",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 22.3,
-          "chuvaPct": 92,
-          "rajada": 44,
-          "resumo": "Nuvens, pancadas e noite chuvosa"
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 45.6,
+          "chuvaPct": 91,
+          "rajada": 35,
+          "resumo": "Chuva forte de manhã, sol à tarde"
         },
         {
           "data": "2026-12-16",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 6.6,
-          "chuvaPct": 74,
-          "rajada": 25,
-          "resumo": "Chuva de manhã, sol e pancadas"
+          "min": 18,
+          "max": 23,
+          "chuvaMm": 8.3,
+          "chuvaPct": 77,
+          "rajada": 35,
+          "resumo": "Chuva o dia todo"
         },
         {
           "data": "2026-12-17",
           "min": 19,
-          "max": 26,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 35,
-          "resumo": "Muitas nuvens, sem chuva"
+          "max": 24,
+          "chuvaMm": 37.6,
+          "chuvaPct": 71,
+          "rajada": 43,
+          "resumo": "Chuva o dia todo"
         },
         {
           "data": "2026-12-18",
-          "min": 17,
-          "max": 26,
-          "chuvaMm": 0.4,
-          "chuvaPct": 65,
-          "rajada": 40,
-          "resumo": "Sol, nuvens e pancadas à noite"
-        },
-        {
-          "data": "2026-12-19",
           "min": 18,
-          "max": 25,
-          "chuvaMm": 14.6,
-          "chuvaPct": 76,
-          "rajada": 45,
-          "resumo": "Pancadas à tarde, temporal à noite"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 18,
-          "max": 27,
-          "chuvaMm": 22.2,
-          "chuvaPct": 85,
-          "rajada": 24,
-          "resumo": "Pancadas à tarde, temporal à noite"
-        }
-      ]
-    },
-    "Marquinho-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 16,
-          "max": 21,
-          "chuvaMm": 15.8,
-          "chuvaPct": 99,
-          "rajada": 25,
-          "resumo": "Chuva forte à tarde, pancadas à noite"
-        },
-        {
-          "data": "2026-12-07",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 1.7,
-          "chuvaPct": 95,
-          "rajada": 25,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-08",
-          "min": 18,
-          "max": 28,
-          "chuvaMm": 2.5,
-          "chuvaPct": 83,
-          "rajada": 28,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-09",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 50.3,
-          "chuvaPct": 98,
-          "rajada": 36,
-          "resumo": "Chuva forte e trovoadas o dia todo"
-        },
-        {
-          "data": "2026-12-10",
-          "min": 19,
-          "max": 24,
-          "chuvaMm": 18.6,
-          "chuvaPct": 95,
-          "rajada": 34,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-11",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 8.3,
-          "chuvaPct": 91,
-          "rajada": 35,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-12",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 26.9,
-          "chuvaPct": 93,
-          "rajada": 31,
-          "resumo": "Chuva de manhã, temporal à tarde"
-        },
-        {
-          "data": "2026-12-13",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 8.9,
-          "chuvaPct": 89,
-          "rajada": 33,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-14",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 10.1,
-          "chuvaPct": 91,
-          "rajada": 39,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 22.4,
-          "chuvaPct": 91,
-          "rajada": 45,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 3.9,
-          "chuvaPct": 72,
-          "rajada": 28,
-          "resumo": "Chuva de manhã, sol e pancadas"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 19,
           "max": 26,
           "chuvaMm": 0.3,
-          "chuvaPct": 37,
-          "rajada": 34,
-          "resumo": "Pancadas de manhã, depois nuvens"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 16,
-          "max": 26,
-          "chuvaMm": 0.4,
-          "chuvaPct": 65,
-          "rajada": 35,
-          "resumo": "Sol, nuvens e pancadas à noite"
+          "chuvaPct": 45,
+          "rajada": 30,
+          "resumo": "Sol e nuvens, sem chuva"
         },
         {
           "data": "2026-12-19",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 14.3,
-          "chuvaPct": 76,
-          "rajada": 43,
-          "resumo": "Pancadas à tarde, temporal à noite"
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 5.8,
+          "chuvaPct": 79,
+          "rajada": 26,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-20",
-          "min": 18,
-          "max": 27,
-          "chuvaMm": 19.9,
-          "chuvaPct": 84,
-          "rajada": 20,
-          "resumo": "Pancadas à tarde, temporal à noite"
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 7.5,
+          "chuvaPct": 83,
+          "rajada": 27,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 38.1,
+          "chuvaPct": 85,
+          "rajada": 36,
+          "resumo": "Chuva de manhã, temporal à tarde"
         }
       ]
     },
     "Guaraniaçu-PR": {
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
+      "atualizado": "2026-12-07T07:40:00-03:00",
       "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 16,
-          "max": 20,
-          "chuvaMm": 21.1,
-          "chuvaPct": 98,
-          "rajada": 29,
-          "resumo": "Chuva de manhã, temporal à tarde"
-        },
         {
           "data": "2026-12-07",
           "min": 18,
-          "max": 26,
+          "max": 25,
+          "chuvaMm": 0.4,
+          "chuvaPct": 93,
+          "rajada": 21,
+          "resumo": "Sol e nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-08",
+          "min": 18,
+          "max": 27,
           "chuvaMm": 1.5,
+          "chuvaPct": 89,
+          "rajada": 26,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-09",
+          "min": 20,
+          "max": 23,
+          "chuvaMm": 46.5,
+          "chuvaPct": 97,
+          "rajada": 44,
+          "resumo": "Chuva forte e trovoadas"
+        },
+        {
+          "data": "2026-12-10",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 26.8,
           "chuvaPct": 96,
-          "rajada": 25,
-          "resumo": "Pancadas à tarde e à noite"
+          "rajada": 41,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-11",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 13.3,
+          "chuvaPct": 93,
+          "rajada": 39,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-12",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 26.3,
+          "chuvaPct": 92,
+          "rajada": 39,
+          "resumo": "Chuva à tarde, temporal à noite"
+        },
+        {
+          "data": "2026-12-13",
+          "min": 21,
+          "max": 27,
+          "chuvaMm": 3.3,
+          "chuvaPct": 89,
+          "rajada": 43,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-14",
+          "min": 22,
+          "max": 28,
+          "chuvaMm": 7.6,
+          "chuvaPct": 90,
+          "rajada": 48,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-15",
+          "min": 20,
+          "max": 24,
+          "chuvaMm": 47.9,
+          "chuvaPct": 89,
+          "rajada": 36,
+          "resumo": "Chuva forte de dia"
+        },
+        {
+          "data": "2026-12-16",
+          "min": 18,
+          "max": 26,
+          "chuvaMm": 8.7,
+          "chuvaPct": 74,
+          "rajada": 31,
+          "resumo": "Chuva o dia todo"
+        },
+        {
+          "data": "2026-12-17",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 33.0,
+          "chuvaPct": 67,
+          "rajada": 41,
+          "resumo": "Chuva o dia todo"
+        },
+        {
+          "data": "2026-12-18",
+          "min": 18,
+          "max": 26,
+          "chuvaMm": 0.0,
+          "chuvaPct": null,
+          "rajada": 39,
+          "resumo": "Sol com nuvens, sem chuva"
+        },
+        {
+          "data": "2026-12-19",
+          "min": 19,
+          "max": 24,
+          "chuvaMm": 5.6,
+          "chuvaPct": 80,
+          "rajada": 30,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-20",
+          "min": 21,
+          "max": 26,
+          "chuvaMm": 9.0,
+          "chuvaPct": 82,
+          "rajada": 29,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 20,
+          "max": 25,
+          "chuvaMm": 26.9,
+          "chuvaPct": 83,
+          "rajada": 38,
+          "resumo": "Sol e nuvens, chuva rápida"
+        }
+      ]
+    },
+    "Toledo-PR": {
+      "fonte": "Climatempo",
+      "atualizado": "2026-12-07T07:40:00-03:00",
+      "dias": [
+        {
+          "data": "2026-12-07",
+          "min": 19,
+          "max": 26,
+          "chuvaMm": 0.7,
+          "chuvaPct": 94,
+          "rajada": 19,
+          "resumo": "Sol e nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-08",
           "min": 19,
           "max": 28,
           "chuvaMm": 2.5,
-          "chuvaPct": 88,
-          "rajada": 27,
-          "resumo": "Pancadas à tarde e à noite"
+          "chuvaPct": 91,
+          "rajada": 32,
+          "resumo": "Sol e nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-09",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 37.3,
-          "chuvaPct": 98,
-          "rajada": 39,
-          "resumo": "Pancadas de dia, temporal à noite"
-        },
-        {
-          "data": "2026-12-10",
-          "min": 19,
-          "max": 23,
-          "chuvaMm": 12.0,
-          "chuvaPct": 94,
-          "rajada": 36,
-          "resumo": "Nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-11",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 11.9,
-          "chuvaPct": 90,
-          "rajada": 36,
-          "resumo": "Nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-12",
-          "min": 21,
-          "max": 23,
-          "chuvaMm": 22.8,
-          "chuvaPct": 92,
-          "rajada": 38,
-          "resumo": "Chuva forte de dia"
-        },
-        {
-          "data": "2026-12-13",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 8.3,
-          "chuvaPct": 88,
-          "rajada": 36,
-          "resumo": "Pancadas à tarde e à noite"
-        },
-        {
-          "data": "2026-12-14",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 6.8,
-          "chuvaPct": 90,
-          "rajada": 41,
-          "resumo": "Pancadas à tarde e à noite"
-        },
-        {
-          "data": "2026-12-15",
           "min": 21,
           "max": 25,
-          "chuvaMm": 27.0,
-          "chuvaPct": 88,
-          "rajada": 47,
+          "chuvaMm": 46.4,
+          "chuvaPct": 97,
+          "rajada": 41,
           "resumo": "Chuva de manhã, temporal à tarde"
         },
         {
-          "data": "2026-12-16",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 4.5,
-          "chuvaPct": 68,
-          "rajada": 27,
-          "resumo": "Nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 17,
-          "max": 25,
-          "chuvaMm": 0.1,
-          "chuvaPct": 50,
-          "rajada": 31,
-          "resumo": "Sol com algumas nuvens"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 16,
-          "max": 26,
-          "chuvaMm": 0.3,
-          "chuvaPct": 63,
-          "rajada": 34,
-          "resumo": "Mais nuvens, pancadas à noite"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 19,
-          "max": 25,
-          "chuvaMm": 18.8,
-          "chuvaPct": 79,
-          "rajada": 42,
-          "resumo": "Nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 19,
-          "max": 26,
-          "chuvaMm": 15.7,
-          "chuvaPct": 85,
-          "rajada": 21,
-          "resumo": "Nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Toledo-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 17,
-          "max": 23,
-          "chuvaMm": 24.8,
-          "chuvaPct": 97,
-          "rajada": 33,
-          "resumo": "Nublado, chuva forte de dia"
-        },
-        {
-          "data": "2026-12-07",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 2.2,
-          "chuvaPct": 94,
-          "rajada": 26,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-08",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 3.2,
-          "chuvaPct": 91,
-          "rajada": 33,
-          "resumo": "Muitas nuvens, pancadas à tarde"
-        },
-        {
-          "data": "2026-12-09",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 48.1,
-          "chuvaPct": 96,
-          "rajada": 39,
-          "resumo": "Chuva forte e trovoadas o dia todo"
-        },
-        {
           "data": "2026-12-10",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 32.3,
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 47.0,
+          "chuvaPct": 95,
+          "rajada": 36,
+          "resumo": "Sol e nuvens, chuva rápida"
+        },
+        {
+          "data": "2026-12-11",
+          "min": 22,
+          "max": 26,
+          "chuvaMm": 26.0,
           "chuvaPct": 94,
           "rajada": 40,
           "resumo": "Chuva de manhã, temporal à tarde"
         },
         {
-          "data": "2026-12-11",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 25.7,
-          "chuvaPct": 91,
-          "rajada": 43,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
           "data": "2026-12-12",
           "min": 22,
           "max": 27,
-          "chuvaMm": 30.9,
-          "chuvaPct": 91,
-          "rajada": 45,
-          "resumo": "Chuva forte de manhã, pancadas à noite"
+          "chuvaMm": 17.9,
+          "chuvaPct": 93,
+          "rajada": 46,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-13",
           "min": 22,
-          "max": 27,
-          "chuvaMm": 9.0,
+          "max": 30,
+          "chuvaMm": 4.1,
           "chuvaPct": 86,
-          "rajada": 35,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "rajada": 46,
+          "resumo": "Sol e nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-14",
-          "min": 22,
+          "min": 23,
           "max": 28,
-          "chuvaMm": 15.0,
-          "chuvaPct": 88,
-          "rajada": 44,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 28.7,
-          "chuvaPct": 86,
-          "rajada": 46,
-          "resumo": "Chuva de manhã, temporal à tarde"
+          "chuvaMm": 15.8,
+          "chuvaPct": 90,
+          "rajada": 50,
+          "resumo": "Sol e nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-16",
           "min": 20,
-          "max": 24,
-          "chuvaMm": 7.5,
-          "chuvaPct": 66,
-          "rajada": 24,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 19,
-          "max": 25,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 33,
-          "resumo": "Muitas nuvens, sem chuva"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 0.0,
-          "chuvaPct": null,
-          "rajada": 45,
-          "resumo": "Nuvens à tarde, sem chuva"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 20,
           "max": 27,
-          "chuvaMm": 5.8,
-          "chuvaPct": 70,
-          "rajada": 50,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "chuvaMm": 6.7,
+          "chuvaPct": 72,
+          "rajada": 35,
+          "resumo": "Chuva o dia todo"
         },
         {
-          "data": "2026-12-20",
+          "data": "2026-12-21",
           "min": 21,
-          "max": 28,
-          "chuvaMm": 12.4,
-          "chuvaPct": 79,
-          "rajada": 29,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "max": 27,
+          "chuvaMm": 20.9,
+          "chuvaPct": 78,
+          "rajada": 47,
+          "resumo": "Sol e nuvens, chuva rápida"
         }
       ]
     },
     "Ivaiporã-PR": {
       "fonte": "Climatempo",
-      "atualizado": "2026-12-06T07:40:00-03:00",
+      "atualizado": "2026-12-07T07:40:00-03:00",
       "dias": [
-        {
-          "data": "2026-12-06",
-          "min": 17,
-          "max": 23,
-          "chuvaMm": 18.6,
-          "chuvaPct": 98,
-          "rajada": 24,
-          "resumo": "Sol cedo, chuva forte à tarde"
-        },
         {
           "data": "2026-12-07",
           "min": 19,
-          "max": 27,
-          "chuvaMm": 8.2,
-          "chuvaPct": 95,
-          "rajada": 25,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "max": 25,
+          "chuvaMm": 6.1,
+          "chuvaPct": 94,
+          "rajada": 20,
+          "resumo": "Sol com nuvens, chuva passageira"
         },
         {
           "data": "2026-12-08",
-          "min": 20,
+          "min": 19,
           "max": 28,
-          "chuvaMm": 2.2,
-          "chuvaPct": 89,
-          "rajada": 23,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "chuvaMm": 2.5,
+          "chuvaPct": 92,
+          "rajada": 24,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-09",
           "min": 21,
-          "max": 27,
-          "chuvaMm": 67.2,
-          "chuvaPct": 98,
-          "rajada": 33,
-          "resumo": "Chuva forte e trovoadas o dia todo"
+          "max": 25,
+          "chuvaMm": 31.9,
+          "chuvaPct": 97,
+          "rajada": 27,
+          "resumo": "Nublado, temporal à tarde"
         },
         {
           "data": "2026-12-10",
-          "min": 20,
+          "min": 19,
           "max": 25,
-          "chuvaMm": 48.4,
+          "chuvaMm": 37.6,
           "chuvaPct": 97,
-          "rajada": 30,
-          "resumo": "Chuva forte de manhã, pancadas"
+          "rajada": 33,
+          "resumo": "Chuva forte de manhã, pancadas à noite"
         },
         {
           "data": "2026-12-11",
-          "min": 20,
+          "min": 21,
           "max": 26,
-          "chuvaMm": 6.7,
-          "chuvaPct": 90,
-          "rajada": 32,
-          "resumo": "Muitas nuvens, pancadas à tarde"
+          "chuvaMm": 17.6,
+          "chuvaPct": 94,
+          "rajada": 28,
+          "resumo": "Nublado, chuva forte"
         },
         {
           "data": "2026-12-12",
           "min": 21,
-          "max": 25,
-          "chuvaMm": 19.5,
-          "chuvaPct": 92,
-          "rajada": 28,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "max": 26,
+          "chuvaMm": 22.0,
+          "chuvaPct": 93,
+          "rajada": 32,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-13",
           "min": 21,
-          "max": 27,
-          "chuvaMm": 9.0,
-          "chuvaPct": 90,
+          "max": 28,
+          "chuvaMm": 4.6,
+          "chuvaPct": 89,
           "rajada": 26,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-14",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 8.8,
-          "chuvaPct": 89,
-          "rajada": 27,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "min": 22,
+          "max": 28,
+          "chuvaMm": 13.2,
+          "chuvaPct": 90,
+          "rajada": 36,
+          "resumo": "Sol e nuvens, chuva rápida"
         },
         {
           "data": "2026-12-15",
           "min": 21,
-          "max": 25,
-          "chuvaMm": 28.5,
-          "chuvaPct": 89,
-          "rajada": 45,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "max": 26,
+          "chuvaMm": 58.4,
+          "chuvaPct": 90,
+          "rajada": 37,
+          "resumo": "Nublado, chuva forte"
         },
         {
           "data": "2026-12-16",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 13.6,
-          "chuvaPct": 79,
-          "rajada": 23,
-          "resumo": "Sol, nuvens e chuva rápida"
+          "min": 20,
+          "max": 22,
+          "chuvaMm": 21.0,
+          "chuvaPct": 83,
+          "rajada": 35,
+          "resumo": "Chuva o dia todo"
         },
         {
           "data": "2026-12-17",
-          "min": 19,
-          "max": 27,
-          "chuvaMm": 2.2,
-          "chuvaPct": 69,
-          "rajada": 33,
-          "resumo": "Chuva passageira, noite firme"
+          "min": 20,
+          "max": 26,
+          "chuvaMm": 29.2,
+          "chuvaPct": 74,
+          "rajada": 35,
+          "resumo": "Chuva de manhã, pancadas à noite"
         },
         {
           "data": "2026-12-18",
-          "min": 18,
-          "max": 27,
-          "chuvaMm": 0.5,
-          "chuvaPct": 63,
-          "rajada": 30,
-          "resumo": "Mais nuvens, pancadas à noite"
+          "min": 19,
+          "max": 26,
+          "chuvaMm": 2.2,
+          "chuvaPct": 50,
+          "rajada": 28,
+          "resumo": "Muitas nuvens, nublado"
         },
         {
           "data": "2026-12-19",
-          "min": 19,
+          "min": 20,
           "max": 26,
-          "chuvaMm": 23.1,
-          "chuvaPct": 75,
-          "rajada": 31,
-          "resumo": "Nublado, chuva forte à noite"
+          "chuvaMm": 4.9,
+          "chuvaPct": 77,
+          "rajada": 27,
+          "resumo": "Nuvens, pancadas à tarde"
         },
         {
           "data": "2026-12-20",
-          "min": 19,
+          "min": 20,
           "max": 28,
-          "chuvaMm": 43.6,
+          "chuvaMm": 8.9,
+          "chuvaPct": 81,
+          "rajada": 24,
+          "resumo": "Nuvens, pancadas à tarde"
+        },
+        {
+          "data": "2026-12-21",
+          "min": 20,
+          "max": 27,
+          "chuvaMm": 18.5,
           "chuvaPct": 83,
-          "rajada": 22,
-          "resumo": "Pancadas à tarde, temporal à noite"
+          "rajada": 39,
+          "resumo": "Sol e nuvens, chuva rápida"
         }
       ]
     }
