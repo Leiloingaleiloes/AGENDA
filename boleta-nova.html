@@ -157,8 +157,10 @@ body:not([data-aba=ini]) #bNovo{display:none}
 html.emb #rSinc,html.emb body[data-aba=ini] .sel,html.emb .hero img,html.emb #nuvemSt{display:none!important}
 body[data-aba=cmp] .sel{display:none!important}
 html.emb .kp4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}html.emb .kp4 b{font-size:1.55rem;line-height:1.1}
+@media(max-width:430px){html.emb .kp4 b{font-size:1.3rem}}
 details.acx{display:block;margin:0 0 6px}details.acx>summary{list-style:none;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1.5px solid #B4C6B9;border-radius:12px;font-weight:700;background:#fff}details.acx>summary::-webkit-details-marker{display:none}
 details.acx[open]{display:flex;flex-wrap:wrap;gap:8px}details.acx[open]>summary{flex:1 1 100%}
+@media(max-width:640px){.cpw .rt{width:100%;min-width:0}.cpw .rt th,.cpw .rt td{padding:8px 4px;font-size:.76rem}.cpw .rt th{font-size:.62rem;letter-spacing:.02em}.cpw .rt td:first-child{white-space:normal}.kp b{font-size:1.02rem}}
 .cpw .avs{background:#fff1de;border:1px solid #f0b060;color:#8a4600;border-radius:12px;padding:10px 14px;font-weight:600}.cpw .nt{color:#5D675F}
 .conf .cflist{display:grid;gap:2px;margin:6px 0 4px}.cfl{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line,#E2E5E1)}.cfl:first-child{border-top:0}
 .cfl i{font-style:normal;font-weight:700;text-align:center;font-size:1.1rem;color:#8a948c}.cfl.pr i{color:#1E8A43}.cfl b{display:block}.cfl small{display:block;color:#5D675F;font-size:.85rem}
@@ -527,7 +529,31 @@ async function lerPdf(file){
   }
   return {linhas:linhas,info:info,meta:meta};
 }
-return {lerPdf:lerPdf,loteN:loteN};
+/* relatório "LOTES VENDIDOS" do sistema da leiloeira (Lote, Vendedor, Comprador, Qtde, Sexo, Vlr. Unit., Valor Total, Prazo):
+   lê pela posição de cada coluna, porque nomes de vendedor e de comprador têm espaços */
+async function lerVendas(file){
+  var buf=new Uint8Array(await file.arrayBuffer()),doc=await abrirDoc(buf),rows=[],data="",nome="",total=null;
+  function br(t){var n=parseFloat(String(t).replace(/\./g,"").replace(",","."));return isNaN(n)?null:n}
+  for(var p=1;p<=doc.numPages;p++){
+    var page=await doc.getPage(p),tc=await page.getTextContent();
+    var its=tc.items.filter(function(i){return i.str&&i.str.trim()}).map(function(i){return {s:i.str.trim(),x:i.transform[4],y:i.transform[5]}});
+    var hv=its.find(function(i){return i.s==="Vendedor"}),hc=its.find(function(i){return i.s==="Comprador"}),hq=its.find(function(i){return i.s==="Qtde"});
+    its.forEach(function(i){if(!data){var m=i.s.match(/^(.*?)\s*-\s*(\d{2}\/\d{2}\/\d{4})$/);if(m){data=m[2];nome=m[1]}}
+      var mt=i.s.match(/Total Vendido\s*([\d.]+,\d\d)/);if(mt)total=br(mt[1])});
+    var tv=its.find(function(i){return i.s==="Total Vendido"});if(tv){var vz=its.filter(function(i){return Math.abs(i.y-tv.y)<3&&i.x>tv.x&&/^[\d.]+,\d\d$/.test(i.s)})[0];if(vz)total=br(vz.s)}
+    if(!hv||!hc||!hq)continue;
+    var ancoras=its.filter(function(i){return /^\d{3}$/.test(i.s)&&i.x<hv.x-8});
+    ancoras.forEach(function(a){
+      var ln=its.filter(function(i){return Math.abs(i.y-a.y)<3&&i!==a}).sort(function(x,y){return x.x-y.x});
+      function col(x0,x1){return ln.filter(function(i){return i.x>=x0&&i.x<x1}).map(function(i){return i.s}).join(" ")}
+      var vend=col(hv.x-6,hc.x-6),comp=col(hc.x-6,hq.x-6),resto=ln.filter(function(i){return i.x>=hq.x-8});
+      var q=parseInt(resto[0]&&resto[0].s,10),sx=(resto[1]&&resto[1].s)||"",un=br(resto[2]&&resto[2].s),tt=br(resto[3]&&resto[3].s),pz=resto.slice(4).map(function(i){return i.s}).join(" ");
+      if(!(q>0)||!/^[MF]$/.test(sx)||un==null)return;
+      rows.push({lote:parseInt(a.s,10),vend:vend,comp:comp,q:q,sexo:sx,unit:un,total:tt,prazo:pz})});
+  }
+  return {rows:rows,data:data,nome:nome,total:total};
+}
+return {lerPdf:lerPdf,loteN:loteN,lerVendas:lerVendas};
 })();
 </script>
 <script src="vendor/jspdf/jspdf.umd.min.js"></script>
@@ -917,7 +943,7 @@ function compradoresHtml(){
   var ks=Object.keys(A).sort(function(a,b){return A[b].v-A[a].v}),pk=function(a){return MEDIA==="kg"?(a.kg?a.v/a.kg:0):(a.nl?a.sl/a.nl:0)};
   var tot=ks.reduce(function(t,k){t.n+=A[k].n;t.cab+=A[k].cab;t.v+=A[k].v;return t},{n:0,cab:0,v:0});
   return '<div class="cpw">'+(sem?'<p class="avs">'+sem+(sem===1?' lote vendido está':' lotes vendidos estão')+' sem comprador. Preencha na aba Lotes (ou anexe o PDF dos compradores).</p>':'')+
-   (ks.length?'<div class="tw"><table class="rt"><thead><tr><th>Comprador</th><th class="n">Lotes</th><th class="n">Cabeças</th><th class="n">Valor</th><th class="n">R$/kg</th></tr></thead><tbody>'+ks.map(function(k){var a=A[k];return '<tr><td>'+esc(k)+'</td><td class="n">'+a.n+'</td><td class="n">'+a.cab+'</td><td class="n">'+brl(a.v)+'</td><td class="n">'+f2(pk(a))+'</td></tr>'}).join("")+'</tbody><tfoot><tr><td>'+ks.length+' compradores</td><td class="n">'+tot.n+'</td><td class="n">'+tot.cab+'</td><td class="n">'+brl(tot.v)+'</td><td></td></tr></tfoot></table></div>':'<div class="vazio"><b>Nenhum comprador preenchido</b>Preencha o comprador de cada lote na aba Lotes.</div>')+
+   (ks.length?'<div class="tw"><table class="rt"><thead><tr><th>Comprador</th><th class="n">Lotes</th><th class="n">Cabeças</th><th class="n">Valor (R$)</th><th class="n">R$/kg</th></tr></thead><tbody>'+ks.map(function(k){var a=A[k];return '<tr><td>'+esc(k)+'</td><td class="n">'+a.n+'</td><td class="n">'+a.cab+'</td><td class="n">'+Math.round(a.v).toLocaleString("pt-BR")+'</td><td class="n">'+f2(pk(a))+'</td></tr>'}).join("")+'</tbody><tfoot><tr><td>'+ks.length+' compradores</td><td class="n">'+tot.n+'</td><td class="n">'+tot.cab+'</td><td class="n">'+Math.round(tot.v).toLocaleString("pt-BR")+'</td><td></td></tr></tfoot></table></div>':'<div class="vazio"><b>Nenhum comprador preenchido</b>Preencha o comprador de cada lote na aba Lotes.</div>')+
    (nd?'<p class="nt">Doações: '+nd+(nd===1?' lote':' lotes')+' · '+brl(doa)+' (sem comissão)</p>':'')+'</div>'}
 function relatorio(m){$("pos").textContent="";var comp=GRF.ver==="compradores",graf=GRF.ver==="graficos"&&temGraficos(),c=com(),K=calc(),pT=K.pc+K.pv,ct=contas();
   var st0=RF.sc;
@@ -1220,10 +1246,45 @@ function juntaNaSessao(alvo,nova,comValores){
   alvo.alterado=new Date().toISOString();return {mud:mud,novos:novos}}
 function posDoDia(d){if(!d)return null;for(var k in DB.pos)if(DB.pos[k].data===d)return DB.pos[k];return null}
 function posDePdf(x){x.fase="pos";x.aoVivo=false;x.encerrado=x.encerrado||new Date().toISOString();x.posN=marcados(x);x.cp=x.cp||{};x.doa=x.doa||{};return x}
+/* relatório de vendas: preenche comprador e doação de cada lote e o lance que estiver faltando; não troca lance que já existe (só avisa) */
+function vendasNoPos(vv){
+  var dt=isoData(vv.data),al=dt?posDoDia(dt):null;
+  if(al){if(!S||S.id!==al.id)abrirPos(al.id)}
+  else if(!ehPos()||!S){msg("Não achei no Pós-leilão o leilão de "+(vv.data||"data desconhecida")+". Abra esse leilão aqui e anexe o PDF de novo.","err");return}
+  else if(dt&&S.data&&S.data!==dt&&!confirm("Esse PDF é do leilão de "+vv.data+", mas o aberto aqui é "+titulo(S)+". Aplicar neste mesmo assim?"))return;
+  tab="rel";marcaTab();
+  S.cp=S.cp||{};S.doa=S.doa||{};S.la=S.la||{};S.st=S.st||{};
+  var fat=0,cab=0,cps=0,lan=[],dif=[],doa=[],novos=[],volta=[],tem={};
+  vv.rows.forEach(function(r){
+    var x=L.find(function(y){return y.l===r.lote});
+    fat+=r.unit*r.q;cab+=r.q;tem[r.lote]=1;
+    if(!x){novos.push(r.lote);return}
+    var la=r.unit/3;
+    if(S.st[x.l]==="R")volta.push(x.l);
+    S.st[x.l]="V";
+    if(!S.la[x.l]){S.la[x.l]=la;lan.push(x.l)}else if(Math.abs(S.la[x.l]-la)>0.01)dif.push(x.l);
+    if(r.comp){if(S.cp[x.l]!==r.comp)cps++;S.cp[x.l]=r.comp;guardaComprador(r.comp)}
+    if(/^DOA/i.test(r.vend)&&!S.doa[x.l]){S.doa[x.l]=true;doa.push(x.l)}
+  });
+  var semPdf=L.filter(function(x){return S.st[x.l]==="V"&&!tem[x.l]}).map(function(x){return x.l});
+  salva();render();
+  var fl=function(a){return a.map(z).join(", ")};
+  var m=vv.rows.length+" lotes vendidos lidos ("+cab+" cab.): compradores de "+cps+" lotes preenchidos"+(lan.length?"; lance preenchido no lote "+fl(lan):"")+(doa.length?"; doação marcada em "+fl(doa):"")+".";
+  var av=[];
+  if(dif.length)av.push("Lance diferente do PDF (não mexi) em "+fl(dif));
+  if(volta.length)av.push("Estavam como retorno e passaram para vendido: "+fl(volta));
+  if(semPdf.length)av.push("Vendidos aqui e fora do PDF: "+fl(semPdf));
+  if(novos.length)av.push("Lotes do PDF que não existem aqui: "+fl(novos));
+  var tot=0;L.forEach(function(x){if(S.st[x.l]==="V")tot+=(S.la[x.l]||0)*3*x.q});
+  if(vv.total!=null)av.push(Math.abs(tot-vv.total)<1?"Total confere com o PDF: "+brl(vv.total):"Total daqui "+brl(tot)+" × PDF "+brl(vv.total)+" (veja os avisos)");
+  msg(m+" "+av.join(". ")+".",dif.length||semPdf.length||novos.length||(vv.total!=null&&Math.abs(tot-vv.total)>=1)?"err":"bom");
+}
 async function anexarPdf(f){if(!ehPos()){tab="rel";marcaTab()}
   msg("Lendo o PDF…");
   try{
     var r=await LEPDF.lerPdf(f),kw=r.meta&&r.meta.info&&r.meta.info.Keywords||"";
+    /* 0) relatório de lotes vendidos (compradores, lances e doações) do sistema da leiloeira */
+    if((r.linhas||[]).some(function(t){return /RELAT[ÓO]RIO DE LOTES VENDIDOS/i.test(t)})){var vv=await LEPDF.lerVendas(f);if(vv.rows.length){vendasNoPos(vv);return}}
     /* 1) PDF da boleta com os dados completos */
     if(/^LEILOINGA-BOLETA:/.test(kw)){var x=JSON.parse(b64dec(kw.slice(17)));x.st=x.st||{};x.la=x.la||{};x.qm=x.qm||{};x.cur=x.cur||0;x.fase="pos";x.aoVivo=false;x.encerrado=x.encerrado||x.finalizado||new Date().toISOString();x.posN=marcados(x);
       var ja=DB.pos[x.id];if(ja&&(ja.alterado||"")>(x.alterado||"")&&!confirm("Este aparelho tem uma versão mais nova deste leilão. Trocar pela do PDF?")){abrirPos(ja.id);tab="rel";marcaTab();render();msg("Mantive a versão deste aparelho.");return}
