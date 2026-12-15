@@ -1,1351 +1,1231 @@
 {
-  "atualizadoEm": "2026-12-14T07:50:00-03:00",
-  "observacao": "Sem mudança de leilões; removidos os de 11/12. Marquinho 16/12: agora ~15 mm (90%) no dia, véspera 15/12 com temporal (~89 mm). Panorama ainda sem agenda (/agenda 404), mantida. Climatempo 14 a 28/12 (Laranjeiras com dias sem dados); Agrolink desatualizado (Hoje = 13/12), sem mm2.",
-  "leiloes": [
-    {
-      "id": "pr-2026-12-12-quedas",
-      "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
-      "cidade": "Quedas do Iguaçu-PR",
-      "data": "2026-12-12",
-      "hora": "14:00",
-      "leiloeira": "Pampa Remates",
-      "nome": "Leilão de Gado Geral",
-      "pagina": "https://www.pamparemates.com.br/leilao/2009/leilao-de-gado-geral--12-12-2026",
-      "youtube": "https://www.youtube.com/watch?v=wb82c65UqtU"
-    },
-    {
-      "id": "li-2026-12-12-palmital",
-      "leiloeira": "Leiloingá",
-      "nome": "Leilão Especial Fim de Ano – Gado de Corte",
-      "data": "2026-12-12",
-      "hora": "14:30",
-      "cidade": "Palmital-PR",
-      "local": "Recinto de Leilões",
-      "pagina": "https://www.leiloinga.com.br/leilao/leilao-especial-fim-de-ano-palmital-pr-131",
-      "youtube": "https://www.youtube.com/watch?v=QUGkXNSWWdw",
-      "canal": "https://www.youtube.com/channel/UCO1C4K1sw8uBCpYDjGH2scg",
-      "banner": "https://www.leiloinga.com.br/uploads/images/2026/12/leilao-especial-fim-de-ano-palmital-pr-131-1796309293.png",
-      "bannerLocal": "banners/li-2026-12-12-palmital.png",
-      "bannerGenerico": false
-    },
-    {
-      "id": "pa-2026-12-13-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2026-12-13",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "ga-2026-12-15-candoi",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Candói-PR",
-      "data": "2026-12-15",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null
-    },
-    {
-      "id": "pr-2026-12-15-vargem",
-      "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
-      "cidade": "Vargem-SC",
-      "data": "2026-12-15",
-      "hora": "19:00",
-      "leiloeira": "Pampa Remates",
-      "nome": "Leilão Angus na Origem",
-      "pagina": "https://www.pamparemates.com.br/leilao/2014/leilao-angus-na-origem---31-12-1969",
-      "youtube": "https://www.youtube.com/watch?v=-WaMib2eq5k"
-    },
-    {
-      "id": "pr-2026-12-16-vargem",
-      "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
-      "cidade": "Vargem-SC",
-      "data": "2026-12-16",
-      "hora": "19:00",
-      "leiloeira": "Pampa Remates",
-      "nome": "Leilão Angus na Origem",
-      "pagina": "https://www.pamparemates.com.br/leilao/2015/leilao-angus-na-origem---31-12-1969",
-      "youtube": "https://www.youtube.com/watch?v=hQ_6Wa47CB8"
-    },
-    {
-      "id": "li-2026-12-16-marquinho",
-      "leiloeira": "Leiloingá",
-      "nome": "Leilão Especial Fim de Ano",
-      "data": "2026-12-16",
-      "hora": "19:30",
-      "cidade": "Marquinho-PR",
-      "local": "Recinto Admar Meurer",
-      "pagina": "https://www.leiloinga.com.br/leilao/leilao-especial-fim-de-ano-marquinho-pr",
-      "youtube": null,
-      "canal": "https://www.youtube.com/channel/UCO1C4K1sw8uBCpYDjGH2scg",
-      "banner": "https://www.leiloinga.com.br/uploads/images/2026/12/leilao-especial-fim-de-ano-marquinho-pr-1796309361.jpeg",
-      "bannerLocal": "banners/li-2026-12-16-marquinho.jpg",
-      "bannerGenerico": false
-    },
-    {
-      "id": "pr-2026-12-17-doisvizinhos",
-      "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
-      "cidade": "Dois Vizinhos-PR",
-      "data": "2026-12-17",
-      "hora": "19:00",
-      "leiloeira": "Pampa Remates",
-      "nome": "45° Leilão Virtual Parceiros da Pecuária",
-      "pagina": "https://www.pamparemates.com.br/leilao/2010/45°-leilao-virtual-parceiros-da-pecuaria--17-12-2026",
-      "youtube": null
-    },
-    {
-      "id": "pa-2026-12-20-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2026-12-20",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-01-10-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-01-10",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "ga-2027-01-12-candoi",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Candói-PR",
-      "data": "2027-01-12",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-01-17-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-01-17",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "ga-2027-01-17-turvo",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Turvo-PR",
-      "data": "2027-01-17",
-      "hora": "15:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null
-    },
-    {
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Candói-PR",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null,
-      "id": "ga-2027-01-19-candoi",
-      "data": "2027-01-19"
-    },
-    {
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "leiloeira": "Panorama",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null,
-      "id": "pa-2027-01-20-virtual",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-01-20",
-      "hora": "09:00",
-      "nome": "Produshow Pitanga"
-    },
-    {
-      "id": "ga-2027-01-22-guarapuava",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Guarapuava-PR",
-      "data": "2027-01-22",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-01-24-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-01-24",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Candói-PR",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null,
-      "id": "ga-2027-01-26-candoi",
-      "data": "2027-01-26"
-    },
-    {
-      "id": "ga-2027-01-29-candidodeabreu",
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
-      "cidade": "Cândido de Abreu-PR",
-      "data": "2027-01-29",
-      "hora": "19:00",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-01-30-douradina",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Douradina-PR",
-      "data": "2027-01-30",
-      "hora": "13:00",
-      "leiloeira": "Panorama",
-      "nome": "1° Leilão Elite do Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-01-31-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-01-31",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "leiloeira": "Panorama",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null,
-      "id": "pa-2027-02-01-cascavel",
-      "cidade": "Cascavel-PR",
-      "data": "2027-02-01",
-      "hora": "08:00",
-      "nome": "Show Rural Coopavel",
-      "local": "Show Rural"
-    },
-    {
-      "id": "pa-2027-02-07-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-02-07",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "ga-2027-02-12-pontagrossa",
-      "leiloeira": "Gralha Azul",
-      "nome": "Leilão Gado Geral",
-      "data": "2027-02-12",
-      "hora": "19:00",
-      "cidade": "Ponta Grossa-PR",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null,
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g"
-    },
-    {
-      "id": "pa-2027-02-14-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-02-14",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-02-20-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-02-20",
-      "hora": "14:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Agropecuária A&B",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-02-21-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-02-21",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "pa-2027-02-28-virtual",
-      "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
-      "cidade": "Virtual (Cascavel-PR)",
-      "data": "2027-02-28",
-      "hora": "09:00",
-      "leiloeira": "Panorama",
-      "nome": "Leilão Virtual Gado de Corte",
-      "pagina": "https://panoramaleiloes.com.br/#agenda",
-      "youtube": null
-    },
-    {
-      "id": "ga-2027-04-10-pontagrossa",
-      "leiloeira": "Gralha Azul",
-      "nome": "Feira de Bezerros",
-      "data": "2027-04-10",
-      "hora": "19:00",
-      "cidade": "Ponta Grossa-PR",
-      "pagina": "https://gralhaazulleiloes.com.br/auctions",
-      "youtube": null,
-      "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g"
-    }
-  ],
-  "previsao": {
-    "li-2026-12-12-palmital": {
-      "cidade": "Palmital-PR",
-      "data": "2026-12-12",
-      "min": 19,
-      "max": 25,
-      "chuvaPct": 98,
-      "chuvaMm": 4.5,
-      "rajada": 34,
-      "resumo": "Sol, nuvens e chuva rápida",
-      "alerta": "Chuva 98% (~5 mm, chuva rápida à tarde e à noite). 13/12 (embarque): pancadas, 93%; 14/12 rajadas até 49 km/h.",
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-12T07:45:00-03:00"
-    },
-    "li-2026-12-16-marquinho": {
-      "cidade": "Marquinho-PR",
-      "data": "2026-12-16",
-      "min": 18,
-      "max": 26,
-      "chuvaPct": 90,
-      "chuvaMm": 15.1,
-      "rajada": 23,
-      "resumo": "Sol, nuvens e chuva rápida",
-      "alerta": "Chuva 90% (~15 mm, chuva rápida dia e noite). 15/12 (véspera): temporal com trovoadas, ~89 mm. 17/12 (embarque) firme.",
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00"
-    }
+ "atualizadoEm": "2026-12-15T07:50:00-03:00",
+ "observacao": "Removido leilão de 12/12. Gralha Azul: trocadas as datas de Cândido de Abreu (22/01) e Guarapuava (29/01) conforme o site. Pampa (503) e Panorama (404) fora do ar, mantidos. Climatempo até 29/12 (Marquinho só até 20/12); sem Agrolink.",
+ "leiloes": [
+  {
+   "id": "pa-2026-12-13-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2026-12-13",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
   },
-  "clima": {
-    "Laranjeiras do Sul-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 8.0,
-          "chuvaPct": 92,
-          "rajada": 55,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 20,
-          "max": 22,
-          "chuvaMm": 104.9,
-          "chuvaPct": 99,
-          "rajada": 30,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-17",
-          "min": 18,
-          "max": 29,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-18",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 2.9,
-          "chuvaPct": 59,
-          "rajada": 23,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 18.6,
-          "chuvaPct": 83,
-          "rajada": 38,
-          "resumo": "Chuva forte cedo, depois sol"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-21",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-22",
-          "min": 21,
-          "max": 23,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-23",
-          "min": 20,
-          "max": 27,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-24",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 7.7,
-          "chuvaPct": 88,
-          "rajada": 23,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-26",
-          "min": 21,
-          "max": 30,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-27",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": null,
-          "chuvaPct": null,
-          "rajada": null,
-          "resumo": null
-        },
-        {
-          "data": "2026-12-28",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 28.3,
-          "chuvaPct": 88,
-          "rajada": 34,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Cantagalo-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 7.0,
-          "chuvaPct": 92,
-          "rajada": 54,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 19,
-          "max": 22,
-          "chuvaMm": 120.5,
-          "chuvaPct": 98,
-          "rajada": 33,
-          "resumo": "Temporal: chuva forte e trovoadas"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 12.2,
-          "chuvaPct": 90,
-          "rajada": 26,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 18,
-          "max": 28,
-          "chuvaMm": 1.1,
-          "chuvaPct": 58,
-          "rajada": 26,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 2.4,
-          "chuvaPct": 57,
-          "rajada": 24,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 18.2,
-          "chuvaPct": 83,
-          "rajada": 36,
-          "resumo": "Chuva forte cedo, depois sol"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 30.9,
-          "chuvaPct": 91,
-          "rajada": 38,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 15.4,
-          "chuvaPct": 91,
-          "rajada": 30,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 20.5,
-          "chuvaPct": 93,
-          "rajada": 33,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 20,
-          "max": 27,
-          "chuvaMm": 7.1,
-          "chuvaPct": 92,
-          "rajada": 32,
-          "resumo": "Nublado, chuvisco cedo, sol à tarde"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 7.1,
-          "chuvaPct": 91,
-          "rajada": 24,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": 14.7,
-          "chuvaPct": 91,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": 4.3,
-          "chuvaPct": 85,
-          "rajada": 37,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 13.2,
-          "chuvaPct": 89,
-          "rajada": 25,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 18.8,
-          "chuvaPct": 89,
-          "rajada": 32,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Palmital-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 22,
-          "max": 27,
-          "chuvaMm": 12.7,
-          "chuvaPct": 93,
-          "rajada": 48,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 68.4,
-          "chuvaPct": 98,
-          "rajada": 37,
-          "resumo": "Temporal: chuva forte e trovoadas"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 18,
-          "max": 25,
-          "chuvaMm": 14.3,
-          "chuvaPct": 90,
-          "rajada": 22,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 18,
-          "max": 28,
-          "chuvaMm": 1.5,
-          "chuvaPct": 67,
-          "rajada": 20,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 5.7,
-          "chuvaPct": 61,
-          "rajada": 25,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 31.2,
-          "chuvaPct": 85,
-          "rajada": 31,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 29.1,
-          "chuvaPct": 91,
-          "rajada": 34,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 10.7,
-          "chuvaPct": 91,
-          "rajada": 26,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 12.9,
-          "chuvaPct": 93,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 8.5,
-          "chuvaPct": 89,
-          "rajada": 32,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 16.8,
-          "chuvaPct": 89,
-          "rajada": 27,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": 15.3,
-          "chuvaPct": 91,
-          "rajada": 27,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 4.5,
-          "chuvaPct": 85,
-          "rajada": 41,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 13.1,
-          "chuvaPct": 83,
-          "rajada": 23,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 24.1,
-          "chuvaPct": 87,
-          "rajada": 32,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Marquinho-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 22,
-          "max": 28,
-          "chuvaMm": 12.1,
-          "chuvaPct": 93,
-          "rajada": 51,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 88.8,
-          "chuvaPct": 98,
-          "rajada": 37,
-          "resumo": "Temporal: chuva forte e trovoadas"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 18,
-          "max": 26,
-          "chuvaMm": 15.1,
-          "chuvaPct": 90,
-          "rajada": 23,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 18,
-          "max": 29,
-          "chuvaMm": 1.6,
-          "chuvaPct": 63,
-          "rajada": 19,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 4.5,
-          "chuvaPct": 62,
-          "rajada": 26,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 27.7,
-          "chuvaPct": 84,
-          "rajada": 34,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 31.9,
-          "chuvaPct": 91,
-          "rajada": 32,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 9.6,
-          "chuvaPct": 90,
-          "rajada": 25,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 21,
-          "max": 23,
-          "chuvaMm": 11.9,
-          "chuvaPct": 92,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 20,
-          "max": 27,
-          "chuvaMm": 8.6,
-          "chuvaPct": 91,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 13.5,
-          "chuvaPct": 89,
-          "rajada": 25,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": 11.4,
-          "chuvaPct": 90,
-          "rajada": 28,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 2.4,
-          "chuvaPct": 85,
-          "rajada": 41,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 15.7,
-          "chuvaPct": 88,
-          "rajada": 24,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 29.2,
-          "chuvaPct": 89,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Guaraniaçu-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 10.5,
-          "chuvaPct": 91,
-          "rajada": 54,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 20,
-          "max": 23,
-          "chuvaMm": 87.4,
-          "chuvaPct": 99,
-          "rajada": 33,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 18,
-          "max": 27,
-          "chuvaMm": 5.2,
-          "chuvaPct": 88,
-          "rajada": 19,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 19,
-          "max": 29,
-          "chuvaMm": 0.4,
-          "chuvaPct": 52,
-          "rajada": 17,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 20,
-          "max": 28,
-          "chuvaMm": 7.3,
-          "chuvaPct": 65,
-          "rajada": 30,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 26.6,
-          "chuvaPct": 83,
-          "rajada": 37,
-          "resumo": "Chuva forte cedo, depois sol"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 24,
-          "chuvaMm": 39.9,
-          "chuvaPct": 90,
-          "rajada": 33,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 8.0,
-          "chuvaPct": 89,
-          "rajada": 35,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 14.1,
-          "chuvaPct": 91,
-          "rajada": 30,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 6.8,
-          "chuvaPct": 88,
-          "rajada": 32,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 10.6,
-          "chuvaPct": 86,
-          "rajada": 24,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 20,
-          "max": 29,
-          "chuvaMm": 5.5,
-          "chuvaPct": 91,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 22,
-          "max": 29,
-          "chuvaMm": 1.1,
-          "chuvaPct": 84,
-          "rajada": 46,
-          "resumo": "Muitas nuvens, pancadas à noite"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 10.7,
-          "chuvaPct": 85,
-          "rajada": 27,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 42.3,
-          "chuvaPct": 83,
-          "rajada": 34,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    },
-    "Toledo-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 23,
-          "max": 29,
-          "chuvaMm": 12.6,
-          "chuvaPct": 88,
-          "rajada": 54,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 65.0,
-          "chuvaPct": 99,
-          "rajada": 38,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 19,
-          "max": 28,
-          "chuvaMm": 1.8,
-          "chuvaPct": 87,
-          "rajada": 11,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 21,
-          "max": 30,
-          "chuvaMm": 0.4,
-          "chuvaPct": 50,
-          "rajada": 19,
-          "resumo": "Sol, nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 22,
-          "max": 29,
-          "chuvaMm": 7.8,
-          "chuvaPct": 69,
-          "rajada": 29,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 22,
-          "max": 26,
-          "chuvaMm": 31.5,
-          "chuvaPct": 87,
-          "rajada": 37,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 38.9,
-          "chuvaPct": 90,
-          "rajada": 35,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 22,
-          "max": 27,
-          "chuvaMm": 10.8,
-          "chuvaPct": 88,
-          "rajada": 30,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 22,
-          "max": 25,
-          "chuvaMm": 29.2,
-          "chuvaPct": 88,
-          "rajada": 36,
-          "resumo": "Chuva cedo, trovoadas à tarde"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 22,
-          "max": 29,
-          "chuvaMm": 5.3,
-          "chuvaPct": 83,
-          "rajada": 36,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 23,
-          "max": 27,
-          "chuvaMm": 10.1,
-          "chuvaPct": 83,
-          "rajada": 30,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 22,
-          "max": 29,
-          "chuvaMm": 4.6,
-          "chuvaPct": 88,
-          "rajada": 41,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 24,
-          "max": 29,
-          "chuvaMm": 3.6,
-          "chuvaPct": 80,
-          "rajada": 52,
-          "resumo": "Muitas nuvens, pancadas à noite"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 21,
-          "max": 28,
-          "chuvaMm": 6.2,
-          "chuvaPct": 72,
-          "rajada": 34,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 22,
-          "max": 26,
-          "chuvaMm": 70.8,
-          "chuvaPct": 80,
-          "rajada": 34,
-          "resumo": "Chuva forte cedo, depois sol"
-        }
-      ]
-    },
-    "Ivaiporã-PR": {
-      "fonte": "Climatempo",
-      "atualizado": "2026-12-14T07:50:00-03:00",
-      "dias": [
-        {
-          "data": "2026-12-14",
-          "min": 22,
-          "max": 29,
-          "chuvaMm": 11.5,
-          "chuvaPct": 90,
-          "rajada": 42,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-15",
-          "min": 21,
-          "max": 25,
-          "chuvaMm": 38.0,
-          "chuvaPct": 97,
-          "rajada": 39,
-          "resumo": "Nublado com chuva forte"
-        },
-        {
-          "data": "2026-12-16",
-          "min": 20,
-          "max": 25,
-          "chuvaMm": 17.4,
-          "chuvaPct": 94,
-          "rajada": 23,
-          "resumo": "Chuva forte cedo, depois sol"
-        },
-        {
-          "data": "2026-12-17",
-          "min": 20,
-          "max": 28,
-          "chuvaMm": 2.4,
-          "chuvaPct": 76,
-          "rajada": 21,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-18",
-          "min": 20,
-          "max": 28,
-          "chuvaMm": 8.2,
-          "chuvaPct": 61,
-          "rajada": 24,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-19",
-          "min": 21,
-          "max": 26,
-          "chuvaMm": 43.6,
-          "chuvaPct": 86,
-          "rajada": 30,
-          "resumo": "Nublado, chuva e trovoadas à tarde"
-        },
-        {
-          "data": "2026-12-20",
-          "min": 20,
-          "max": 26,
-          "chuvaMm": 17.7,
-          "chuvaPct": 89,
-          "rajada": 40,
-          "resumo": "Chuva forte cedo, depois sol"
-        },
-        {
-          "data": "2026-12-21",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 8.1,
-          "chuvaPct": 91,
-          "rajada": 21,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-22",
-          "min": 21,
-          "max": 24,
-          "chuvaMm": 21.0,
-          "chuvaPct": 92,
-          "rajada": 28,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-23",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 6.0,
-          "chuvaPct": 90,
-          "rajada": 31,
-          "resumo": "Muitas nuvens e pancadas à tarde"
-        },
-        {
-          "data": "2026-12-24",
-          "min": 22,
-          "max": 27,
-          "chuvaMm": 15.6,
-          "chuvaPct": 88,
-          "rajada": 19,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-25",
-          "min": 21,
-          "max": 29,
-          "chuvaMm": 7.1,
-          "chuvaPct": 87,
-          "rajada": 23,
-          "resumo": "Muitas nuvens, pancadas à noite"
-        },
-        {
-          "data": "2026-12-26",
-          "min": 22,
-          "max": 30,
-          "chuvaMm": 9.7,
-          "chuvaPct": 84,
-          "rajada": 31,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-27",
-          "min": 22,
-          "max": 27,
-          "chuvaMm": 9.5,
-          "chuvaPct": 84,
-          "rajada": 19,
-          "resumo": "Sol, nuvens e chuva rápida"
-        },
-        {
-          "data": "2026-12-28",
-          "min": 21,
-          "max": 27,
-          "chuvaMm": 15.6,
-          "chuvaPct": 83,
-          "rajada": 23,
-          "resumo": "Sol, nuvens e chuva rápida"
-        }
-      ]
-    }
+  {
+   "id": "ga-2026-12-15-candoi",
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Candói-PR",
+   "data": "2026-12-15",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null
+  },
+  {
+   "id": "pr-2026-12-15-vargem",
+   "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
+   "cidade": "Vargem-SC",
+   "data": "2026-12-15",
+   "hora": "19:00",
+   "leiloeira": "Pampa Remates",
+   "nome": "Leilão Angus na Origem",
+   "pagina": "https://www.pamparemates.com.br/leilao/2014/leilao-angus-na-origem---31-12-1969",
+   "youtube": "https://www.youtube.com/watch?v=-WaMib2eq5k"
+  },
+  {
+   "id": "pr-2026-12-16-vargem",
+   "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
+   "cidade": "Vargem-SC",
+   "data": "2026-12-16",
+   "hora": "19:00",
+   "leiloeira": "Pampa Remates",
+   "nome": "Leilão Angus na Origem",
+   "pagina": "https://www.pamparemates.com.br/leilao/2015/leilao-angus-na-origem---31-12-1969",
+   "youtube": "https://www.youtube.com/watch?v=hQ_6Wa47CB8"
+  },
+  {
+   "id": "li-2026-12-16-marquinho",
+   "leiloeira": "Leiloingá",
+   "nome": "Leilão Especial Fim de Ano",
+   "data": "2026-12-16",
+   "hora": "19:30",
+   "cidade": "Marquinho-PR",
+   "local": "Recinto Admar Meurer",
+   "pagina": "https://www.leiloinga.com.br/leilao/leilao-especial-fim-de-ano-marquinho-pr",
+   "youtube": null,
+   "canal": "https://www.youtube.com/channel/UCO1C4K1sw8uBCpYDjGH2scg",
+   "banner": "https://www.leiloinga.com.br/uploads/images/2026/12/leilao-especial-fim-de-ano-marquinho-pr-1796309361.jpeg",
+   "bannerLocal": "banners/li-2026-12-16-marquinho.jpg",
+   "bannerGenerico": false
+  },
+  {
+   "id": "pr-2026-12-17-doisvizinhos",
+   "canal": "https://www.youtube.com/c/CANALPAMPAREMATES",
+   "cidade": "Dois Vizinhos-PR",
+   "data": "2026-12-17",
+   "hora": "19:00",
+   "leiloeira": "Pampa Remates",
+   "nome": "45° Leilão Virtual Parceiros da Pecuária",
+   "pagina": "https://www.pamparemates.com.br/leilao/2010/45°-leilao-virtual-parceiros-da-pecuaria--17-12-2026",
+   "youtube": null
+  },
+  {
+   "id": "pa-2026-12-20-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2026-12-20",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-01-10-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-01-10",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "ga-2027-01-12-candoi",
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Candói-PR",
+   "data": "2027-01-12",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-01-17-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-01-17",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "ga-2027-01-17-turvo",
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Turvo-PR",
+   "data": "2027-01-17",
+   "hora": "15:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null
+  },
+  {
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Candói-PR",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null,
+   "id": "ga-2027-01-19-candoi",
+   "data": "2027-01-19"
+  },
+  {
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "leiloeira": "Panorama",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null,
+   "id": "pa-2027-01-20-virtual",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-01-20",
+   "hora": "09:00",
+   "nome": "Produshow Pitanga"
+  },
+  {
+   "id": "ga-2027-01-22-candidodeabreu",
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Cândido de Abreu-PR",
+   "data": "2027-01-22",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-01-24-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-01-24",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Candói-PR",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null,
+   "id": "ga-2027-01-26-candoi",
+   "data": "2027-01-26"
+  },
+  {
+   "id": "ga-2027-01-29-guarapuava",
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g",
+   "cidade": "Guarapuava-PR",
+   "data": "2027-01-29",
+   "hora": "19:00",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-01-30-douradina",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Douradina-PR",
+   "data": "2027-01-30",
+   "hora": "13:00",
+   "leiloeira": "Panorama",
+   "nome": "1° Leilão Elite do Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-01-31-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-01-31",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "leiloeira": "Panorama",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null,
+   "id": "pa-2027-02-01-cascavel",
+   "cidade": "Cascavel-PR",
+   "data": "2027-02-01",
+   "hora": "08:00",
+   "nome": "Show Rural Coopavel",
+   "local": "Show Rural"
+  },
+  {
+   "id": "pa-2027-02-07-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-02-07",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "ga-2027-02-12-pontagrossa",
+   "leiloeira": "Gralha Azul",
+   "nome": "Leilão Gado Geral",
+   "data": "2027-02-12",
+   "hora": "19:00",
+   "cidade": "Ponta Grossa-PR",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null,
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g"
+  },
+  {
+   "id": "pa-2027-02-14-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-02-14",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-02-20-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-02-20",
+   "hora": "14:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Agropecuária A&B",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-02-21-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-02-21",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "pa-2027-02-28-virtual",
+   "canal": "https://www.youtube.com/channel/UC8Vh7MbJbHrCx0KquOUaUNA",
+   "cidade": "Virtual (Cascavel-PR)",
+   "data": "2027-02-28",
+   "hora": "09:00",
+   "leiloeira": "Panorama",
+   "nome": "Leilão Virtual Gado de Corte",
+   "pagina": "https://panoramaleiloes.com.br/#agenda",
+   "youtube": null
+  },
+  {
+   "id": "ga-2027-04-10-pontagrossa",
+   "leiloeira": "Gralha Azul",
+   "nome": "Feira de Bezerros",
+   "data": "2027-04-10",
+   "hora": "19:00",
+   "cidade": "Ponta Grossa-PR",
+   "pagina": "https://gralhaazulleiloes.com.br/auctions",
+   "youtube": null,
+   "canal": "https://www.youtube.com/channel/UCvBX7h1bHDiJZ53H65vK83g"
   }
+ ],
+ "previsao": {
+  "li-2026-12-16-marquinho": {
+   "cidade": "Marquinho-PR",
+   "data": "2026-12-16",
+   "min": 18,
+   "max": 26,
+   "chuvaPct": 90,
+   "chuvaMm": 15.1,
+   "rajada": null,
+   "resumo": "Sol, nuvens e chuva rápida",
+   "alerta": "Chuva 90% (~15 mm). 15/12 (véspera): temporal com trovoadas, ~89 mm. 17/12 (embarque): 63%, ~2 mm.",
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00"
+  }
+ },
+ "clima": {
+  "Laranjeiras do Sul-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 20,
+     "max": 22,
+     "chuvaMm": 104.9,
+     "chuvaPct": 99,
+     "rajada": 29,
+     "resumo": "Nublado, chuva forte, temporal"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 18,
+     "max": 26,
+     "chuvaMm": 7.1,
+     "chuvaPct": 88,
+     "rajada": 18,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 18,
+     "max": 29,
+     "chuvaMm": 0.8,
+     "chuvaPct": 55,
+     "rajada": 26,
+     "resumo": "Sol e nuvens, pancadas à tarde"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 2.9,
+     "chuvaPct": 59,
+     "rajada": 23,
+     "resumo": "Sol e nuvens, pancadas à tarde"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 18.6,
+     "chuvaPct": 83,
+     "rajada": 32,
+     "resumo": "Chuva forte de manhã, pancadas"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 25.7,
+     "chuvaPct": 91,
+     "rajada": 31,
+     "resumo": "Nublado, chuva forte de dia"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 16.2,
+     "chuvaPct": 90,
+     "rajada": 25,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 21,
+     "max": 23,
+     "chuvaMm": 18.7,
+     "chuvaPct": 92,
+     "rajada": 33,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 20,
+     "max": 27,
+     "chuvaMm": 7.0,
+     "chuvaPct": 88,
+     "rajada": 35,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 21,
+     "max": 29,
+     "chuvaMm": 7.7,
+     "chuvaPct": 88,
+     "rajada": 39,
+     "resumo": "Sol, nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 9.6,
+     "chuvaPct": 90,
+     "rajada": 38,
+     "resumo": "Sol, nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 21,
+     "max": 30,
+     "chuvaMm": 3.0,
+     "chuvaPct": 85,
+     "rajada": 40,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 9.8,
+     "chuvaPct": 88,
+     "rajada": 23,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 28.3,
+     "chuvaPct": 88,
+     "rajada": 37,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 26.9,
+     "chuvaPct": 82,
+     "rajada": 31,
+     "resumo": "Sol com nuvens e chuva rápida"
+    }
+   ]
+  },
+  "Cantagalo-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 19,
+     "max": 22,
+     "chuvaMm": 120.5,
+     "chuvaPct": 98,
+     "rajada": 29,
+     "resumo": "Chuva forte e trovoadas o dia todo"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 18,
+     "max": 26,
+     "chuvaMm": 12.2,
+     "chuvaPct": 90,
+     "rajada": 19,
+     "resumo": "Sol, nuvens e pancadas rápidas"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 18,
+     "max": 28,
+     "chuvaMm": 1.1,
+     "chuvaPct": 58,
+     "rajada": 25,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 2.4,
+     "chuvaPct": 57,
+     "rajada": 23,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 18.2,
+     "chuvaPct": 83,
+     "rajada": 30,
+     "resumo": "Chuva forte de manhã e à noite"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 30.9,
+     "chuvaPct": 91,
+     "rajada": 30,
+     "resumo": "Chuva forte de dia"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 15.4,
+     "chuvaPct": 91,
+     "rajada": 25,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 20.5,
+     "chuvaPct": 93,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 20,
+     "max": 27,
+     "chuvaMm": 7.1,
+     "chuvaPct": 92,
+     "rajada": 32,
+     "resumo": "Nublado, garoa e pancadas à noite"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 7.1,
+     "chuvaPct": 91,
+     "rajada": 37,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 14.7,
+     "chuvaPct": 91,
+     "rajada": 35,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 4.3,
+     "chuvaPct": 85,
+     "rajada": 38,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 13.2,
+     "chuvaPct": 89,
+     "rajada": 25,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 18.8,
+     "chuvaPct": 89,
+     "rajada": 37,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 17.2,
+     "chuvaPct": 84,
+     "rajada": 29,
+     "resumo": "Sol, nuvens e chuva rápida"
+    }
+   ]
+  },
+  "Palmital-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 68.4,
+     "chuvaPct": 98,
+     "rajada": 40,
+     "resumo": "Temporal: chuva forte e trovoadas"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 18,
+     "max": 25,
+     "chuvaMm": 14.3,
+     "chuvaPct": 90,
+     "rajada": 21,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 18,
+     "max": 28,
+     "chuvaMm": 1.5,
+     "chuvaPct": 67,
+     "rajada": 24,
+     "resumo": "Sol, nuvens e pancadas à noite"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 5.7,
+     "chuvaPct": 61,
+     "rajada": 25,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 31.2,
+     "chuvaPct": 85,
+     "rajada": 31,
+     "resumo": "Nublado, chuva forte de dia"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 24,
+     "chuvaMm": 29.1,
+     "chuvaPct": 91,
+     "rajada": 30,
+     "resumo": "Nublado, chuva forte de dia"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 10.7,
+     "chuvaPct": 91,
+     "rajada": 21,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 12.9,
+     "chuvaPct": 93,
+     "rajada": 29,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 8.5,
+     "chuvaPct": 89,
+     "rajada": 32,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 16.8,
+     "chuvaPct": 89,
+     "rajada": 34,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 15.3,
+     "chuvaPct": 91,
+     "rajada": 32,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 21,
+     "max": 29,
+     "chuvaMm": 4.5,
+     "chuvaPct": 85,
+     "rajada": 40,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 13.1,
+     "chuvaPct": 83,
+     "rajada": 26,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 24.1,
+     "chuvaPct": 87,
+     "rajada": 38,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 22.9,
+     "chuvaPct": 89,
+     "rajada": 32,
+     "resumo": "Sol com nuvens e chuva rápida"
+    }
+   ]
+  },
+  "Marquinho-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 88.8,
+     "chuvaPct": 98,
+     "rajada": null,
+     "resumo": "Temporal: chuva forte e trovoadas"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 18,
+     "max": 26,
+     "chuvaMm": 15.1,
+     "chuvaPct": 90,
+     "rajada": null,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 18,
+     "max": 29,
+     "chuvaMm": 1.6,
+     "chuvaPct": 63,
+     "rajada": null,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 4.5,
+     "chuvaPct": 62,
+     "rajada": null,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 27.7,
+     "chuvaPct": 84,
+     "rajada": null,
+     "resumo": "Chuva forte, pancadas"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 31.9,
+     "chuvaPct": 91,
+     "rajada": null,
+     "resumo": "Nublado, chuva forte de dia"
+    }
+   ]
+  },
+  "Guaraniaçu-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 20,
+     "max": 23,
+     "chuvaMm": 87.4,
+     "chuvaPct": 99,
+     "rajada": 30,
+     "resumo": "Chuva forte o dia todo"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 18,
+     "max": 27,
+     "chuvaMm": 5.2,
+     "chuvaPct": 88,
+     "rajada": 15,
+     "resumo": "Sol, nuvens e pancadas rápidas"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 19,
+     "max": 29,
+     "chuvaMm": 0.4,
+     "chuvaPct": 52,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 7.3,
+     "chuvaPct": 65,
+     "rajada": 23,
+     "resumo": "Nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 26.6,
+     "chuvaPct": 83,
+     "rajada": 30,
+     "resumo": "Chuva forte de manhã e à noite"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 24,
+     "chuvaMm": 39.9,
+     "chuvaPct": 90,
+     "rajada": 28,
+     "resumo": "Chuva forte de dia"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 8.0,
+     "chuvaPct": 89,
+     "rajada": 22,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 21,
+     "max": 24,
+     "chuvaMm": 14.1,
+     "chuvaPct": 91,
+     "rajada": 33,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 21,
+     "max": 29,
+     "chuvaMm": 6.8,
+     "chuvaPct": 88,
+     "rajada": 35,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 10.6,
+     "chuvaPct": 86,
+     "rajada": 39,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 5.5,
+     "chuvaPct": 91,
+     "rajada": 37,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 1.1,
+     "chuvaPct": 84,
+     "rajada": 43,
+     "resumo": "Nuvens, nublado, pancadas à noite"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 21,
+     "max": 28,
+     "chuvaMm": 10.7,
+     "chuvaPct": 85,
+     "rajada": 37,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 42.3,
+     "chuvaPct": 83,
+     "rajada": 39,
+     "resumo": "Sol com nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 41.1,
+     "chuvaPct": 87,
+     "rajada": 34,
+     "resumo": "Sol com nuvens e chuva rápida"
+    }
+   ]
+  },
+  "Toledo-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 21,
+     "max": 24,
+     "chuvaMm": 65.0,
+     "chuvaPct": 99,
+     "rajada": 32,
+     "resumo": "Chuva forte, diminui à noite"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 1.8,
+     "chuvaPct": 87,
+     "rajada": 15,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 21,
+     "max": 30,
+     "chuvaMm": 0.4,
+     "chuvaPct": 50,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas à tarde"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 7.8,
+     "chuvaPct": 69,
+     "rajada": 27,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 22,
+     "max": 26,
+     "chuvaMm": 31.5,
+     "chuvaPct": 87,
+     "rajada": 33,
+     "resumo": "Nublado, chuva forte"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 38.9,
+     "chuvaPct": 90,
+     "rajada": 32,
+     "resumo": "Nublado, chuva forte de dia"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 22,
+     "max": 27,
+     "chuvaMm": 10.8,
+     "chuvaPct": 88,
+     "rajada": 23,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 22,
+     "max": 25,
+     "chuvaMm": 29.2,
+     "chuvaPct": 88,
+     "rajada": 32,
+     "resumo": "Nublado, chuva e temporal à tarde"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 5.3,
+     "chuvaPct": 83,
+     "rajada": 48,
+     "resumo": "Sol e pancadas de manhã e à noite"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 23,
+     "max": 27,
+     "chuvaMm": 10.1,
+     "chuvaPct": 83,
+     "rajada": 39,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 4.6,
+     "chuvaPct": 88,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 24,
+     "max": 29,
+     "chuvaMm": 3.6,
+     "chuvaPct": 80,
+     "rajada": 38,
+     "resumo": "Sol, nuvens e pancadas à noite"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 21,
+     "max": 28,
+     "chuvaMm": 6.2,
+     "chuvaPct": 72,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 22,
+     "max": 26,
+     "chuvaMm": 70.8,
+     "chuvaPct": 80,
+     "rajada": 40,
+     "resumo": "Chuva forte pela manhã"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 22,
+     "max": 26,
+     "chuvaMm": 70.3,
+     "chuvaPct": 84,
+     "rajada": 37,
+     "resumo": "Chuva forte pela manhã"
+    }
+   ]
+  },
+  "Ivaiporã-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-15T07:50:00-03:00",
+   "dias": [
+    {
+     "data": "2026-12-15",
+     "min": 21,
+     "max": 25,
+     "chuvaMm": 38.0,
+     "chuvaPct": 97,
+     "rajada": 33,
+     "resumo": "Chuva forte à tarde"
+    },
+    {
+     "data": "2026-12-16",
+     "min": 20,
+     "max": 25,
+     "chuvaMm": 17.4,
+     "chuvaPct": 94,
+     "rajada": 27,
+     "resumo": "Chuva forte de manhã, pancadas"
+    },
+    {
+     "data": "2026-12-17",
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 2.4,
+     "chuvaPct": 76,
+     "rajada": 19,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-18",
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 8.2,
+     "chuvaPct": 61,
+     "rajada": 19,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-19",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 43.6,
+     "chuvaPct": 86,
+     "rajada": 35,
+     "resumo": "Chuva de manhã, temporal à tarde"
+    },
+    {
+     "data": "2026-12-20",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 17.7,
+     "chuvaPct": 89,
+     "rajada": 29,
+     "resumo": "Chuva de manhã, pancadas"
+    },
+    {
+     "data": "2026-12-21",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 8.1,
+     "chuvaPct": 91,
+     "rajada": 19,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-22",
+     "min": 21,
+     "max": 24,
+     "chuvaMm": 21.0,
+     "chuvaPct": 92,
+     "rajada": 26,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-23",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 6.0,
+     "chuvaPct": 90,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e pancadas"
+    },
+    {
+     "data": "2026-12-24",
+     "min": 22,
+     "max": 27,
+     "chuvaMm": 15.6,
+     "chuvaPct": 88,
+     "rajada": 30,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 21,
+     "max": 29,
+     "chuvaMm": 7.1,
+     "chuvaPct": 87,
+     "rajada": 21,
+     "resumo": "Sol, nuvens e pancadas à noite"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 22,
+     "max": 30,
+     "chuvaMm": 9.7,
+     "chuvaPct": 84,
+     "rajada": 24,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 22,
+     "max": 27,
+     "chuvaMm": 9.5,
+     "chuvaPct": 84,
+     "rajada": 26,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 15.6,
+     "chuvaPct": 83,
+     "rajada": 29,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 15.4,
+     "chuvaPct": 90,
+     "rajada": 23,
+     "resumo": "Sol, nuvens e pancadas"
+    }
+   ]
+  }
+ }
 }
