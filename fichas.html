@@ -1396,9 +1396,9 @@ $("limpar").addEventListener("click",function(){
 
 /* ---------- Word (.docx): uma ficha por página, folha deitada, Times New Roman, preto no branco ---------- */
 function xe(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-var DOCX_W=16838,DOCX_H=11906,DOCX_M=567;
-/* a ficha ocupa a A4 deitada inteira (margem de 1 cm): 5 linhas de altura fixa; a letra é a maior que cabe em cada quadro */
-var FICHA_LIN=2120,FICHA_ROT=104,FICHA_MAX=112,FICHA_CTX=null;
+var DOCX_W=16838,DOCX_H=11906,DOCX_M=567,DOCX_MT=740,DOCX_MB=400;
+/* a ficha ocupa a A4 deitada quase inteira, de propósito com mais de 1 cm de folga embaixo: sem ela, a impressora ou o programa joga o fim da ficha para outra página. 5 linhas de altura fixa; a letra é a maior que cabe em cada quadro */
+var FICHA_LIN=2000,FICHA_ROT=104,FICHA_MAX=112,FICHA_CTX=null;
 function largTxt(t){ /* largura do texto em "em", na Times */
   try{
     if(!FICHA_CTX)FICHA_CTX=document.createElement("canvas").getContext("2d");
@@ -1413,8 +1413,8 @@ function cabeSz(w,t,max){ /* em meios-pontos, com 4% de folga */
 }
 function letraSz(w,text){
   var t=String(text==null?"":text).trim(),um=cabeSz(w,t,FICHA_MAX),ps=t.split(/\s+/),dois2=0;
-  if(um>=80||ps.length<2)return um;
-  for(var i=1;i<ps.length;i++)dois2=Math.max(dois2,Math.min(cabeSz(w,ps.slice(0,i).join(" "),80),cabeSz(w,ps.slice(i).join(" "),80)));
+  if(um>=72||ps.length<2)return um;
+  for(var i=1;i<ps.length;i++)dois2=Math.max(dois2,Math.min(cabeSz(w,ps.slice(0,i).join(" "),72),cabeSz(w,ps.slice(i).join(" "),72)));
   return Math.max(um,dois2); /* nome muito comprido: duas linhas */
 }
 function fc(w,span,text,o){
@@ -1471,7 +1471,7 @@ function buildDocx(arr){
   var NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
   var body=arr.map(function(l,i){return lotXml(l,i===0);}).join("")+'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>';
   var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+NS+'><w:body>'+body+
-    '<w:sectPr><w:pgSz w:w="'+DOCX_W+'" w:h="'+DOCX_H+'" w:orient="landscape"/><w:pgMar w:top="'+DOCX_M+'" w:right="'+DOCX_M+'" w:bottom="'+DOCX_M+'" w:left="'+DOCX_M+'" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    '<w:sectPr><w:pgSz w:w="'+DOCX_W+'" w:h="'+DOCX_H+'" w:orient="landscape"/><w:pgMar w:top="'+DOCX_MT+'" w:right="'+DOCX_M+'" w:bottom="'+DOCX_MB+'" w:left="'+DOCX_M+'" w:header="200" w:footer="200" w:gutter="0"/></w:sectPr></w:body></w:document>';
   return zipStore([
     {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
     {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
