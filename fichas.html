@@ -1400,7 +1400,7 @@ var DOCX_W=16838,DOCX_H=11906,DOCX_M=850;
 function fc(w,span,text,o){
   o=o||{};
   var b="";["top","left","bottom","right"].forEach(function(s){b+='<w:'+s+' w:val="single" w:sz="8" w:space="0" w:color="000000"/>';});
-  var sz=o.sz||72;
+  var sz=o.sz||80;
   var rpr='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr>';
   return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+
     '<w:tcBorders>'+b+'</w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>'+
@@ -1411,11 +1411,11 @@ function fc(w,span,text,o){
 function frow(cells){return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="1800" w:hRule="atLeast"/></w:trPr>'+cells+'</w:tr>';}
 function lotXml(l,first){
   var G=[3100,1900,1900,1300,3300,3638],soma=function(a,b){return a+b;},resto=G.slice(1).reduce(soma,0);
-  var vend=up(l.vendedor),szV=vend.length>34?44:vend.length>26?52:64;
+  var vend=up(l.vendedor),szV=vend.length>38?44:vend.length>34?48:vend.length>26?58:72;
   var rows=[
     frow(fc(G[0],1,"LOTE")+fc(G[1],1,dois(l.lote),{center:1})+fc(G[2]+G[3],2,"")+fc(G[4],1,"MANG.")+fc(G[5],1,dois(l.mang),{center:1})),
     frow(fc(G[0],1,"VEND.")+fc(resto,5,vend,{sz:szV,center:1})),
-    frow(fc(G[0],1,"RAÇA")+fc(resto,5,racaFicha(l.raca),{sz:72,center:1})),
+    frow(fc(G[0],1,"RAÇA")+fc(resto,5,racaFicha(l.raca),{sz:80,center:1})),
     frow(fc(G[0],1,"IDADE")+fc(G[1]+G[2]+G[3],3,idadeFicha(l.idade),{center:1})+fc(G[4],1,"SEXO")+fc(G[5],1,sexoN(l.sexo),{center:1})),
     frow(fc(G[0],1,"QTDE")+fc(G[1]+G[2]+G[3],3,dois(l.qtde),{center:1})+fc(G[4],1,"PESO")+fc(G[5],1,l.peso==null?"":String(l.peso),{center:1}))
   ];
