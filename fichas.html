@@ -1398,7 +1398,7 @@ $("limpar").addEventListener("click",function(){
 function xe(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 var DOCX_W=16838,DOCX_H=11906,DOCX_M=567;
 /* a ficha ocupa a A4 deitada inteira (margem de 1 cm): 5 linhas de altura fixa; a letra é a maior que cabe em cada quadro */
-var FICHA_LIN=2120,FICHA_ROT=104,FICHA_MAX=144,FICHA_CTX=null;
+var FICHA_LIN=2120,FICHA_ROT=88,FICHA_MAX=112,FICHA_CTX=null;
 function largTxt(t){ /* largura do texto em "em", na Times */
   try{
     if(!FICHA_CTX)FICHA_CTX=document.createElement("canvas").getContext("2d");
