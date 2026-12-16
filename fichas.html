@@ -1396,11 +1396,31 @@ $("limpar").addEventListener("click",function(){
 
 /* ---------- Word (.docx): uma ficha por página, folha deitada, Times New Roman, preto no branco ---------- */
 function xe(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
-var DOCX_W=16838,DOCX_H=11906,DOCX_M=850;
+var DOCX_W=16838,DOCX_H=11906,DOCX_M=567;
+/* a ficha ocupa a A4 deitada inteira (margem de 1 cm): 5 linhas de altura fixa; a letra é a maior que cabe em cada quadro */
+var FICHA_LIN=2120,FICHA_ROT=104,FICHA_MAX=144,FICHA_CTX=null;
+function largTxt(t){ /* largura do texto em "em", na Times */
+  try{
+    if(!FICHA_CTX)FICHA_CTX=document.createElement("canvas").getContext("2d");
+    FICHA_CTX.font='100px "Times New Roman",Times,"Liberation Serif",serif';
+    var w=FICHA_CTX.measureText(t).width/100;if(w>0)return w;
+  }catch(e){}
+  return t.length*0.75;
+}
+function cabeSz(w,t,max){ /* em meios-pontos, com 4% de folga */
+  t=String(t==null?"":t);if(!t)return max;
+  return Math.min(max,Math.floor((w-280)/10/largTxt(t)*0.96));
+}
+function letraSz(w,text){
+  var t=String(text==null?"":text).trim(),um=cabeSz(w,t,FICHA_MAX),ps=t.split(/\s+/),dois2=0;
+  if(um>=80||ps.length<2)return um;
+  for(var i=1;i<ps.length;i++)dois2=Math.max(dois2,Math.min(cabeSz(w,ps.slice(0,i).join(" "),80),cabeSz(w,ps.slice(i).join(" "),80)));
+  return Math.max(um,dois2); /* nome muito comprido: duas linhas */
+}
 function fc(w,span,text,o){
   o=o||{};
   var b="";["top","left","bottom","right"].forEach(function(s){b+='<w:'+s+' w:val="single" w:sz="8" w:space="0" w:color="000000"/>';});
-  var sz=o.sz||80;
+  var sz=o.sz||letraSz(w,text);
   var rpr='<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr>';
   return '<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+
     '<w:tcBorders>'+b+'</w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="FFFFFF"/>'+
@@ -1408,19 +1428,19 @@ function fc(w,span,text,o){
     '<w:p><w:pPr><w:spacing w:before="0" w:after="0"/>'+(o.center?'<w:jc w:val="center"/>':'')+'</w:pPr>'+
     (text===""||text==null?"":'<w:r>'+rpr+'<w:t xml:space="preserve">'+xe(text)+'</w:t></w:r>')+'</w:p></w:tc>';
 }
-function frow(cells){return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="1800" w:hRule="atLeast"/></w:trPr>'+cells+'</w:tr>';}
+function frow(cells){return '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="'+FICHA_LIN+'" w:hRule="exact"/></w:trPr>'+cells+'</w:tr>';}
 function lotXml(l,first){
-  var G=[3100,1900,1900,1300,3300,3638],soma=function(a,b){return a+b;},resto=G.slice(1).reduce(soma,0);
-  var vend=up(l.vendedor),szV=vend.length>38?44:vend.length>34?48:vend.length>26?58:72;
+  var G=[3700,2500,2604,3900,3000],soma=function(a,b){return a+b;},resto=G.slice(1).reduce(soma,0);
+  var rot=function(i,t){return fc(G[i],1,t,{sz:FICHA_ROT});},c={center:1},meio=G[1]+G[2];
   var rows=[
-    frow(fc(G[0],1,"LOTE")+fc(G[1],1,dois(l.lote),{center:1})+fc(G[2]+G[3],2,"")+fc(G[4],1,"MANG.")+fc(G[5],1,dois(l.mang),{center:1})),
-    frow(fc(G[0],1,"VEND.")+fc(resto,5,vend,{sz:szV,center:1})),
-    frow(fc(G[0],1,"RAÇA")+fc(resto,5,racaFicha(l.raca),{sz:80,center:1})),
-    frow(fc(G[0],1,"IDADE")+fc(G[1]+G[2]+G[3],3,idadeFicha(l.idade),{center:1})+fc(G[4],1,"SEXO")+fc(G[5],1,sexoN(l.sexo),{center:1})),
-    frow(fc(G[0],1,"QTDE")+fc(G[1]+G[2]+G[3],3,dois(l.qtde),{center:1})+fc(G[4],1,"PESO")+fc(G[5],1,l.peso==null?"":String(l.peso),{center:1}))
+    frow(rot(0,"LOTE")+fc(G[1],1,dois(l.lote),c)+fc(G[2],1,"")+rot(3,"MANG.")+fc(G[4],1,dois(l.mang),c)),
+    frow(rot(0,"VEND.")+fc(resto,4,up(l.vendedor),c)),
+    frow(rot(0,"RAÇA")+fc(resto,4,racaFicha(l.raca),c)),
+    frow(rot(0,"IDADE")+fc(meio,2,idadeFicha(l.idade),c)+rot(3,"SEXO")+fc(G[4],1,sexoN(l.sexo),c)),
+    frow(rot(0,"QTDE")+fc(meio,2,dois(l.qtde),c)+rot(3,"PESO")+fc(G[4],1,l.peso==null?"":String(l.peso),c))
   ];
   var x=first?"":'<w:p><w:pPr><w:pageBreakBefore/><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>';
-  return x+'<w:tbl><w:tblPr><w:tblW w:w="'+G.reduce(soma,0)+'" w:type="dxa"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+G.map(function(c){return '<w:gridCol w:w="'+c+'"/>';}).join("")+'</w:tblGrid>'+rows.join("")+'</w:tbl>';
+  return x+'<w:tbl><w:tblPr><w:tblW w:w="'+G.reduce(soma,0)+'" w:type="dxa"/><w:jc w:val="center"/><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>'+G.map(function(c){return '<w:gridCol w:w="'+c+'"/>';}).join("")+'</w:tblGrid>'+rows.join("")+'</w:tbl>';
 }
 var CRC_T=null;
 function crc32(b){
