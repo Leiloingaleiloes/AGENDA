@@ -1,6 +1,6 @@
 {
- "atualizadoEm": "2026-12-23T07:37:48-03:00",
- "observacao": "Clima atualizado (Climatempo, até 06/01; Agrolink desatualizado, não usado). Novo: Gralha Azul em Candói 05/01. Leiloingá sem leilões no site.",
+ "atualizadoEm": "2026-12-24T07:37:37-03:00",
+ "observacao": "Clima atualizado (Climatempo, até 07/01; Agrolink desatualizado, não usado). Sem mudanças nas agendas. Leiloingá sem leilões no site.",
  "leiloes": [
   {
    "id": "ga-2026-12-22-candoi",
@@ -426,21 +426,12 @@
  "clima": {
   "Laranjeiras do Sul-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
     {
-     "data": "2026-12-23",
-     "min": 22,
-     "max": 32,
-     "chuvaMm": 0.4,
-     "chuvaPct": 74,
-     "rajada": 34,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
      "data": "2026-12-24",
-     "min": 22,
-     "max": 33,
+     "min": 23,
+     "max": 32,
      "chuvaMm": 0,
      "chuvaPct": 0,
      "rajada": 37,
@@ -449,142 +440,142 @@
     {
      "data": "2026-12-25",
      "min": 22,
-     "max": 32,
+     "max": 33,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 31,
+     "rajada": 29,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-26",
      "min": 22,
      "max": 32,
-     "chuvaMm": 2.1,
-     "chuvaPct": 89,
-     "rajada": 41,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 6.2,
+     "chuvaPct": 93,
+     "rajada": 43,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
      "min": 21,
-     "max": 30,
-     "chuvaMm": 9.7,
-     "chuvaPct": 95,
-     "rajada": 33,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 29,
+     "chuvaMm": 10.9,
+     "chuvaPct": 93,
+     "rajada": 28,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
      "min": 20,
      "max": 28,
-     "chuvaMm": 9.9,
-     "chuvaPct": 88,
-     "rajada": 26,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 7.6,
+     "chuvaPct": 91,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-29",
      "min": 21,
-     "max": 25,
-     "chuvaMm": 5.7,
-     "chuvaPct": 73,
-     "rajada": 32,
-     "resumo": "Sol e chuva"
+     "max": 28,
+     "chuvaMm": 8.1,
+     "chuvaPct": 76,
+     "rajada": 35,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2026-12-30",
      "min": 21,
-     "max": 30,
-     "chuvaMm": 3.7,
-     "chuvaPct": 77,
-     "rajada": 42,
-     "resumo": "Sol e chuva"
+     "max": 29,
+     "chuvaMm": 2.7,
+     "chuvaPct": 76,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 21,
-     "max": 26,
-     "chuvaMm": 12.4,
-     "chuvaPct": 72,
-     "rajada": 31,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 30,
+     "chuvaMm": 7.2,
+     "chuvaPct": 76,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-01",
-     "min": 21,
-     "max": 27,
-     "chuvaMm": 5.9,
-     "chuvaPct": 84,
-     "rajada": 21,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 7.8,
+     "chuvaPct": 85,
+     "rajada": 28,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-02",
-     "min": 20,
-     "max": 27,
-     "chuvaMm": 10.6,
-     "chuvaPct": 86,
-     "rajada": 29,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 25,
+     "chuvaMm": 11.3,
+     "chuvaPct": 89,
+     "rajada": 36,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-03",
-     "min": 20,
-     "max": 26,
-     "chuvaMm": 20.1,
-     "chuvaPct": 87,
-     "rajada": 19,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 27,
+     "chuvaMm": 9.2,
+     "chuvaPct": 89,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-04",
-     "min": 20,
-     "max": 27,
-     "chuvaMm": 10.9,
-     "chuvaPct": 83,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 5.3,
+     "chuvaPct": 86,
+     "rajada": 18,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-05",
-     "min": 20,
+     "min": 19,
      "max": 26,
-     "chuvaMm": 11.4,
-     "chuvaPct": 84,
-     "rajada": 47,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 9.8,
+     "chuvaPct": 88,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-06",
-     "min": 20,
-     "max": 26,
-     "chuvaMm": 8.7,
+     "min": 19,
+     "max": 27,
+     "chuvaMm": 13.1,
      "chuvaPct": 83,
-     "rajada": 19,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "rajada": 30,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 19,
+     "max": 27,
+     "chuvaMm": 13.4,
+     "chuvaPct": 85,
+     "rajada": 30,
+     "resumo": "Sol, nuvens e chuva rápida"
     }
    ]
   },
   "Cantagalo-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
     {
-     "data": "2026-12-23",
-     "min": 21,
-     "max": 32,
-     "chuvaMm": 0.2,
-     "chuvaPct": 75,
-     "rajada": 33,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
      "data": "2026-12-24",
-     "min": 21,
-     "max": 33,
+     "min": 22,
+     "max": 32,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 37,
+     "rajada": 38,
      "resumo": "Sol com muitas nuvens"
     },
     {
@@ -593,422 +584,422 @@
      "max": 33,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 31,
+     "rajada": 29,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-26",
      "min": 21,
      "max": 32,
-     "chuvaMm": 2.1,
-     "chuvaPct": 88,
-     "rajada": 41,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 6.2,
+     "chuvaPct": 92,
+     "rajada": 43,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
-     "min": 21,
-     "max": 30,
-     "chuvaMm": 16.4,
-     "chuvaPct": 96,
-     "rajada": 31,
-     "resumo": "Chuva e trovoadas"
+     "min": 20,
+     "max": 29,
+     "chuvaMm": 10.9,
+     "chuvaPct": 94,
+     "rajada": 29,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
      "min": 20,
      "max": 28,
-     "chuvaMm": 9.1,
-     "chuvaPct": 89,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 10.4,
+     "chuvaPct": 92,
+     "rajada": 30,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-29",
      "min": 20,
-     "max": 27,
-     "chuvaMm": 6.4,
-     "chuvaPct": 74,
-     "rajada": 31,
-     "resumo": "Sol e chuva"
+     "max": 28,
+     "chuvaMm": 8.3,
+     "chuvaPct": 78,
+     "rajada": 34,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2026-12-30",
      "min": 21,
-     "max": 28,
-     "chuvaMm": 3.9,
-     "chuvaPct": 80,
-     "rajada": 43,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 30,
+     "chuvaMm": 4.4,
+     "chuvaPct": 79,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 20,
-     "max": 26,
-     "chuvaMm": 12.9,
-     "chuvaPct": 74,
-     "rajada": 31,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 21,
+     "max": 30,
+     "chuvaMm": 7.9,
+     "chuvaPct": 78,
+     "rajada": 39,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-01",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 8.4,
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 7.5,
      "chuvaPct": 85,
-     "rajada": 24,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "rajada": 31,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-02",
      "min": 19,
-     "max": 27,
-     "chuvaMm": 9.7,
-     "chuvaPct": 89,
-     "rajada": 30,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 25,
+     "chuvaMm": 13.4,
+     "chuvaPct": 90,
+     "rajada": 37,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-03",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 22.8,
-     "chuvaPct": 88,
-     "rajada": 25,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 9.1,
+     "chuvaPct": 91,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-04",
      "min": 19,
-     "max": 27,
-     "chuvaMm": 11.8,
-     "chuvaPct": 84,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 26,
+     "chuvaMm": 8.3,
+     "chuvaPct": 87,
+     "rajada": 21,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-05",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 12.8,
-     "chuvaPct": 88,
-     "rajada": 47,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 11.4,
+     "chuvaPct": 90,
+     "rajada": 21,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-06",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 10.1,
-     "chuvaPct": 86,
-     "rajada": 19,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 14.3,
+     "chuvaPct": 84,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 12.7,
+     "chuvaPct": 88,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e chuva rápida"
     }
    ]
   },
   "Palmital-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
     {
-     "data": "2026-12-23",
-     "min": 22,
-     "max": 31,
-     "chuvaMm": 0,
-     "chuvaPct": 0,
-     "rajada": 33,
-     "resumo": "Sol com muitas nuvens"
-    },
-    {
      "data": "2026-12-24",
-     "min": 22,
-     "max": 33,
-     "chuvaMm": 0.1,
-     "chuvaPct": 59,
-     "rajada": 35,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-25",
      "min": 22,
      "max": 32,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 28,
+     "rajada": 35,
+     "resumo": "Sol com muitas nuvens"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 21,
+     "max": 33,
+     "chuvaMm": 0,
+     "chuvaPct": 0,
+     "rajada": 26,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-26",
      "min": 22,
-     "max": 32,
-     "chuvaMm": 2.6,
-     "chuvaPct": 89,
-     "rajada": 38,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 31,
+     "chuvaMm": 6.6,
+     "chuvaPct": 90,
+     "rajada": 41,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
      "min": 21,
-     "max": 30,
-     "chuvaMm": 19.4,
+     "max": 28,
+     "chuvaMm": 7.3,
      "chuvaPct": 94,
-     "rajada": 24,
-     "resumo": "Chuva e trovoadas"
+     "rajada": 29,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
-     "min": 20,
-     "max": 29,
-     "chuvaMm": 12,
-     "chuvaPct": 87,
-     "rajada": 29,
-     "resumo": "Chuva e trovoadas"
+     "min": 21,
+     "max": 28,
+     "chuvaMm": 6.1,
+     "chuvaPct": 90,
+     "rajada": 34,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-29",
      "min": 21,
-     "max": 26,
-     "chuvaMm": 5.6,
-     "chuvaPct": 69,
-     "rajada": 26,
-     "resumo": "Sol e chuva"
+     "max": 29,
+     "chuvaMm": 6,
+     "chuvaPct": 73,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2026-12-30",
      "min": 22,
-     "max": 29,
-     "chuvaMm": 5.2,
+     "max": 31,
+     "chuvaMm": 4.1,
      "chuvaPct": 77,
-     "rajada": 37,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "rajada": 29,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 21,
-     "max": 26,
-     "chuvaMm": 18.2,
-     "chuvaPct": 71,
-     "rajada": 33,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 31,
+     "chuvaMm": 8,
+     "chuvaPct": 75,
+     "rajada": 38,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-01",
-     "min": 21,
-     "max": 27,
-     "chuvaMm": 4.6,
-     "chuvaPct": 83,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 4.4,
+     "chuvaPct": 84,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-02",
      "min": 20,
-     "max": 25,
-     "chuvaMm": 13.3,
-     "chuvaPct": 83,
-     "rajada": 31,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 23,
+     "chuvaMm": 9.4,
+     "chuvaPct": 87,
+     "rajada": 39,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-03",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 13,
-     "chuvaPct": 86,
-     "rajada": 28,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 4,
+     "chuvaPct": 88,
+     "rajada": 34,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-04",
-     "min": 20,
-     "max": 27,
-     "chuvaMm": 3.5,
-     "chuvaPct": 87,
-     "rajada": 30,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 5.1,
+     "chuvaPct": 85,
+     "rajada": 23,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-05",
-     "min": 20,
-     "max": 24,
-     "chuvaMm": 12.9,
-     "chuvaPct": 86,
-     "rajada": 40,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 10,
+     "chuvaPct": 88,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-06",
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 14.9,
+     "chuvaPct": 86,
+     "rajada": 26,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
      "min": 20,
-     "max": 24,
-     "chuvaMm": 11.7,
-     "chuvaPct": 88,
-     "rajada": 23,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 25,
+     "chuvaMm": 6.5,
+     "chuvaPct": 87,
+     "rajada": 28,
+     "resumo": "Sol, nublado, pancadas de chuva à noite"
     }
    ]
   },
   "Marquinho-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
     {
-     "data": "2026-12-23",
-     "min": 22,
-     "max": 32,
-     "chuvaMm": 0.1,
-     "chuvaPct": 71,
-     "rajada": 36,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
      "data": "2026-12-24",
-     "min": 22,
-     "max": 33,
-     "chuvaMm": 0.1,
-     "chuvaPct": 57,
-     "rajada": 36,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-25",
      "min": 22,
      "max": 32,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 29,
+     "rajada": 36,
+     "resumo": "Sol com muitas nuvens"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 21,
+     "max": 33,
+     "chuvaMm": 0,
+     "chuvaPct": 0,
+     "rajada": 27,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-26",
      "min": 22,
      "max": 31,
-     "chuvaMm": 2.4,
-     "chuvaPct": 88,
-     "rajada": 39,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 6.9,
+     "chuvaPct": 91,
+     "rajada": 42,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
-     "min": 22,
-     "max": 30,
-     "chuvaMm": 15.8,
+     "min": 21,
+     "max": 29,
+     "chuvaMm": 8,
      "chuvaPct": 94,
      "rajada": 26,
-     "resumo": "Chuva e trovoadas"
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
-     "min": 20,
+     "min": 21,
      "max": 28,
-     "chuvaMm": 13.8,
-     "chuvaPct": 87,
-     "rajada": 26,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 7.7,
+     "chuvaPct": 91,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-29",
      "min": 21,
-     "max": 26,
-     "chuvaMm": 7.6,
-     "chuvaPct": 71,
-     "rajada": 26,
-     "resumo": "Sol e chuva"
+     "max": 29,
+     "chuvaMm": 6.1,
+     "chuvaPct": 74,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2026-12-30",
      "min": 22,
-     "max": 29,
-     "chuvaMm": 4,
-     "chuvaPct": 76,
-     "rajada": 39,
-     "resumo": "Sol e chuva"
+     "max": 31,
+     "chuvaMm": 3.8,
+     "chuvaPct": 75,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 21,
-     "max": 26,
-     "chuvaMm": 17.5,
-     "chuvaPct": 70,
-     "rajada": 37,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 31,
+     "chuvaMm": 8.7,
+     "chuvaPct": 75,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-01",
-     "min": 21,
-     "max": 27,
-     "chuvaMm": 5.5,
-     "chuvaPct": 83,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 4.9,
+     "chuvaPct": 85,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-02",
      "min": 20,
-     "max": 26,
-     "chuvaMm": 10.7,
-     "chuvaPct": 83,
-     "rajada": 30,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 24,
+     "chuvaMm": 9.7,
+     "chuvaPct": 88,
+     "rajada": 39,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-03",
-     "min": 20,
-     "max": 26,
-     "chuvaMm": 14.5,
-     "chuvaPct": 86,
-     "rajada": 23,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 3.8,
+     "chuvaPct": 89,
+     "rajada": 30,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-04",
-     "min": 20,
-     "max": 27,
-     "chuvaMm": 5.3,
-     "chuvaPct": 86,
-     "rajada": 26,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 4.7,
+     "chuvaPct": 88,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-05",
      "min": 20,
-     "max": 25,
-     "chuvaMm": 12.6,
-     "chuvaPct": 85,
-     "rajada": 43,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 26,
+     "chuvaMm": 10,
+     "chuvaPct": 88,
+     "rajada": 20,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-06",
-     "min": 20,
-     "max": 25,
-     "chuvaMm": 10.6,
+     "min": 19,
+     "max": 26,
+     "chuvaMm": 17.9,
      "chuvaPct": 86,
-     "rajada": 22,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "rajada": 27,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 6.5,
+     "chuvaPct": 87,
+     "rajada": 23,
+     "resumo": "Sol, nublado, pancadas de chuva à noite"
     }
    ]
   },
   "Guaraniaçu-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
-    {
-     "data": "2026-12-23",
-     "min": 22,
-     "max": 32,
-     "chuvaMm": 0.6,
-     "chuvaPct": 67,
-     "rajada": 35,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
     {
      "data": "2026-12-24",
      "min": 23,
-     "max": 33,
-     "chuvaMm": 0.2,
-     "chuvaPct": 55,
+     "max": 32,
+     "chuvaMm": 0,
+     "chuvaPct": 0,
      "rajada": 38,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-25",
@@ -1016,398 +1007,407 @@
      "max": 32,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 32,
+     "rajada": 31,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-26",
-     "min": 23,
-     "max": 31,
-     "chuvaMm": 3.1,
-     "chuvaPct": 87,
-     "rajada": 39,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 32,
+     "chuvaMm": 3,
+     "chuvaPct": 88,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
-     "min": 22,
+     "min": 21,
      "max": 29,
-     "chuvaMm": 8,
+     "chuvaMm": 9.8,
      "chuvaPct": 92,
-     "rajada": 26,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "rajada": 23,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
      "min": 21,
-     "max": 28,
-     "chuvaMm": 10.9,
-     "chuvaPct": 84,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 27,
+     "chuvaMm": 6.3,
+     "chuvaPct": 87,
+     "rajada": 36,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2026-12-29",
      "min": 21,
-     "max": 26,
-     "chuvaMm": 4.6,
-     "chuvaPct": 70,
-     "rajada": 31,
-     "resumo": "Sol e chuva"
+     "max": 27,
+     "chuvaMm": 5,
+     "chuvaPct": 73,
+     "rajada": 34,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-30",
      "min": 22,
-     "max": 29,
-     "chuvaMm": 2.7,
-     "chuvaPct": 73,
-     "rajada": 39,
-     "resumo": "Sol e chuva"
+     "max": 30,
+     "chuvaMm": 3.7,
+     "chuvaPct": 68,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 21,
-     "max": 26,
-     "chuvaMm": 11.1,
-     "chuvaPct": 67,
-     "rajada": 39,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 30,
+     "chuvaMm": 9.3,
+     "chuvaPct": 75,
+     "rajada": 37,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-01",
-     "min": 22,
-     "max": 27,
-     "chuvaMm": 3.6,
-     "chuvaPct": 80,
-     "rajada": 29,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 6.4,
+     "chuvaPct": 81,
+     "rajada": 31,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-02",
      "min": 20,
-     "max": 27,
-     "chuvaMm": 9.6,
-     "chuvaPct": 81,
-     "rajada": 31,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 24,
+     "chuvaMm": 7.7,
+     "chuvaPct": 87,
+     "rajada": 35,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-03",
-     "min": 21,
-     "max": 26,
-     "chuvaMm": 10.3,
-     "chuvaPct": 85,
-     "rajada": 24,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 19,
+     "max": 28,
+     "chuvaMm": 1.9,
+     "chuvaPct": 83,
+     "rajada": 28,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-04",
-     "min": 21,
-     "max": 27,
-     "chuvaMm": 12.6,
-     "chuvaPct": 83,
-     "rajada": 29,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 4.3,
+     "chuvaPct": 87,
+     "rajada": 25,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-05",
      "min": 20,
-     "max": 23,
-     "chuvaMm": 13.6,
-     "chuvaPct": 83,
-     "rajada": 37,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 27,
+     "chuvaMm": 7.1,
+     "chuvaPct": 86,
+     "rajada": 19,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-06",
      "min": 20,
-     "max": 23,
+     "max": 28,
      "chuvaMm": 10.4,
-     "chuvaPct": 81,
-     "rajada": 24,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaPct": 84,
+     "rajada": 25,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 12.3,
+     "chuvaPct": 85,
+     "rajada": 23,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     }
    ]
   },
   "Toledo-PR": {
    "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
+   "atualizado": "2026-12-24T07:37:37-03:00",
    "dias": [
-    {
-     "data": "2026-12-23",
-     "min": 24,
-     "max": 33,
-     "chuvaMm": 0,
-     "chuvaPct": 0,
-     "rajada": 33,
-     "resumo": "Sol com muitas nuvens"
-    },
     {
      "data": "2026-12-24",
      "min": 24,
      "max": 33,
      "chuvaMm": 0,
      "chuvaPct": 0,
-     "rajada": 38,
+     "rajada": 36,
      "resumo": "Sol com muitas nuvens"
     },
     {
      "data": "2026-12-25",
-     "min": 25,
-     "max": 33,
+     "min": 24,
+     "max": 34,
      "chuvaMm": 0,
      "chuvaPct": 0,
      "rajada": 33,
      "resumo": "Sol com muitas nuvens"
+    },
+    {
+     "data": "2026-12-26",
+     "min": 24,
+     "max": 34,
+     "chuvaMm": 2.7,
+     "chuvaPct": 79,
+     "rajada": 38,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2026-12-27",
+     "min": 22,
+     "max": 28,
+     "chuvaMm": 5.9,
+     "chuvaPct": 91,
+     "rajada": 26,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2026-12-28",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 6.6,
+     "chuvaPct": 86,
+     "rajada": 41,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2026-12-29",
+     "min": 22,
+     "max": 29,
+     "chuvaMm": 7.4,
+     "chuvaPct": 66,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2026-12-30",
+     "min": 24,
+     "max": 31,
+     "chuvaMm": 3,
+     "chuvaPct": 68,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2026-12-31",
+     "min": 23,
+     "max": 29,
+     "chuvaMm": 4,
+     "chuvaPct": 71,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-01",
+     "min": 21,
+     "max": 27,
+     "chuvaMm": 6.1,
+     "chuvaPct": 76,
+     "rajada": 32,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2027-01-02",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 6.6,
+     "chuvaPct": 81,
+     "rajada": 40,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2027-01-03",
+     "min": 20,
+     "max": 28,
+     "chuvaMm": 2.2,
+     "chuvaPct": 81,
+     "rajada": 30,
+     "resumo": "Sol, nublado, pancadas de chuva à noite"
+    },
+    {
+     "data": "2027-01-04",
+     "min": 21,
+     "max": 28,
+     "chuvaMm": 3.3,
+     "chuvaPct": 81,
+     "rajada": 35,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-05",
+     "min": 22,
+     "max": 28,
+     "chuvaMm": 4.6,
+     "chuvaPct": 79,
+     "rajada": 26,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-06",
+     "min": 22,
+     "max": 26,
+     "chuvaMm": 13.5,
+     "chuvaPct": 82,
+     "rajada": 23,
+     "resumo": "Sol, nuvens e pancadas de chuva"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 22,
+     "max": 27,
+     "chuvaMm": 16.2,
+     "chuvaPct": 78,
+     "rajada": 17,
+     "resumo": "Sol, nuvens e chuva rápida"
+    }
+   ]
+  },
+  "Ivaiporã-PR": {
+   "fonte": "Climatempo",
+   "atualizado": "2026-12-24T07:37:37-03:00",
+   "dias": [
+    {
+     "data": "2026-12-24",
+     "min": 23,
+     "max": 33,
+     "chuvaMm": 0,
+     "chuvaPct": 0,
+     "rajada": 29,
+     "resumo": "Sol com muitas nuvens"
+    },
+    {
+     "data": "2026-12-25",
+     "min": 23,
+     "max": 34,
+     "chuvaMm": 0,
+     "chuvaPct": 0,
+     "rajada": 23,
+     "resumo": "Sol, nevoeiro cedo e muitas nuvens"
     },
     {
      "data": "2026-12-26",
      "min": 24,
      "max": 33,
      "chuvaMm": 2.4,
-     "chuvaPct": 86,
+     "chuvaPct": 84,
      "rajada": 36,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-27",
-     "min": 23,
-     "max": 30,
-     "chuvaMm": 7.9,
-     "chuvaPct": 89,
-     "rajada": 25,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 31,
+     "chuvaMm": 11.1,
+     "chuvaPct": 91,
+     "rajada": 28,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-28",
-     "min": 23,
-     "max": 29,
-     "chuvaMm": 8.2,
-     "chuvaPct": 80,
-     "rajada": 25,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 22,
+     "max": 30,
+     "chuvaMm": 6.4,
+     "chuvaPct": 83,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-29",
-     "min": 23,
-     "max": 27,
-     "chuvaMm": 2.2,
-     "chuvaPct": 63,
-     "rajada": 33,
-     "resumo": "Sol e chuva"
-    },
-    {
-     "data": "2026-12-30",
-     "min": 24,
+     "min": 22,
      "max": 31,
      "chuvaMm": 1.6,
-     "chuvaPct": 63,
-     "rajada": 41,
-     "resumo": "Sol e chuva"
-    },
-    {
-     "data": "2026-12-31",
-     "min": 23,
-     "max": 27,
-     "chuvaMm": 6.6,
-     "chuvaPct": 57,
-     "rajada": 43,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2027-01-01",
-     "min": 23,
-     "max": 28,
-     "chuvaMm": 3.7,
-     "chuvaPct": 76,
-     "rajada": 37,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2027-01-02",
-     "min": 21,
-     "max": 27,
-     "chuvaMm": 8.4,
-     "chuvaPct": 75,
-     "rajada": 33,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2027-01-03",
-     "min": 22,
-     "max": 27,
-     "chuvaMm": 5.6,
-     "chuvaPct": 59,
-     "rajada": 30,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2027-01-04",
-     "min": 22,
-     "max": 28,
-     "chuvaMm": 11.7,
-     "chuvaPct": 79,
-     "rajada": 34,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2027-01-05",
-     "min": 22,
-     "max": 27,
-     "chuvaMm": 10.8,
-     "chuvaPct": 78,
-     "rajada": 28,
-     "resumo": "Sol e chuva"
-    },
-    {
-     "data": "2027-01-06",
-     "min": 22,
-     "max": 27,
-     "chuvaMm": 9.1,
-     "chuvaPct": 71,
-     "rajada": 26,
-     "resumo": "Sol e chuva"
-    }
-   ]
-  },
-  "Ivaiporã-PR": {
-   "fonte": "Climatempo",
-   "atualizado": "2026-12-23T07:37:48-03:00",
-   "dias": [
-    {
-     "data": "2026-12-23",
-     "min": 23,
-     "max": 33,
-     "chuvaMm": 0,
-     "chuvaPct": 0,
-     "rajada": 27,
-     "resumo": "Sol com muitas nuvens"
-    },
-    {
-     "data": "2026-12-24",
-     "min": 23,
-     "max": 34,
-     "chuvaMm": 0,
-     "chuvaPct": 0,
-     "rajada": 32,
-     "resumo": "Sol com muitas nuvens"
-    },
-    {
-     "data": "2026-12-25",
-     "min": 23,
-     "max": 34,
-     "chuvaMm": 0.4,
-     "chuvaPct": 51,
+     "chuvaPct": 67,
      "rajada": 24,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-26",
-     "min": 23,
-     "max": 32,
-     "chuvaMm": 1.4,
-     "chuvaPct": 85,
-     "rajada": 32,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-27",
-     "min": 23,
-     "max": 31,
-     "chuvaMm": 12.3,
-     "chuvaPct": 89,
-     "rajada": 25,
-     "resumo": "Chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-28",
-     "min": 22,
-     "max": 31,
-     "chuvaMm": 4.5,
-     "chuvaPct": 80,
-     "rajada": 26,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
-    },
-    {
-     "data": "2026-12-29",
-     "min": 22,
-     "max": 27,
-     "chuvaMm": 5.1,
-     "chuvaPct": 66,
-     "rajada": 22,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "resumo": "Sol, pancadas de chuva de manhã, nuvens"
     },
     {
      "data": "2026-12-30",
-     "min": 22,
-     "max": 32,
-     "chuvaMm": 0.8,
-     "chuvaPct": 67,
-     "rajada": 25,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 23,
+     "max": 34,
+     "chuvaMm": 2.8,
+     "chuvaPct": 64,
+     "rajada": 21,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2026-12-31",
-     "min": 22,
-     "max": 28,
-     "chuvaMm": 5.7,
-     "chuvaPct": 68,
-     "rajada": 25,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 24,
+     "max": 33,
+     "chuvaMm": 5.2,
+     "chuvaPct": 69,
+     "rajada": 29,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-01",
-     "min": 22,
-     "max": 28,
-     "chuvaMm": 3.1,
-     "chuvaPct": 70,
-     "rajada": 27,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 23,
+     "max": 31,
+     "chuvaMm": 4.3,
+     "chuvaPct": 73,
+     "rajada": 33,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-02",
      "min": 21,
      "max": 28,
-     "chuvaMm": 11.2,
-     "chuvaPct": 78,
-     "rajada": 29,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 11.7,
+     "chuvaPct": 81,
+     "rajada": 36,
+     "resumo": "Sol, nuvens e chuva rápida"
     },
     {
      "data": "2027-01-03",
-     "min": 21,
+     "min": 20,
      "max": 28,
-     "chuvaMm": 2.8,
-     "chuvaPct": 75,
-     "rajada": 22,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 4.1,
+     "chuvaPct": 68,
+     "rajada": 29,
+     "resumo": "Sol, nublado, pancadas de chuva à noite"
     },
     {
      "data": "2027-01-04",
-     "min": 21,
-     "max": 28,
-     "chuvaMm": 2.3,
-     "chuvaPct": 82,
-     "rajada": 22,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "min": 20,
+     "max": 26,
+     "chuvaMm": 7.9,
+     "chuvaPct": 81,
+     "rajada": 16,
+     "resumo": "Sol, nuvens e pancadas de chuva"
     },
     {
      "data": "2027-01-05",
      "min": 21,
-     "max": 26,
-     "chuvaMm": 8.1,
-     "chuvaPct": 82,
-     "rajada": 21,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "max": 28,
+     "chuvaMm": 3.6,
+     "chuvaPct": 79,
+     "rajada": 19,
+     "resumo": "Sol, nublado, pancadas de chuva à noite"
     },
     {
      "data": "2027-01-06",
      "min": 21,
      "max": 26,
-     "chuvaMm": 6.6,
-     "chuvaPct": 78,
-     "rajada": 43,
-     "resumo": "Sol, nuvens, pancadas de chuva e trovoadas"
+     "chuvaMm": 9.4,
+     "chuvaPct": 80,
+     "rajada": 21,
+     "resumo": "Sol, nuvens e chuva rápida"
+    },
+    {
+     "data": "2027-01-07",
+     "min": 21,
+     "max": 26,
+     "chuvaMm": 6.8,
+     "chuvaPct": 79,
+     "rajada": 22,
+     "resumo": "Sol, nuvens e chuva rápida"
     }
    ]
   }
